@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doce Sabor — Kits Festa & Encomendas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            aqua: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #134e4a;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .soft-shadow {
+      box-shadow: 0 12px 32px -12px rgba(13, 148, 136, 0.16);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-slate-700 bg-white">
+
+  <!-- Cabeçalho / Navegação -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-aqua-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-10 h-10 rounded-full bg-aqua-500 text-white flex items-center justify-center font-display text-lg font-bold shadow-md shadow-aqua-200">
+          DS
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-lg text-aqua-900">Doce Sabor</div>
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-aqua-600">Kits Festa</div>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="#inicio" class="hover:text-aqua-600 transition">Início</a>
+        <a href="#monte-seu-kit" class="hover:text-aqua-600 transition">Monte seu Kit</a>
+        <a href="#kits-prontos" class="hover:text-aqua-600 transition">Kits Pré-Montados</a>
+        <a href="#agendamento" class="hover:text-aqua-600 transition">Agendamento</a>
+        <a href="#quem-somos" class="hover:text-aqua-600 transition">Quem Somos</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#agendamento"
+           class="px-4 py-2 rounded-full bg-aqua-500 hover:bg-aqua-600 text-white text-xs sm:text-sm font-bold transition shadow-md shadow-aqua-200 whitespace-nowrap">
+          Agendar Data
+        </a>
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl border border-aqua-200 text-aqua-800" aria-label="Abrir menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-aqua-100 px-4 py-3 space-y-2 text-sm font-semibold text-slate-700">
+      <a href="#inicio" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-aqua-600">Início</a>
+      <a href="#monte-seu-kit" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-aqua-600">Monte seu Kit</a>
+      <a href="#kits-prontos" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-aqua-600">Kits Pré-Montados</a>
+      <a href="#agendamento" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-aqua-600">Agendamento</a>
+      <a href="#quem-somos" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-aqua-600">Quem Somos</a>
+    </div>
+  </header>
+
+  <!-- Seção 1: Início (Hero) -->
+  <section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-aqua-50 via-white to-aqua-100/50 border-b border-aqua-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-aqua-200 text-aqua-700 text-xs font-bold shadow-sm">
+          🎂 Encomendas abertas com agendamento online
+        </span>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold text-aqua-900 leading-tight">
+          Sua festa mais doce, prática e inesquecível.
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+          Na <strong class="text-aqua-800">Doce Sabor</strong>, você escolhe um kit festa pronto ou monta do seu jeito — com bolos fofinhos, docinhos artesanais e salgadinhos crocantes — e já agenda o melhor dia e horário.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#monte-seu-kit"
+             class="px-6 py-3 rounded-full bg-aqua-500 hover:bg-aqua-600 text-white font-bold text-sm transition shadow-lg shadow-aqua-200">
+            Monte seu Kit
+          </a>
+          <a href="#kits-prontos"
+             class="px-6 py-3 rounded-full bg-white hover:bg-aqua-50 border border-aqua-300 text-aqua-800 font-bold text-sm transition">
+            Ver Kits Pré-Montados
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-6 max-w-md border-t border-aqua-200/70">
+          <div>
+            <div class="text-xl font-extrabold text-aqua-800">+100%</div>
+            <div class="text-[11px] text-slate-500 font-medium">Feito na hora</div>
+          </div>
+          <div>
+            <div class="text-xl font-extrabold text-aqua-800">Agenda</div>
+            <div class="text-[11px] text-slate-500 font-medium">Data e horário</div>
+          </div>
+          <div>
+            <div class="text-xl font-extrabold text-aqua-800">Kits</div>
+            <div class="text-[11px] text-slate-500 font-medium">Para todo evento</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Visual Hero -->
+      <div class="lg:col-span-5">
+        <div class="relative bg-white rounded-3xl p-6 sm:p-8 soft-shadow border border-aqua-100 space-y-5">
+          <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-aqua-100 to-aqua-50 border border-aqua-200 flex flex-col items-center justify-center text-center p-6">
+            <div class="text-6xl mb-3">🎂</div>
+            <div class="font-display text-xl font-bold text-aqua-900">Kit Festa Completo</div>
+            <p class="text-xs text-aqua-700 mt-1">Bolo decorado • Docinhos • Salgadinhos</p>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <div>
+              <div class="text-xs text-slate-500">A partir de</div>
+              <div class="text-2xl font-extrabold text-aqua-700">R$ 169,90</div>
+            </div>
+            <a href="#kits-prontos" class="px-4 py-2 rounded-xl bg-aqua-50 hover:bg-aqua-100 text-aqua-800 text-xs font-bold transition">
+              Escolher →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 2: Kits Pré-Montados -->
+  <section id="kits-prontos" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-aqua-600">Praticidade para sua festa</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-aqua-900">Kits Pré-Montados</h2>
+        <p class="text-sm text-slate-600">Escolha um dos nossos combos prontos e avance direto para o agendamento da data e horário.</p>
+      </div>
+
+      <div id="preset-kits-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Seção 3: Monte seu Kit -->
+  <section id="monte-seu-kit" class="py-16 sm:py-20 bg-aqua-50/70 border-y border-aqua-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-aqua-600">Personalize tudo</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-aqua-900">Monte seu Kit</h2>
+        <p class="text-sm text-slate-600">Selecione cada item abaixo e veja o valor atualizado na hora.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Opções -->
+        <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-aqua-100 soft-shadow space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="space-y-1.5">
+              <label for="kit-size" class="text-xs font-bold uppercase tracking-wider text-aqua-800">1. Tamanho do Bolo</label>
+              <select id="kit-size" onchange="updateCustomKit()"
+                class="w-full h-11 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-sm text-slate-700 focus:outline-none focus:border-aqua-500">
+                <option value="110" data-label="Bolo P (10–15 pessoas)">P — 10 a 15 pessoas (R$ 110,00)</option>
+                <option value="155" data-label="Bolo M (20–25 pessoas)" selected>M — 20 a 25 pessoas (R$ 155,00)</option>
+                <option value="210" data-label="Bolo G (30–40 pessoas)">G — 30 a 40 pessoas (R$ 210,00)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="kit-flavor" class="text-xs font-bold uppercase tracking-wider text-aqua-800">2. Massa do Bolo</label>
+              <select id="kit-flavor" onchange="updateCustomKit()"
+                class="w-full h-11 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-sm text-slate-700 focus:outline-none focus:border-aqua-500">
+                <option value="Chocolate">Chocolate</option>
+                <option value="Baunilha">Baunilha</option>
+                <option value="Red Velvet">Red Velvet</option>
+                <option value="Cenoura">Cenoura</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="kit-filling" class="text-xs font-bold uppercase tracking-wider text-aqua-800">3. Recheio</label>
+              <select id="kit-filling" onchange="updateCustomKit()"
+                class="w-full h-11 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-sm text-slate-700 focus:outline-none focus:border-aqua-500">
+                <option value="Brigadeiro Tradicional">Brigadeiro Tradicional</option>
+                <option value="Ninho com Nutella">Ninho com Nutella</option>
+                <option value="Beijinho">Beijinho</option>
+                <option value="Doce de Leite com Nozes">Doce de Leite com Nozes</option>
+                <option value="Morango com Chantilly">Morango com Chantilly</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="kit-sweets" class="text-xs font-bold uppercase tracking-wider text-aqua-800">4. Docinhos Artesanais</label>
+              <select id="kit-sweets" onchange="updateCustomKit()"
+                class="w-full h-11 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-sm text-slate-700 focus:outline-none focus:border-aqua-500">
+                <option value="0" data-label="Sem docinhos">Não incluir (R$ 0,00)</option>
+                <option value="65" data-label="50 docinhos sortidos" selected>50 unidades (+ R$ 65,00)</option>
+                <option value="120" data-label="100 docinhos sortidos">100 unidades (+ R$ 120,00)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5 sm:col-span-2">
+              <label for="kit-savory" class="text-xs font-bold uppercase tracking-wider text-aqua-800">5. Salgadinhos Fritos</label>
+              <select id="kit-savory" onchange="updateCustomKit()"
+                class="w-full h-11 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-sm text-slate-700 focus:outline-none focus:border-aqua-500">
+                <option value="0" data-label="Sem salgadinhos">Não incluir (R$ 0,00)</option>
+                <option value="55" data-label="50 salgadinhos">50 unidades (+ R$ 55,00)</option>
+                <option value="99" data-label="100 salgadinhos" selected>100 unidades (+ R$ 99,00)</option>
+                <option value="185" data-label="200 salgadinhos">200 unidades (+ R$ 185,00)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="kit-notes" class="text-xs font-bold uppercase tracking-wider text-aqua-800">6. Tema / Observações (opcional)</label>
+            <textarea id="kit-notes" rows="2" oninput="updateCustomKit()" placeholder="Ex.: Cor da decoração, escrita no topo do bolo..."
+              class="w-full p-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-sm text-slate-700 focus:outline-none focus:border-aqua-500 resize-none"></textarea>
+          </div>
+        </div>
+
+        <!-- Resumo em Tempo Real -->
+        <div class="lg:col-span-4 bg-white rounded-3xl p-6 border-2 border-aqua-300 soft-shadow space-y-4">
+          <h3 class="font-display text-xl font-bold text-aqua-900">Resumo do seu Kit</h3>
+          <div id="custom-kit-summary" class="space-y-2 text-sm text-slate-600 border-y border-aqua-100 py-4"></div>
+          <div class="flex items-end justify-between">
+            <span class="text-xs font-bold uppercase text-slate-500">Total Estimado</span>
+            <span id="custom-kit-total" class="text-2xl font-extrabold text-aqua-700">R$ 0,00</span>
+          </div>
+          <button onclick="applyCustomKitToSchedule()"
+            class="w-full py-3 rounded-full bg-aqua-500 hover:bg-aqua-600 text-white font-bold text-sm transition shadow-md shadow-aqua-200">
+            Usar este Kit no Agendamento
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 4: Agendamento de Data e Horário -->
+  <section id="agendamento" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-aqua-600">Reserve sua data</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-aqua-900">Agendamento Online</h2>
+        <p class="text-sm text-slate-600">Escolha o dia, o horário de retirada ou entrega e confirme seu pedido.</p>
+      </div>
+
+      <form onsubmit="confirmSchedule(event)" class="bg-aqua-50/40 rounded-3xl p-6 sm:p-8 border border-aqua-200 soft-shadow space-y-6">
+        <!-- Kit Selecionado -->
+        <div class="p-4 rounded-2xl bg-white border border-aqua-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-aqua-600">Kit Selecionado</div>
+            <div id="sched-selected-kit" class="text-sm font-bold text-aqua-900">Nenhum kit selecionado ainda (monte ou escolha acima)</div>
+          </div>
+          <div id="sched-selected-price" class="text-lg font-extrabold text-aqua-700 shrink-0">R$ 0,00</div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="sched-name" class="text-xs font-bold uppercase tracking-wider text-aqua-800">Seu Nome</label>
+            <input id="sched-name" type="text" required placeholder="Ex.: Maria Oliveira"
+              class="w-full h-11 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="sched-phone" class="text-xs font-bold uppercase tracking-wider text-aqua-800">WhatsApp</label>
+            <input id="sched-phone" type="tel" required placeholder="(11) 99999-9999"
+              class="w-full h-11 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="sched-date" class="text-xs font-bold uppercase tracking-wider text-aqua-800">Data da Festa / Retirada</label>
+            <input id="sched-date" type="date" required
+              class="w-full h-11 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="sched-time" class="text-xs font-bold uppercase tracking-wider text-aqua-800">Horário</label>
+            <select id="sched-time" required
+              class="w-full h-11 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500">
+              <option value="">Selecione o horário...</option>
+              <option value="09:00">09:00</option>
+              <option value="10:30">10:30</option>
+              <option value="12:00">12:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:30">15:30</option>
+              <option value="17:00">17:00</option>
+              <option value="18:30">18:30</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3.5 rounded-full bg-aqua-500 hover:bg-aqua-600 text-white font-bold text-sm transition shadow-lg shadow-aqua-200">
+          Confirmar Agendamento
+        </button>
+
+        <!-- Confirmação Visual -->
+        <div id="sched-confirmation" class="hidden p-4 rounded-2xl bg-aqua-100/70 border border-aqua-300 text-aqua-900 space-y-3">
+          <div class="font-bold text-sm">✅ Agendamento registrado com sucesso!</div>
+          <pre id="sched-receipt" class="text-xs font-mono bg-white p-3 rounded-xl border border-aqua-200 whitespace-pre-wrap"></pre>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="copyReceipt()"
+              class="px-4 py-2 rounded-full bg-white border border-aqua-300 text-aqua-800 text-xs font-bold hover:bg-aqua-50 transition">
+              Copiar Resumo
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Seção 5: Quem Somos -->
+  <section id="quem-somos" class="py-16 sm:py-20 bg-aqua-50/70 border-t border-aqua-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-5">
+        <div class="bg-white rounded-3xl p-8 border border-aqua-100 soft-shadow text-center space-y-3">
+          <div class="w-20 h-20 mx-auto rounded-full bg-aqua-500 text-white flex items-center justify-center font-display text-3xl font-bold shadow-lg shadow-aqua-200">
+            DS
+          </div>
+          <div class="font-display text-2xl font-bold text-aqua-900">Doce Sabor</div>
+          <p class="text-xs uppercase tracking-widest text-aqua-600 font-semibold">Confeitaria & Kits Festa</p>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-aqua-600">Nossa História</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-aqua-900">Quem Somos</h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          A <strong class="text-aqua-800">Doce Sabor</strong> nasceu com o propósito de tornar cada comemoração mais leve, bonita e saborosa. Preparamos nossos kits festa com ingredientes frescos, carinho em cada detalhe e pontualidade na entrega ou retirada.
+        </p>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Seja para um aniversário em família, uma festa infantil ou uma celebração especial, nosso compromisso é oferecer qualidade, sabor marcante e um atendimento rápido.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="bg-aqua-900 text-aqua-100 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="font-display text-base font-bold text-white">Doce Sabor — Kits Festa</div>
+      <div class="text-aqua-200">© 2026 Doce Sabor. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full bg-aqua-800 text-white text-xs font-bold shadow-xl"></div>
+
+  <script>
+    const PRESET_KITS = [
+      {
+        id: 'essencial',
+        name: 'Kit Festa Essencial',
+        serves: 'Até 15 pessoas',
+        price: 169.90,
+        emoji: '🎉',
+        items: ['1 Bolo P decorado (1,5kg)', '30 Docinhos sortidos', '50 Salgadinhos fritos']
+      },
+      {
+        id: 'familia',
+        name: 'Kit Festa Família',
+        serves: 'Até 25 pessoas',
+        price: 269.90,
+        emoji: '🎂',
+        featured: true,
+        items: ['1 Bolo M decorado (2,5kg)', '60 Docinhos sortidos', '100 Salgadinhos fritos']
+      },
+      {
+        id: 'super',
+        name: 'Kit Super Festa',
+        serves: 'Até 40 pessoas',
+        price: 399.90,
+        emoji: '✨',
+        items: ['1 Bolo G decorado (4kg)', '100 Docinhos sortidos', '200 Salgadinhos fritos']
+      }
+    ];
+
+    let selectedOrder = {
+      title: 'Nenhum kit selecionado',
+      details: '',
+      total: 0
+    };
+
+    function formatBRL(value) {
+      return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function renderPresetKits() {
+      const grid = document.getElementById('preset-kits-grid');
+      grid.innerHTML = PRESET_KITS.map(kit => `
+        <div class="bg-white rounded-3xl p-6 border ${kit.featured ? 'border-2 border-aqua-400 soft-shadow' : 'border-aqua-100 shadow-sm'} flex flex-col justify-between space-y-5 relative">
+          ${kit.featured ? '<span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-aqua-500 text-white text-[10px] font-bold uppercase tracking-wider">Mais pedido</span>' : ''}
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-aqua-50 border border-aqua-100 flex items-center justify-center text-2xl">${kit.emoji}</div>
+            <div>
+              <h3 class="font-display text-xl font-bold text-aqua-900">${kit.name}</h3>
+              <p class="text-xs font-semibold text-aqua-600">${kit.serves}</p>
+            </div>
+            <ul class="space-y-1.5 text-sm text-slate-600 pt-2 border-t border-aqua-50">
+              ${kit.items.map(i => `<li class="flex items-center gap-2"><span class="text-aqua-500">✓</span>${i}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="space-y-3 pt-2">
+            <div class="text-2xl font-extrabold text-aqua-800">${formatBRL(kit.price)}</div>
+            <button onclick="selectPresetKit('${kit.id}')"
+              class="w-full py-2.5 rounded-full ${kit.featured ? 'bg-aqua-500 hover:bg-aqua-600 text-white' : 'bg-aqua-50 hover:bg-aqua-100 text-aqua-800'} font-bold text-sm transition">
+              Escolher este Kit
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectPresetKit(id) {
+      const kit = PRESET_KITS.find(k => k.id === id);
+      if (!kit) return;
+      selectedOrder = {
+        title: `${kit.name} (${kit.serves})`,
+        details: kit.items.join(' • '),
+        total: kit.price
+      };
+      updateScheduleDisplay();
+      document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
+      showToast(`${kit.name} selecionado!`);
+    }
+
+    function updateCustomKit() {
+      const sizeEl = document.getElementById('kit-size');
+      const flavorEl = document.getElementById('kit-flavor');
+      const fillingEl = document.getElementById('kit-filling');
+      const sweetsEl = document.getElementById('kit-sweets');
+      const savoryEl = document.getElementById('kit-savory');
+      const notesEl = document.getElementById('kit-notes');
+
+      const sizePrice = Number(sizeEl.value) || 0;
+      const sweetsPrice = Number(sweetsEl.value) || 0;
+      const savoryPrice = Number(savoryEl.value) || 0;
+      const total = sizePrice + sweetsPrice + savoryPrice;
+
+      const sizeLabel = sizeEl.options[sizeEl.selectedIndex].dataset.label;
+      const sweetsLabel = sweetsEl.options[sweetsEl.selectedIndex].dataset.label;
+      const savoryLabel = savoryEl.options[savoryEl.selectedIndex].dataset.label;
+      const notes = notesEl.value.trim();
+
+      const summary = document.getElementById('custom-kit-summary');
+      summary.innerHTML = `
+        <div><strong class="text-aqua-900">Bolo:</strong> ${sizeLabel}</div>
+        <div><strong class="text-aqua-900">Massa:</strong> ${flavorEl.value}</div>
+        <div><strong class="text-aqua-900">Recheio:</strong> ${fillingEl.value}</div>
+        <div><strong class="text-aqua-900">Docinhos:</strong> ${sweetsLabel}</div>
+        <div><strong class="text-aqua-900">Salgadinhos:</strong> ${savoryLabel}</div>
+        ${notes ? `<div><strong class="text-aqua-900">Obs.:</strong> ${notes}</div>` : ''}
+      `;
+      document.getElementById('custom-kit-total').textContent = formatBRL(total);
+
+      return {
+        title: `Kit Personalizado — ${sizeLabel}`,
+        details: `Massa: ${flavorEl.value} | Recheio: ${fillingEl.value} | ${sweetsLabel} | ${savoryLabel}${notes ? ' | Obs: ' + notes : ''}`,
+        total
+      };
+    }
+
+    function applyCustomKitToSchedule() {
+      selectedOrder = updateCustomKit();
+      updateScheduleDisplay();
+      document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
+      showToast('Kit personalizado adicionado ao agendamento!');
+    }
+
+    function updateScheduleDisplay() {
+      document.getElementById('sched-selected-kit').textContent = selectedOrder.title;
+      document.getElementById('sched-selected-price').textContent = formatBRL(selectedOrder.total);
+    }
+
+    function confirmSchedule(event) {
+      event.preventDefault();
+      const name = document.getElementById('sched-name').value.trim();
+      const phone = document.getElementById('sched-phone').value.trim();
+      const date = document.getElementById('sched-date').value;
+      const time = document.getElementById('sched-time').value;
+      if (!name || !phone || !date || !time) return;
+
+      const [y, m, d] = date.split('-');
+      const brDate = `${d}/${m}/${y}`;
+
+      const receipt =
+`🍰 AGENDAMENTO — DOCE SABOR
+Cliente: ${name}
+WhatsApp: ${phone}
+Data: ${brDate} às ${time}
+Kit: ${selectedOrder.title}
+${selectedOrder.details ? 'Itens: ' + selectedOrder.details + '\n' : ''}Valor Estimado: ${formatBRL(selectedOrder.total)}`;
+
+      document.getElementById('sched-receipt').textContent = receipt;
+      document.getElementById('sched-confirmation').classList.remove('hidden');
+      showToast('Agendamento confirmado!');
+    }
+
+    function copyReceipt() {
+      const text = document.getElementById('sched-receipt').textContent || '';
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Resumo copiado!');
+      } catch (e) {
+        showToast('Não foi possível copiar.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Define data mínima como hoje
+    const dateInput = document.getElementById('sched-date');
+    if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+
+    renderPresetKits();
+    selectedOrder = updateCustomKit();
+    updateScheduleDisplay();
+  </script>
+</body>
+</html>
