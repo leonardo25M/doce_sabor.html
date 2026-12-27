@@ -88,14 +88,40 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-extrabold text-aqua-900">⚡ Atalhos — Kits Pré-Montados</h2>
-            <p class="text-xs text-slate-500">Clique para preencher o pedido automaticamente com os valores em Dinheiro/Pix, Débito e Crédito.</p>
+            <p class="text-xs text-slate-500">Escolha primeiro a quantidade de pessoas e depois o tipo do kit para preencher o pedido automaticamente.</p>
           </div>
           <button type="button" onclick="openPresetModal()"
             class="px-3.5 py-2 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
             ➕ Adicionar Kit
           </button>
         </div>
-        <div id="presets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+        <!-- Seletor Organizado em 2 Passos -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-3.5 rounded-2xl bg-aqua-50/50 border border-aqua-200 items-end">
+          <div class="md:col-span-4 space-y-1">
+            <label for="preset-group-select" class="text-[11px] font-bold uppercase text-aqua-800">1. Para quantas pessoas?</label>
+            <select id="preset-group-select" onchange="onPresetGroupChange()"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs sm:text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500"></select>
+          </div>
+          <div class="md:col-span-5 space-y-1">
+            <label for="preset-option-select" class="text-[11px] font-bold uppercase text-aqua-800">2. Qual opção de kit?</label>
+            <select id="preset-option-select" onchange="renderPresetPreview()"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs sm:text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500"></select>
+          </div>
+          <div class="md:col-span-3 flex gap-2">
+            <button type="button" onclick="applySelectedPreset()"
+              class="flex-1 h-10 px-3 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
+              Usar este Kit
+            </button>
+            <button type="button" onclick="deleteSelectedPreset()" title="Remover este kit selecionado"
+              class="h-10 px-3 rounded-xl bg-white hover:bg-red-50 border border-aqua-200 hover:border-red-200 text-slate-400 hover:text-red-500 text-sm font-bold transition">
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <!-- Prévia do Kit Selecionado -->
+        <div id="preset-preview" class="p-3.5 rounded-2xl bg-aqua-50/40 border border-aqua-200/80 text-xs text-slate-700"></div>
       </div>
 
       <!-- Formulário de Novo Agendamento -->
@@ -215,6 +241,14 @@
                 class="h-9 px-3.5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
                 + Adicionar Bolo
               </button>
+            </div>
+            <!-- Seletor Exclusivo de Sabores de Bolo -->
+            <div class="pt-2 border-t border-aqua-100 flex flex-col sm:flex-row sm:items-center gap-2">
+              <label for="cake-flavor-select" class="text-[11px] font-bold uppercase text-aqua-800 whitespace-nowrap">🍰 Sabor do Bolo:</label>
+              <select id="cake-flavor-select" onchange="onCakeFlavorSelect(this.value)"
+                class="flex-1 h-9 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs font-semibold text-aqua-900 focus:outline-none focus:border-aqua-500">
+                <option value="">Escolha o sabor do bolo (opcional)...</option>
+              </select>
             </div>
             <div id="selected-cakes-list" class="flex flex-wrap gap-1.5"></div>
           </div>
@@ -476,8 +510,15 @@
       </div>
       <form onsubmit="saveNewPreset(event)" class="space-y-3">
         <div>
-          <label class="text-xs font-bold uppercase text-aqua-800">Nome do Kit *</label>
-          <input id="pm-name" type="text" required placeholder="Ex.: Kit Festa G"
+          <label class="text-xs font-bold uppercase text-aqua-800">1. Grupo / Para quantas pessoas? *</label>
+          <input id="pm-group" type="text" list="pm-group-list" required placeholder="Ex.: Kit 10, Kit 120, Kit Salgados 15..."
+            class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          <datalist id="pm-group-list"></datalist>
+          <p class="text-[10px] text-slate-500 mt-0.5">Escolha um grupo existente ou digite um novo para criar.</p>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-aqua-800">2. Opção do Kit *</label>
+          <input id="pm-option" type="text" required placeholder="Ex.: Salgados Fritos, Mini Pizza, Misto..."
             class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
         </div>
         <div>
@@ -487,7 +528,7 @@
         </div>
         <div>
           <label class="text-xs font-bold uppercase text-aqua-800">Itens do Kit *</label>
-          <textarea id="pm-items" rows="3" required placeholder="Ex.: 1 Bolo 3kg + 100 Coxinha + 50 Docinhos"
+          <textarea id="pm-items" rows="3" required placeholder="Ex.: 1 Bolo 3kg&#10;100 Coxinha&#10;50 Docinhos"
             class="mt-1 w-full p-3 rounded-xl border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
@@ -524,27 +565,223 @@
     const DEFAULT_WHATSAPP_TEMPLATE = 'Olá, {cliente}! Sou o entregador da Doce Sabor. Estou saindo com o seu pedido ({kit}) para {endereco}, previsto para às {horario}. Valor: {dinheiro} (Dinheiro/Pix) ou {cartao} (Cartão).';
     const DEFAULT_CATALOG = [
       'Coxinha',
-      'Salgado de Presunto',
-      'Salgado de Queijo',
-      'Salgado de Carne',
-      'Hamburguinho',
-      'Mini Hotdog',
-      'Bolo 1kg',
-      'Bolo 2kg',
-      'Bolo 3kg',
-      'Bolo 4kg',
-      'Bolo 5kg',
-      'Bolo 6kg',
-      'Bolo 7kg',
-      'Bolo 8kg',
-      'Bolo 9kg',
-      'Bolo 10kg'
+      'Bolinha de carne',
+      'Bolinha de queijo',
+      'Bolinha de presunto e queijo',
+      'Mini pizza de queijo',
+      'Mini pizza de calabresa com queijo',
+      'Lanchinho de frango',
+      'Lanchinho de hot dog',
+      'Lanchinho de hambúrguer',
+      'Assadinho de frango',
+      'Assadinho de salsicha com cheddar',
+      'Brigadeiro tradicional',
+      'Brigadeiro de Ninho',
+      'Algodão doce com marshmallow (copo bolha 400ml)',
+      'Pipoca doce com balas de goma (copo bolha 400ml)',
+      'Pirulito de chocolate'
+    ];
+    const DEFAULT_CAKE_FLAVORS = [
+      'Beijinho (Massa branca ou de Chocolate)',
+      'Beijinho com Abacaxi (Massa branca)',
+      'Brigadeiro de Ninho Trufado (Massa branca ou de Chocolate)',
+      'Brigadeiro Tradicional (Massa branca ou de Chocolate)',
+      'Chocolate Trufado + Doce de leite feito com Leite Condensado Moça cozido (Massa de Chocolate)',
+      'Dois amores (Brigadeiro de Ninho + chocolate trufado) Massa branca ou de Chocolate',
+      'Doce de leite com Ameixa, feito com leite condensado Moça cozido (Massa branca)',
+      'Doce de leite com Nozes, feito com leite condensado Moça cozido (Massa branca)',
+      'Doce de leite com Coco, feito com leite condensado Moça cozido (Massa branca)',
+      'Doce de leite com Abacaxi, feito com leite condensado Moça cozido (Massa branca)',
+      'Ninho com abacaxi (Massa branca)',
+      'Ninho com morango (Massa branca ou de chocolate) * Terá acréscimo',
+      'Prestígio (Massa branca ou de chocolate)',
+      'Olho de sogra (Massa branca)',
+      'Sensação (Massa de chocolate ou branca)'
     ];
 
     const DEFAULT_PRESETS = [
-      { id: 'pre_1', name: 'Kit 10', price: 129.90, items: '1 Bolo 1kg\n10 Coxinha' },
-      { id: 'pre_2', name: 'Kit 20', price: 199.90, items: '1 Bolo 2kg\n10 Coxinha\n10 Salgado de Presunto' },
-      { id: 'pre_3', name: 'Kit 30', price: 299.90, items: '1 Bolo 3kg\n10 Coxinha\n10 Salgado de Carne\n10 Mini Hotdog' }
+      // KIT 10 PESSOAS
+      { id: 'pre_10_1', name: 'Kit 10 — Salgados Fritos', price: 240.00, items: '1 Bolo 1kg\n20 Brigadeiro tradicional\n20 Brigadeiro de Ninho\n20 Coxinha\n20 Bolinha de carne\n20 Bolinha de queijo\n20 Bolinha de presunto e queijo' },
+      { id: 'pre_10_2', name: 'Kit 10 — Mini Pizza', price: 280.00, items: '1 Bolo 1kg\n20 Brigadeiro tradicional\n20 Brigadeiro de Ninho\n20 Mini pizza de queijo\n20 Coxinha\n20 Bolinha de carne\n20 Bolinha de queijo\n20 Bolinha de presunto e queijo' },
+      { id: 'pre_10_3', name: 'Kit 10 — Lanchinho de Frango', price: 300.00, items: '1 Bolo 1kg\n20 Brigadeiro tradicional\n20 Brigadeiro de Ninho\n20 Lanchinho de frango\n20 Coxinha\n20 Bolinha de carne\n20 Bolinha de queijo\n20 Bolinha de presunto e queijo' },
+      { id: 'pre_10_4', name: 'Kit 10 — Lanchinho de Hot Dog', price: 300.00, items: '1 Bolo 1kg\n20 Brigadeiro tradicional\n20 Brigadeiro de Ninho\n20 Lanchinho de hot dog\n20 Coxinha\n20 Bolinha de carne\n20 Bolinha de queijo\n20 Bolinha de presunto e queijo' },
+      { id: 'pre_10_5', name: 'Kit 10 — Lanchinho de Hambúrguer', price: 320.00, items: '1 Bolo 1kg\n20 Brigadeiro tradicional\n20 Brigadeiro de Ninho\n20 Lanchinho de hambúrguer\n20 Coxinha\n20 Bolinha de carne\n20 Bolinha de queijo\n20 Bolinha de presunto e queijo' },
+      { id: 'pre_10_6', name: 'Kit 10 — Lanchinhos e Mini Pizza', price: 370.00, items: '1 Bolo 1kg\n20 Brigadeiro tradicional\n20 Brigadeiro de Ninho\n20 Lanchinho de hambúrguer\n20 Lanchinho de hot dog\n20 Lanchinho de frango\n20 Mini pizza de queijo\n20 Coxinha\n20 Bolinha de carne\n20 Bolinha de queijo\n20 Bolinha de presunto e queijo' },
+
+      // KIT 15 PESSOAS
+      { id: 'pre_15_1', name: 'Kit 15 — Salgados Fritos', price: 330.00, items: '1 Bolo 1kg\n25 Brigadeiro tradicional\n25 Brigadeiro de Ninho\n40 Coxinha\n40 Bolinha de carne\n40 Bolinha de queijo\n30 Bolinha de presunto e queijo' },
+      { id: 'pre_15_2', name: 'Kit 15 — Mini Pizza', price: 380.00, items: '1 Bolo 1kg\n25 Brigadeiro tradicional\n25 Brigadeiro de Ninho\n30 Mini pizza de queijo\n40 Coxinha\n40 Bolinha de carne\n40 Bolinha de queijo\n30 Bolinha de presunto e queijo' },
+      { id: 'pre_15_3', name: 'Kit 15 — Lanchinho de Frango', price: 420.00, items: '1 Bolo 1kg\n25 Brigadeiro tradicional\n25 Brigadeiro de Ninho\n30 Lanchinho de frango\n40 Coxinha\n40 Bolinha de carne\n40 Bolinha de queijo\n30 Bolinha de presunto e queijo' },
+      { id: 'pre_15_4', name: 'Kit 15 — Lanchinho de Hot Dog', price: 420.00, items: '1 Bolo 1kg\n25 Brigadeiro tradicional\n25 Brigadeiro de Ninho\n30 Lanchinho de hot dog\n40 Coxinha\n40 Bolinha de carne\n40 Bolinha de queijo\n30 Bolinha de presunto e queijo' },
+      { id: 'pre_15_5', name: 'Kit 15 — Lanchinho de Hambúrguer', price: 450.00, items: '1 Bolo 1kg\n25 Brigadeiro tradicional\n25 Brigadeiro de Ninho\n30 Lanchinho de hambúrguer\n40 Coxinha\n40 Bolinha de carne\n40 Bolinha de queijo\n30 Bolinha de presunto e queijo' },
+      { id: 'pre_15_6', name: 'Kit 15 — Lanchinhos e Mini Pizza', price: 520.00, items: '1 Bolo 1kg\n25 Brigadeiro tradicional\n25 Brigadeiro de Ninho\n25 Lanchinho de hambúrguer\n25 Lanchinho de hot dog\n25 Lanchinho de frango\n25 Mini pizza de queijo\n40 Coxinha\n40 Bolinha de carne\n40 Bolinha de queijo\n30 Bolinha de presunto e queijo' },
+
+      // KIT 20 PESSOAS
+      { id: 'pre_20_1', name: 'Kit 20 — Salgados Fritos', price: 430.00, items: '1 Bolo 2kg\n30 Brigadeiro tradicional\n30 Brigadeiro de Ninho\n50 Coxinha\n50 Bolinha de carne\n50 Bolinha de queijo\n50 Bolinha de presunto e queijo' },
+      { id: 'pre_20_2', name: 'Kit 20 — Mini Pizza', price: 480.00, items: '1 Bolo 2kg\n30 Brigadeiro tradicional\n30 Brigadeiro de Ninho\n40 Mini pizza de queijo\n50 Coxinha\n50 Bolinha de carne\n50 Bolinha de queijo\n50 Bolinha de presunto e queijo' },
+      { id: 'pre_20_3', name: 'Kit 20 — Lanchinho de Frango', price: 530.00, items: '1 Bolo 2kg\n30 Brigadeiro tradicional\n30 Brigadeiro de Ninho\n40 Lanchinho de frango\n50 Coxinha\n50 Bolinha de carne\n50 Bolinha de queijo\n50 Bolinha de presunto e queijo' },
+      { id: 'pre_20_4', name: 'Kit 20 — Lanchinho de Hot Dog', price: 530.00, items: '1 Bolo 2kg\n30 Brigadeiro tradicional\n30 Brigadeiro de Ninho\n40 Lanchinho de hot dog\n50 Coxinha\n50 Bolinha de carne\n50 Bolinha de queijo\n50 Bolinha de presunto e queijo' },
+      { id: 'pre_20_5', name: 'Kit 20 — Lanchinho de Hambúrguer', price: 570.00, items: '1 Bolo 2kg\n30 Brigadeiro tradicional\n30 Brigadeiro de Ninho\n40 Lanchinho de hambúrguer\n50 Coxinha\n50 Bolinha de carne\n50 Bolinha de queijo\n50 Bolinha de presunto e queijo' },
+      { id: 'pre_20_6', name: 'Kit 20 — Lanchinhos e Mini Pizza', price: 650.00, items: '1 Bolo 2kg\n30 Brigadeiro tradicional\n30 Brigadeiro de Ninho\n35 Lanchinho de hambúrguer\n35 Lanchinho de hot dog\n35 Lanchinho de frango\n35 Mini pizza de queijo\n50 Coxinha\n50 Bolinha de carne\n50 Bolinha de queijo\n50 Bolinha de presunto e queijo' },
+
+      // KIT 30 PESSOAS
+      { id: 'pre_30_1', name: 'Kit 30 — Salgados Fritos', price: 600.00, items: '1 Bolo 3kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n75 Coxinha\n75 Bolinha de carne\n75 Bolinha de queijo\n75 Bolinha de presunto e queijo' },
+      { id: 'pre_30_2', name: 'Kit 30 — Mini Pizza', price: 710.00, items: '1 Bolo 3kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n60 Mini pizza de queijo\n75 Coxinha\n75 Bolinha de carne\n75 Bolinha de queijo\n75 Bolinha de presunto e queijo' },
+      { id: 'pre_30_3', name: 'Kit 30 — Lanchinho de Frango', price: 770.00, items: '1 Bolo 3kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n60 Lanchinho de frango\n75 Coxinha\n75 Bolinha de carne\n75 Bolinha de queijo\n75 Bolinha de presunto e queijo' },
+      { id: 'pre_30_4', name: 'Kit 30 — Lanchinho de Hot Dog', price: 770.00, items: '1 Bolo 3kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n60 Lanchinho de hot dog\n75 Coxinha\n75 Bolinha de carne\n75 Bolinha de queijo\n75 Bolinha de presunto e queijo' },
+      { id: 'pre_30_5', name: 'Kit 30 — Lanchinho de Hambúrguer', price: 820.00, items: '1 Bolo 3kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n60 Lanchinho de hambúrguer\n75 Coxinha\n75 Bolinha de carne\n75 Bolinha de queijo\n75 Bolinha de presunto e queijo' },
+      { id: 'pre_30_6', name: 'Kit 30 — Lanchinhos e Mini Pizza', price: 940.00, items: '1 Bolo 3kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n45 Lanchinho de hambúrguer\n45 Lanchinho de hot dog\n45 Lanchinho de frango\n45 Mini pizza de queijo\n75 Coxinha\n75 Bolinha de carne\n75 Bolinha de queijo\n75 Bolinha de presunto e queijo' },
+
+      // KIT 40 PESSOAS
+      { id: 'pre_40_1', name: 'Kit 40 — Salgados Fritos', price: 830.00, items: '1 Bolo 4kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n100 Coxinha\n100 Bolinha de carne\n100 Bolinha de queijo\n100 Bolinha de presunto e queijo' },
+      { id: 'pre_40_2', name: 'Kit 40 — Mini Pizza', price: 970.00, items: '1 Bolo 4kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n80 Mini pizza de queijo\n100 Coxinha\n100 Bolinha de carne\n100 Bolinha de queijo\n100 Bolinha de presunto e queijo' },
+      { id: 'pre_40_3', name: 'Kit 40 — Lanchinho de Frango', price: 1050.00, items: '1 Bolo 4kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n80 Lanchinho de frango\n100 Coxinha\n100 Bolinha de carne\n100 Bolinha de queijo\n100 Bolinha de presunto e queijo' },
+      { id: 'pre_40_4', name: 'Kit 40 — Lanchinho de Hot Dog', price: 1050.00, items: '1 Bolo 4kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n80 Lanchinho de hot dog\n100 Coxinha\n100 Bolinha de carne\n100 Bolinha de queijo\n100 Bolinha de presunto e queijo' },
+      { id: 'pre_40_5', name: 'Kit 40 — Lanchinho de Hambúrguer', price: 1120.00, items: '1 Bolo 4kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n80 Lanchinho de hambúrguer\n100 Coxinha\n100 Bolinha de carne\n100 Bolinha de queijo\n100 Bolinha de presunto e queijo' },
+      { id: 'pre_40_6', name: 'Kit 40 — Lanchinhos e Mini Pizza', price: 1270.00, items: '1 Bolo 4kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n50 Lanchinho de hambúrguer\n50 Lanchinho de hot dog\n50 Lanchinho de frango\n50 Mini pizza de queijo\n100 Coxinha\n100 Bolinha de carne\n100 Bolinha de queijo\n100 Bolinha de presunto e queijo' },
+
+      // KIT 50 PESSOAS
+      { id: 'pre_50_1', name: 'Kit 50 — Salgados Fritos', price: 1000.00, items: '1 Bolo 5kg\n70 Brigadeiro tradicional\n60 Brigadeiro de Ninho\n125 Coxinha\n125 Bolinha de carne\n125 Bolinha de queijo\n125 Bolinha de presunto e queijo' },
+      { id: 'pre_50_2', name: 'Kit 50 — Mini Pizza', price: 1200.00, items: '1 Bolo 5kg\n70 Brigadeiro tradicional\n60 Brigadeiro de Ninho\n100 Mini pizza de queijo\n125 Coxinha\n125 Bolinha de carne\n125 Bolinha de queijo\n125 Bolinha de presunto e queijo' },
+      { id: 'pre_50_3', name: 'Kit 50 — Lanchinho de Frango', price: 1300.00, items: '1 Bolo 5kg\n70 Brigadeiro tradicional\n60 Brigadeiro de Ninho\n100 Lanchinho de frango\n125 Coxinha\n125 Bolinha de carne\n125 Bolinha de queijo\n125 Bolinha de presunto e queijo' },
+      { id: 'pre_50_4', name: 'Kit 50 — Lanchinho de Hot Dog', price: 1300.00, items: '1 Bolo 5kg\n70 Brigadeiro tradicional\n60 Brigadeiro de Ninho\n100 Lanchinho de hot dog\n125 Coxinha\n125 Bolinha de carne\n125 Bolinha de queijo\n125 Bolinha de presunto e queijo' },
+      { id: 'pre_50_5', name: 'Kit 50 — Lanchinho de Hambúrguer', price: 1400.00, items: '1 Bolo 5kg\n70 Brigadeiro tradicional\n60 Brigadeiro de Ninho\n100 Lanchinho de hambúrguer\n125 Coxinha\n125 Bolinha de carne\n125 Bolinha de queijo\n125 Bolinha de presunto e queijo' },
+      { id: 'pre_50_6', name: 'Kit 50 — Lanchinhos e Mini Pizza', price: 1570.00, items: '1 Bolo 5kg\n70 Brigadeiro tradicional\n60 Brigadeiro de Ninho\n65 Lanchinho de hambúrguer\n65 Lanchinho de hot dog\n65 Lanchinho de frango\n65 Mini pizza de queijo\n125 Coxinha\n125 Bolinha de carne\n125 Bolinha de queijo\n125 Bolinha de presunto e queijo' },
+
+      // KIT 60 PESSOAS
+      { id: 'pre_60_1', name: 'Kit 60 — Salgados Fritos', price: 1200.00, items: '1 Bolo 6kg\n80 Brigadeiro tradicional\n80 Brigadeiro de Ninho\n150 Coxinha\n150 Bolinha de carne\n150 Bolinha de queijo\n150 Bolinha de presunto e queijo' },
+      { id: 'pre_60_2', name: 'Kit 60 — Mini Pizza', price: 1400.00, items: '1 Bolo 6kg\n80 Brigadeiro tradicional\n80 Brigadeiro de Ninho\n120 Mini pizza de queijo\n150 Coxinha\n150 Bolinha de carne\n150 Bolinha de queijo\n150 Bolinha de presunto e queijo' },
+      { id: 'pre_60_3', name: 'Kit 60 — Lanchinho de Frango', price: 1500.00, items: '1 Bolo 6kg\n80 Brigadeiro tradicional\n80 Brigadeiro de Ninho\n120 Lanchinho de frango\n150 Coxinha\n150 Bolinha de carne\n150 Bolinha de queijo\n150 Bolinha de presunto e queijo' },
+      { id: 'pre_60_4', name: 'Kit 60 — Lanchinho de Hot Dog', price: 1500.00, items: '1 Bolo 6kg\n80 Brigadeiro tradicional\n80 Brigadeiro de Ninho\n120 Lanchinho de hot dog\n150 Coxinha\n150 Bolinha de carne\n150 Bolinha de queijo\n150 Bolinha de presunto e queijo' },
+      { id: 'pre_60_5', name: 'Kit 60 — Lanchinho de Hambúrguer', price: 1620.00, items: '1 Bolo 6kg\n80 Brigadeiro tradicional\n80 Brigadeiro de Ninho\n120 Lanchinho de hambúrguer\n150 Coxinha\n150 Bolinha de carne\n150 Bolinha de queijo\n150 Bolinha de presunto e queijo' },
+      { id: 'pre_60_6', name: 'Kit 60 — Lanchinhos e Mini Pizza', price: 1820.00, items: '1 Bolo 6kg\n80 Brigadeiro tradicional\n80 Brigadeiro de Ninho\n75 Lanchinho de hambúrguer\n75 Lanchinho de hot dog\n75 Lanchinho de frango\n75 Mini pizza de queijo\n150 Coxinha\n150 Bolinha de carne\n150 Bolinha de queijo\n150 Bolinha de presunto e queijo' },
+
+      // KIT 70 PESSOAS
+      { id: 'pre_70_1', name: 'Kit 70 — Salgados Fritos', price: 1400.00, items: '1 Bolo 7kg\n95 Brigadeiro tradicional\n95 Brigadeiro de Ninho\n175 Coxinha\n175 Bolinha de carne\n175 Bolinha de queijo\n175 Bolinha de presunto e queijo' },
+      { id: 'pre_70_2', name: 'Kit 70 — Mini Pizza', price: 1620.00, items: '1 Bolo 7kg\n95 Brigadeiro tradicional\n95 Brigadeiro de Ninho\n140 Mini pizza de queijo\n175 Coxinha\n175 Bolinha de carne\n175 Bolinha de queijo\n175 Bolinha de presunto e queijo' },
+      { id: 'pre_70_3', name: 'Kit 70 — Lanchinho de Frango', price: 1750.00, items: '1 Bolo 7kg\n95 Brigadeiro tradicional\n95 Brigadeiro de Ninho\n140 Lanchinho de frango\n175 Coxinha\n175 Bolinha de carne\n175 Bolinha de queijo\n175 Bolinha de presunto e queijo' },
+      { id: 'pre_70_4', name: 'Kit 70 — Lanchinho de Hot Dog', price: 1750.00, items: '1 Bolo 7kg\n95 Brigadeiro tradicional\n95 Brigadeiro de Ninho\n140 Lanchinho de hot dog\n175 Coxinha\n175 Bolinha de carne\n175 Bolinha de queijo\n175 Bolinha de presunto e queijo' },
+      { id: 'pre_70_5', name: 'Kit 70 — Lanchinho de Hambúrguer', price: 1900.00, items: '1 Bolo 7kg\n95 Brigadeiro tradicional\n95 Brigadeiro de Ninho\n140 Lanchinho de hambúrguer\n175 Coxinha\n175 Bolinha de carne\n175 Bolinha de queijo\n175 Bolinha de presunto e queijo' },
+      { id: 'pre_70_6', name: 'Kit 70 — Lanchinhos e Mini Pizza', price: 2120.00, items: '1 Bolo 7kg\n95 Brigadeiro tradicional\n95 Brigadeiro de Ninho\n90 Lanchinho de hambúrguer\n90 Lanchinho de hot dog\n90 Lanchinho de frango\n90 Mini pizza de queijo\n175 Coxinha\n175 Bolinha de carne\n175 Bolinha de queijo\n175 Bolinha de presunto e queijo' },
+
+      // KIT 80 PESSOAS
+      { id: 'pre_80_1', name: 'Kit 80 — Salgados Fritos', price: 1600.00, items: '1 Bolo 8kg\n110 Brigadeiro tradicional\n110 Brigadeiro de Ninho\n200 Coxinha\n200 Bolinha de carne\n200 Bolinha de queijo\n200 Bolinha de presunto e queijo' },
+      { id: 'pre_80_2', name: 'Kit 80 — Mini Pizza', price: 1850.00, items: '1 Bolo 8kg\n110 Brigadeiro tradicional\n110 Brigadeiro de Ninho\n160 Mini pizza de queijo\n200 Coxinha\n200 Bolinha de carne\n200 Bolinha de queijo\n200 Bolinha de presunto e queijo' },
+      { id: 'pre_80_3', name: 'Kit 80 — Lanchinho de Frango', price: 2000.00, items: '1 Bolo 8kg\n110 Brigadeiro tradicional\n110 Brigadeiro de Ninho\n160 Lanchinho de frango\n200 Coxinha\n200 Bolinha de carne\n200 Bolinha de queijo\n200 Bolinha de presunto e queijo' },
+      { id: 'pre_80_4', name: 'Kit 80 — Lanchinho de Hot Dog', price: 2000.00, items: '1 Bolo 8kg\n110 Brigadeiro tradicional\n110 Brigadeiro de Ninho\n160 Lanchinho de hot dog\n200 Coxinha\n200 Bolinha de carne\n200 Bolinha de queijo\n200 Bolinha de presunto e queijo' },
+      { id: 'pre_80_5', name: 'Kit 80 — Lanchinho de Hambúrguer', price: 2150.00, items: '1 Bolo 8kg\n110 Brigadeiro tradicional\n110 Brigadeiro de Ninho\n160 Lanchinho de hambúrguer\n200 Coxinha\n200 Bolinha de carne\n200 Bolinha de queijo\n200 Bolinha de presunto e queijo' },
+      { id: 'pre_80_6', name: 'Kit 80 — Lanchinhos e Mini Pizza', price: 2420.00, items: '1 Bolo 8kg\n110 Brigadeiro tradicional\n110 Brigadeiro de Ninho\n100 Lanchinho de hambúrguer\n100 Lanchinho de hot dog\n100 Lanchinho de frango\n100 Mini pizza de queijo\n200 Coxinha\n200 Bolinha de carne\n200 Bolinha de queijo\n200 Bolinha de presunto e queijo' },
+
+      // KIT 100 PESSOAS
+      { id: 'pre_100_1', name: 'Kit 100 — Salgados Fritos', price: 2000.00, items: '1 Bolo 10kg\n135 Brigadeiro tradicional\n135 Brigadeiro de Ninho\n250 Coxinha\n250 Bolinha de carne\n250 Bolinha de queijo\n250 Bolinha de presunto e queijo' },
+      { id: 'pre_100_2', name: 'Kit 100 — Mini Pizza', price: 2300.00, items: '1 Bolo 10kg\n135 Brigadeiro tradicional\n135 Brigadeiro de Ninho\n200 Mini pizza de queijo\n250 Coxinha\n250 Bolinha de carne\n250 Bolinha de queijo\n250 Bolinha de presunto e queijo' },
+      { id: 'pre_100_3', name: 'Kit 100 — Lanchinho de Frango', price: 2500.00, items: '1 Bolo 10kg\n135 Brigadeiro tradicional\n135 Brigadeiro de Ninho\n200 Lanchinho de frango\n250 Coxinha\n250 Bolinha de carne\n250 Bolinha de queijo\n250 Bolinha de presunto e queijo' },
+      { id: 'pre_100_4', name: 'Kit 100 — Lanchinho de Hot Dog', price: 2500.00, items: '1 Bolo 10kg\n135 Brigadeiro tradicional\n135 Brigadeiro de Ninho\n200 Lanchinho de hot dog\n250 Coxinha\n250 Bolinha de carne\n250 Bolinha de queijo\n250 Bolinha de presunto e queijo' },
+      { id: 'pre_100_5', name: 'Kit 100 — Lanchinho de Hambúrguer', price: 2700.00, items: '1 Bolo 10kg\n135 Brigadeiro tradicional\n135 Brigadeiro de Ninho\n200 Lanchinho de hambúrguer\n250 Coxinha\n250 Bolinha de carne\n250 Bolinha de queijo\n250 Bolinha de presunto e queijo' },
+      { id: 'pre_100_6', name: 'Kit 100 — Lanchinhos e Mini Pizza', price: 3000.00, items: '1 Bolo 10kg\n135 Brigadeiro tradicional\n135 Brigadeiro de Ninho\n125 Lanchinho de hambúrguer\n125 Lanchinho de hot dog\n125 Lanchinho de frango\n125 Mini pizza de queijo\n250 Coxinha\n250 Bolinha de carne\n250 Bolinha de queijo\n250 Bolinha de presunto e queijo' },
+
+      // KIT DE BOLO E DOCES
+      { id: 'bd_15', name: 'Kit Bolo e Doces — 15 Pessoas', price: 220.00, items: '1kg de bolo decorado\n25 Brigadeiro tradicional\n25 Brigadeiro de Ninho' },
+      { id: 'bd_20', name: 'Kit Bolo e Doces — 20 Pessoas', price: 290.00, items: '2kg de bolo decorado\n35 Brigadeiro tradicional\n35 Brigadeiro de Ninho' },
+      { id: 'bd_30', name: 'Kit Bolo e Doces — 30 Pessoas', price: 390.00, items: '3kg de bolo decorado\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho' },
+      { id: 'bd_40', name: 'Kit Bolo e Doces — 40 Pessoas', price: 470.00, items: '4kg de bolo decorado (1kg decorado com tema + 3kg com chantilly branco para corte)\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho' },
+      { id: 'bd_50', name: 'Kit Bolo e Doces — 50 Pessoas', price: 560.00, items: '5kg de bolo decorado (1kg decorado com tema + 4kg com chantilly branco para corte)\n70 Brigadeiro tradicional\n60 Brigadeiro de Ninho' },
+      { id: 'bd_60', name: 'Kit Bolo e Doces — 60 Pessoas', price: 660.00, items: '6kg de bolo decorado (1kg decorado com tema + 5kg com chantilly branco para corte)\n80 Brigadeiro tradicional\n80 Brigadeiro de Ninho' },
+      { id: 'bd_70', name: 'Kit Bolo e Doces — 70 Pessoas', price: 760.00, items: '7kg de bolo decorado (1kg decorado com tema + 6kg com chantilly branco para corte)\n95 Brigadeiro tradicional\n95 Brigadeiro de Ninho' },
+
+      // KIT DE BOLO / DOCES E ITENS INFANTIS
+      { id: 'bdi_1', name: 'Kit Bolo, Doces e Infantis — Kit 1', price: 300.00, items: '1kg de bolo decorado\n10 algodão doce com marshmallow (copo bolha 400ml)\n10 pipoca doce com balas de goma (copo bolha 400ml)\n10 pirulito de chocolate\n25 brigadeiro tradicional' },
+      { id: 'bdi_2', name: 'Kit Bolo, Doces e Infantis — Kit 2', price: 360.00, items: '2kg de bolo decorado\n10 algodão doce com marshmallow (copo bolha 400ml)\n10 pipoca doce com balas de goma (copo bolha 400ml)\n10 pirulito de chocolate\n25 brigadeiro tradicional' },
+      { id: 'bdi_3', name: 'Kit Bolo, Doces e Infantis — Kit 3', price: 470.00, items: '3kg de bolo decorado\n15 algodão doce com marshmallow (copo bolha 400ml)\n15 pipoca doce com balas de goma (copo bolha 400ml)\n15 pirulito de chocolate\n50 brigadeiro tradicional' },
+      { id: 'bdi_4', name: 'Kit Bolo, Doces e Infantis — Kit 4', price: 560.00, items: '4kg de bolo decorado (1kg decorado com tema + 3kg com chantilly branco para corte)\n15 algodão doce com marshmallow (copo bolha 400ml)\n15 pipoca doce com balas de goma (copo bolha 400ml)\n15 pirulito de chocolate\n50 brigadeiro tradicional' },
+      { id: 'bdi_5', name: 'Kit Bolo, Doces e Infantis — Kit 5', price: 660.00, items: '5kg de bolo decorado (1kg decorado com tema + 4kg com chantilly branco para corte)\n15 algodão doce com marshmallow (copo bolha 400ml)\n15 pipoca doce com balas de goma (copo bolha 400ml)\n15 pirulito de chocolate\n50 brigadeiro tradicional' },
+
+      // KIT SALGADOS 15 A 100 PESSOAS
+      { id: 'sal_15_hd', name: 'Kit Salgados 15 — Hot Dog', price: 240.00, items: '30 lanchinho de hot dog\n30 coxinha\n30 bolinha de carne\n30 bolinha de queijo\n30 bolinha de presunto e queijo' },
+      { id: 'sal_15_fr', name: 'Kit Salgados 15 — Frango', price: 240.00, items: '30 lanchinho de frango\n30 coxinha\n30 bolinha de carne\n30 bolinha de queijo\n30 bolinha de presunto e queijo' },
+      { id: 'sal_15_hb', name: 'Kit Salgados 15 — Hambúrguer', price: 260.00, items: '30 lanchinho de hambúrguer\n30 coxinha\n30 bolinha de carne\n30 bolinha de queijo\n30 bolinha de presunto e queijo' },
+      { id: 'sal_15_mi', name: 'Kit Salgados 15 — Misto', price: 320.00, items: '20 lanchinho de hambúrguer\n20 lanchinho de hot dog\n20 lanchinho de frango\n20 mini pizza de queijo\n30 coxinha\n30 bolinha de carne\n30 bolinha de queijo\n30 bolinha de presunto e queijo' },
+
+      { id: 'sal_20_mp', name: 'Kit Salgados 20 — Mini Pizza', price: 230.00, items: '40 mini pizza de queijo\n40 coxinha\n40 bolinha de carne\n40 bolinha de queijo\n40 bolinha de presunto e queijo' },
+      { id: 'sal_20_hd', name: 'Kit Salgados 20 — Hot Dog', price: 320.00, items: '40 lanchinho de hot dog\n40 coxinha\n40 bolinha de carne\n40 bolinha de queijo\n40 bolinha de presunto e queijo' },
+      { id: 'sal_20_fr', name: 'Kit Salgados 20 — Frango', price: 320.00, items: '40 lanchinho de frango\n40 coxinha\n40 bolinha de carne\n40 bolinha de queijo\n40 bolinha de presunto e queijo' },
+      { id: 'sal_20_hb', name: 'Kit Salgados 20 — Hambúrguer', price: 350.00, items: '40 lanchinho de hambúrguer\n40 coxinha\n40 bolinha de carne\n40 bolinha de queijo\n40 bolinha de presunto e queijo' },
+      { id: 'sal_20_mi', name: 'Kit Salgados 20 — Misto', price: 420.00, items: '25 lanchinho de hambúrguer\n25 lanchinho de hot dog\n25 lanchinho de frango\n25 mini pizza de queijo\n40 coxinha\n40 bolinha de carne\n40 bolinha de queijo\n40 bolinha de presunto e queijo' },
+
+      { id: 'sal_30_tr', name: 'Kit Salgados 30 — Tradicional', price: 300.00, items: '75 coxinha\n75 bolinha de carne\n75 bolinha de queijo\n75 bolinha de presunto e queijo' },
+      { id: 'sal_30_mp', name: 'Kit Salgados 30 — Mini Pizza', price: 340.00, items: '60 mini pizza de queijo\n60 coxinha\n60 bolinha de carne\n60 bolinha de queijo\n60 bolinha de presunto e queijo' },
+      { id: 'sal_30_hd', name: 'Kit Salgados 30 — Hot Dog', price: 480.00, items: '60 lanchinho de hot dog\n60 coxinha\n60 bolinha de carne\n60 bolinha de queijo\n60 bolinha de presunto e queijo' },
+      { id: 'sal_30_fr', name: 'Kit Salgados 30 — Frango', price: 480.00, items: '60 lanchinho de frango\n60 coxinha\n60 bolinha de carne\n60 bolinha de queijo\n60 bolinha de presunto e queijo' },
+      { id: 'sal_30_hb', name: 'Kit Salgados 30 — Hambúrguer', price: 520.00, items: '60 lanchinho de hambúrguer\n60 coxinha\n60 bolinha de carne\n60 bolinha de queijo\n60 bolinha de presunto e queijo' },
+      { id: 'sal_30_mi', name: 'Kit Salgados 30 — Misto', price: 650.00, items: '40 lanchinho de hambúrguer\n40 lanchinho de hot dog\n40 lanchinho de frango\n40 mini pizza de queijo\n60 coxinha\n60 bolinha de carne\n60 bolinha de queijo\n60 bolinha de presunto e queijo' },
+
+      { id: 'sal_40_tr', name: 'Kit Salgados 40 — Tradicional', price: 400.00, items: '100 coxinha\n100 bolinha de carne\n100 bolinha de queijo\n100 bolinha de presunto e queijo' },
+      { id: 'sal_40_mp', name: 'Kit Salgados 40 — Mini Pizza', price: 460.00, items: '80 mini pizza de queijo\n80 coxinha\n80 bolinha de carne\n80 bolinha de queijo\n80 bolinha de presunto e queijo' },
+      { id: 'sal_40_hd', name: 'Kit Salgados 40 — Hot Dog', price: 640.00, items: '80 lanchinho de hot dog\n80 coxinha\n80 bolinha de carne\n80 bolinha de queijo\n80 bolinha de presunto e queijo' },
+      { id: 'sal_40_fr', name: 'Kit Salgados 40 — Frango', price: 640.00, items: '80 lanchinho de frango\n80 coxinha\n80 bolinha de carne\n80 bolinha de queijo\n80 bolinha de presunto e queijo' },
+      { id: 'sal_40_hb', name: 'Kit Salgados 40 — Hambúrguer', price: 690.00, items: '80 lanchinho de hambúrguer\n80 coxinha\n80 bolinha de carne\n80 bolinha de queijo\n80 bolinha de presunto e queijo' },
+      { id: 'sal_40_mi', name: 'Kit Salgados 40 — Misto', price: 850.00, items: '50 lanchinho de hambúrguer\n50 lanchinho de hot dog\n50 lanchinho de frango\n50 mini pizza de queijo\n80 coxinha\n80 bolinha de carne\n80 bolinha de queijo\n80 bolinha de presunto e queijo' },
+
+      { id: 'sal_50_tr', name: 'Kit Salgados 50 — Tradicional', price: 500.00, items: '125 coxinha\n125 bolinha de carne\n125 bolinha de queijo\n125 bolinha de presunto e queijo' },
+      { id: 'sal_50_mp', name: 'Kit Salgados 50 — Mini Pizza', price: 560.00, items: '100 mini pizza de queijo\n100 coxinha\n100 bolinha de carne\n100 bolinha de queijo\n100 bolinha de presunto e queijo' },
+      { id: 'sal_50_hd', name: 'Kit Salgados 50 — Hot Dog', price: 800.00, items: '100 lanchinho de hot dog\n100 coxinha\n100 bolinha de carne\n100 bolinha de queijo\n100 bolinha de presunto e queijo' },
+      { id: 'sal_50_fr', name: 'Kit Salgados 50 — Frango', price: 800.00, items: '100 lanchinho de frango\n100 coxinha\n100 bolinha de carne\n100 bolinha de queijo\n100 bolinha de presunto e queijo' },
+      { id: 'sal_50_hb', name: 'Kit Salgados 50 — Hambúrguer', price: 860.00, items: '100 lanchinho de hambúrguer\n100 coxinha\n100 bolinha de carne\n100 bolinha de queijo\n100 bolinha de presunto e queijo' },
+      { id: 'sal_50_mi', name: 'Kit Salgados 50 — Misto', price: 1240.00, items: '65 lanchinho de hambúrguer\n65 lanchinho de hot dog\n65 lanchinho de frango\n65 mini pizza de queijo\n100 coxinha\n100 bolinha de carne\n100 bolinha de queijo\n100 bolinha de presunto e queijo' },
+
+      { id: 'sal_60_tr', name: 'Kit Salgados 60 — Tradicional', price: 600.00, items: '150 coxinha\n150 bolinha de carne\n150 bolinha de queijo\n150 bolinha de presunto e queijo' },
+      { id: 'sal_60_mp', name: 'Kit Salgados 60 — Mini Pizza', price: 680.00, items: '120 mini pizza de queijo\n120 coxinha\n120 bolinha de carne\n120 bolinha de queijo\n120 bolinha de presunto e queijo' },
+      { id: 'sal_60_hd', name: 'Kit Salgados 60 — Hot Dog', price: 960.00, items: '120 lanchinho de hot dog\n120 coxinha\n120 bolinha de carne\n120 bolinha de queijo\n120 bolinha de presunto e queijo' },
+      { id: 'sal_60_fr', name: 'Kit Salgados 60 — Frango', price: 960.00, items: '120 lanchinho de frango\n120 coxinha\n120 bolinha de carne\n120 bolinha de queijo\n120 bolinha de presunto e queijo' },
+      { id: 'sal_60_hb', name: 'Kit Salgados 60 — Hambúrguer', price: 1030.00, items: '120 lanchinho de hambúrguer\n120 coxinha\n120 bolinha de carne\n120 bolinha de queijo\n120 bolinha de presunto e queijo' },
+      { id: 'sal_60_mi', name: 'Kit Salgados 60 — Misto', price: 1450.00, items: '75 lanchinho de hambúrguer\n75 lanchinho de hot dog\n75 lanchinho de frango\n75 mini pizza de queijo\n120 coxinha\n120 bolinha de carne\n120 bolinha de queijo\n120 bolinha de presunto e queijo' },
+
+      { id: 'sal_70_tr', name: 'Kit Salgados 70 — Tradicional', price: 700.00, items: '175 coxinha\n175 bolinha de carne\n175 bolinha de queijo\n175 bolinha de presunto e queijo' },
+      { id: 'sal_70_mp', name: 'Kit Salgados 70 — Mini Pizza', price: 780.00, items: '140 mini pizza de queijo\n140 coxinha\n140 bolinha de carne\n140 bolinha de queijo\n140 bolinha de presunto e queijo' },
+      { id: 'sal_70_hd', name: 'Kit Salgados 70 — Hot Dog', price: 1120.00, items: '140 lanchinho de hot dog\n140 coxinha\n140 bolinha de carne\n140 bolinha de queijo\n140 bolinha de presunto e queijo' },
+      { id: 'sal_70_fr', name: 'Kit Salgados 70 — Frango', price: 1120.00, items: '140 lanchinho de frango\n140 coxinha\n140 bolinha de carne\n140 bolinha de queijo\n140 bolinha de presunto e queijo' },
+      { id: 'sal_70_hb', name: 'Kit Salgados 70 — Hambúrguer', price: 1200.00, items: '140 lanchinho de hambúrguer\n140 coxinha\n140 bolinha de carne\n140 bolinha de queijo\n140 bolinha de presunto e queijo' },
+      { id: 'sal_70_mi', name: 'Kit Salgados 70 — Misto', price: 1650.00, items: '90 lanchinho de hambúrguer\n90 lanchinho de hot dog\n90 lanchinho de frango\n90 mini pizza de queijo\n140 coxinha\n140 bolinha de carne\n140 bolinha de queijo\n140 bolinha de presunto e queijo' },
+
+      { id: 'sal_80_tr', name: 'Kit Salgados 80 — Tradicional', price: 800.00, items: '200 coxinha\n200 bolinha de carne\n200 bolinha de queijo\n200 bolinha de presunto e queijo' },
+      { id: 'sal_80_mp', name: 'Kit Salgados 80 — Mini Pizza', price: 880.00, items: '160 mini pizza de queijo\n160 coxinha\n160 bolinha de carne\n160 bolinha de queijo\n160 bolinha de presunto e queijo' },
+      { id: 'sal_80_hd', name: 'Kit Salgados 80 — Hot Dog', price: 1280.00, items: '160 lanchinho de hot dog\n160 coxinha\n160 bolinha de carne\n160 bolinha de queijo\n160 bolinha de presunto e queijo' },
+      { id: 'sal_80_fr', name: 'Kit Salgados 80 — Frango', price: 1280.00, items: '160 lanchinho de frango\n160 coxinha\n160 bolinha de carne\n160 bolinha de queijo\n160 bolinha de presunto e queijo' },
+      { id: 'sal_80_hb', name: 'Kit Salgados 80 — Hambúrguer', price: 1380.00, items: '160 lanchinho de hambúrguer\n160 coxinha\n160 bolinha de carne\n160 bolinha de queijo\n160 bolinha de presunto e queijo' },
+      { id: 'sal_80_mi', name: 'Kit Salgados 80 — Misto', price: 1850.00, items: '100 lanchinho de hambúrguer\n100 lanchinho de hot dog\n100 lanchinho de frango\n100 mini pizza de queijo\n160 coxinha\n160 bolinha de carne\n160 bolinha de queijo\n160 bolinha de presunto e queijo' },
+
+      { id: 'sal_100_tr', name: 'Kit Salgados 100 — Tradicional', price: 1000.00, items: '250 coxinha\n250 bolinha de carne\n250 bolinha de queijo\n250 bolinha de presunto e queijo' },
+      { id: 'sal_100_mp', name: 'Kit Salgados 100 — Mini Pizza', price: 1100.00, items: '200 mini pizza de queijo\n200 coxinha\n200 bolinha de carne\n200 bolinha de queijo\n200 bolinha de presunto e queijo' },
+      { id: 'sal_100_hd', name: 'Kit Salgados 100 — Hot Dog', price: 1600.00, items: '200 lanchinho de hot dog\n200 coxinha\n200 bolinha de carne\n200 bolinha de queijo\n200 bolinha de presunto e queijo' },
+      { id: 'sal_100_fr', name: 'Kit Salgados 100 — Frango', price: 1600.00, items: '200 lanchinho de frango\n200 coxinha\n200 bolinha de carne\n200 bolinha de queijo\n200 bolinha de presunto e queijo' },
+      { id: 'sal_100_hb', name: 'Kit Salgados 100 — Hambúrguer', price: 1700.00, items: '200 lanchinho de hambúrguer\n200 coxinha\n200 bolinha de carne\n200 bolinha de queijo\n200 bolinha de presunto e queijo' },
+      { id: 'sal_100_mi', name: 'Kit Salgados 100 — Misto', price: 2200.00, items: '125 lanchinho de hambúrguer\n125 lanchinho de hot dog\n125 lanchinho de frango\n125 mini pizza de queijo\n200 coxinha\n200 bolinha de carne\n200 bolinha de queijo\n200 bolinha de presunto e queijo' },
+
+      // LANCHINHOS (UNIDADE)
+      { id: 'lan_fr', name: 'Lanchinhos — Frango (unidade)', price: 4.50, items: '1 Lanchinho de frango com maionese Hellmanns e alface no pão de batata' },
+      { id: 'lan_hd', name: 'Lanchinhos — Hot Dog (unidade)', price: 4.50, items: '1 Lanchinho de hot dog com purê de batata caseiro, maionese Hellmanns, catchup e batata palha' },
+      { id: 'lan_hb', name: 'Lanchinhos — Hambúrguer Artesanal (unidade)', price: 4.90, items: '1 Lanchinho de hambúrguer artesanal com queijo cheddar cremoso, tomate e alface no pão de batata' },
+
+      // KIT DE ASSADOS E FRITOS
+      { id: 'af_100', name: 'Kit Assados e Fritos — 100 Unidades', price: 200.00, items: '20 assadinho de frango\n20 assadinho de salsicha com cheddar\n20 mini pizza de calabresa com queijo\n20 bolinha de carne\n20 coxinha' },
+      { id: 'af_150', name: 'Kit Assados e Fritos — 150 Unidades', price: 250.00, items: '20 assadinho de frango\n20 assadinho de salsicha com cheddar\n20 mini pizza de calabresa com queijo\n25 coxinha\n25 bolinha de carne\n20 bolinha de queijo\n20 bolinha de presunto e queijo' },
+      { id: 'af_200', name: 'Kit Assados e Fritos — 200 Unidades', price: 320.00, items: '25 assadinho de frango\n25 assadinho de salsicha com cheddar\n25 mini pizza de calabresa com queijo\n35 coxinha\n30 bolinha de carne\n30 bolinha de queijo\n30 bolinha de presunto e queijo' },
+      { id: 'af_240', name: 'Kit Assados e Fritos — 240 Unidades', price: 360.00, items: '30 assadinho de frango\n30 assadinho de salsicha com cheddar\n30 mini pizza de calabresa com queijo\n40 coxinha\n40 bolinha de carne\n35 bolinha de queijo\n35 bolinha de presunto e queijo' },
+      { id: 'af_320', name: 'Kit Assados e Fritos — 320 Unidades', price: 450.00, items: '40 assadinho de frango\n40 assadinho de salsicha com cheddar\n40 mini pizza de calabresa com queijo\n50 coxinha\n50 bolinha de carne\n50 bolinha de queijo\n50 bolinha de presunto e queijo' },
+      { id: 'af_400', name: 'Kit Assados e Fritos — 400 Unidades', price: 500.00, items: '50 assadinho de frango\n50 assadinho de salsicha com cheddar\n50 mini pizza de calabresa com queijo\n65 coxinha\n65 bolinha de carne\n60 bolinha de queijo\n60 bolinha de presunto e queijo' },
+
+      // KIT DE ASSADOS E LANCHINHOS
+      { id: 'al_60', name: 'Kit Assados e Lanchinhos — 60 Unidades', price: 180.00, items: '20 lanchinho de hambúrguer artesanal\n20 lanchinho de hot dog\n20 assadinho de salsicha com cheddar' },
+      { id: 'al_100', name: 'Kit Assados e Lanchinhos — 100 Unidades', price: 280.00, items: '20 lanchinho de hambúrguer artesanal\n20 lanchinho de hot dog\n20 assadinho de frango\n20 assadinho de salsicha com cheddar\n20 mini pizza de queijo' },
+      { id: 'al_150', name: 'Kit Assados e Lanchinhos — 150 Unidades', price: 400.00, items: '30 lanchinho de hambúrguer artesanal\n30 lanchinho de hot dog\n30 assadinho de frango\n30 assadinho de salsicha com cheddar\n30 mini pizza de queijo' },
+      { id: 'al_200', name: 'Kit Assados e Lanchinhos — 200 Unidades', price: 500.00, items: '40 lanchinho de hambúrguer artesanal\n40 lanchinho de hot dog\n40 assadinho de frango\n40 assadinho de salsicha com cheddar\n40 mini pizza de queijo' },
+      { id: 'al_250', name: 'Kit Assados e Lanchinhos — 250 Unidades', price: 650.00, items: '50 lanchinho de hambúrguer artesanal\n50 lanchinho de hot dog\n50 assadinho de frango\n50 assadinho de salsicha com cheddar\n50 mini pizza de queijo' },
+
+      // KIT DE LANCHINHOS E MINI PIZZAS
+      { id: 'lm_100', name: 'Kit Lanchinhos e Mini Pizzas — 100 Unidades', price: 320.00, items: '20 lanchinho de hambúrguer artesanal\n20 lanchinho de hot dog\n20 lanchinho de frango\n20 mini pizza de queijo\n20 mini pizza de calabresa com queijo' },
+      { id: 'lm_150', name: 'Kit Lanchinhos e Mini Pizzas — 150 Unidades', price: 460.00, items: '30 lanchinho de hambúrguer artesanal\n30 lanchinho de hot dog\n30 lanchinho de frango\n30 mini pizza de queijo\n30 mini pizza de calabresa com queijo' },
+      { id: 'lm_200', name: 'Kit Lanchinhos e Mini Pizzas — 200 Unidades', price: 600.00, items: '40 lanchinho de hambúrguer artesanal\n40 lanchinho de hot dog\n40 lanchinho de frango\n40 mini pizza de queijo\n40 mini pizza de calabresa com queijo' },
+      { id: 'lm_250', name: 'Kit Lanchinhos e Mini Pizzas — 250 Unidades', price: 750.00, items: '50 lanchinho de hambúrguer artesanal\n50 lanchinho de hot dog\n50 lanchinho de frango\n50 mini pizza de queijo\n50 mini pizza de calabresa com queijo' }
     ];
 
     const SAMPLE_ORDERS = [
@@ -1004,25 +1241,128 @@
     }
 
     function renderPresets() {
-      const grid = document.getElementById('presets-grid');
-      if (!grid) return;
-      grid.innerHTML = presets.map(p => `
-        <div class="relative group">
-          <button type="button" onclick="applyPresetById('${p.id}')"
-            class="w-full h-full text-left p-3 pr-8 rounded-2xl bg-aqua-50/70 hover:bg-aqua-100 border border-aqua-200 transition">
-            <div class="text-xs font-extrabold text-aqua-900">${p.name}</div>
-            <div class="text-[11px] font-bold text-emerald-700 mt-0.5">
-              💵 Dinheiro / Pix: ${formatMoney(p.price)}
-            </div>
-            <div class="text-[11px] font-bold text-indigo-700">
-              💳 Cartão (Débito / Crédito): ${formatMoney(calcWithFee(p.price, fees.card))}
-            </div>
-            <div class="text-[11px] text-slate-600 mt-0.5">${p.items}</div>
-          </button>
-          <button type="button" onclick="deletePreset('${p.id}', event)" title="Remover atalho"
-            class="absolute top-2 right-2 w-6 h-6 rounded-lg bg-white/80 hover:bg-red-50 text-slate-400 hover:text-red-500 text-xs font-bold flex items-center justify-center transition">&times;</button>
+      const groupSel = document.getElementById('preset-group-select');
+      const optSel = document.getElementById('preset-option-select');
+      const prevEl = document.getElementById('preset-preview');
+      if (!groupSel || !optSel || !prevEl) return;
+
+      if (!presets.length) {
+        groupSel.innerHTML = '<option value="">Nenhum kit</option>';
+        optSel.innerHTML = '<option value="">—</option>';
+        prevEl.innerHTML = '<div class="text-slate-400">Nenhum kit pré-montado cadastrado. Clique em <strong>➕ Adicionar Kit</strong> para criar.</div>';
+        return;
+      }
+
+      // Agrupa automaticamente pelo prefixo antes de "—" (ex.: "Kit 10", "Kit Salgados 15")
+      const grouped = {};
+      presets.forEach(p => {
+        const parts = String(p.name || '').split('—');
+        const groupName = parts.length > 1 ? parts[0].trim() : 'Outros Kits';
+        if (!grouped[groupName]) grouped[groupName] = [];
+        grouped[groupName].push(p);
+      });
+
+      const sortByNumber = (a, b) => {
+        const na = parseInt((a.match(/\d+/) || [999999])[0], 10);
+        const nb = parseInt((b.match(/\d+/) || [999999])[0], 10);
+        if (na !== nb) return na - nb;
+        return a.localeCompare(b, 'pt-BR');
+      };
+
+      const festaGroups = [];
+      const boloDocesGroups = [];
+      const salgadosGroups = [];
+      const outrosGroups = [];
+
+      Object.keys(grouped).forEach(g => {
+        if (/^kit\s+\d+$/i.test(g)) {
+          festaGroups.push(g);
+        } else if (/^kit\s+salgados/i.test(g)) {
+          salgadosGroups.push(g);
+        } else if (/^kit\s+bolo/i.test(g)) {
+          boloDocesGroups.push(g);
+        } else {
+          outrosGroups.push(g);
+        }
+      });
+
+      festaGroups.sort(sortByNumber);
+      boloDocesGroups.sort(sortByNumber);
+      salgadosGroups.sort(sortByNumber);
+      outrosGroups.sort(sortByNumber);
+
+      const allOrdered = [...festaGroups, ...boloDocesGroups, ...salgadosGroups, ...outrosGroups];
+      const prevGroup = groupSel.value;
+      const activeGroup = allOrdered.includes(prevGroup) ? prevGroup : allOrdered[0];
+
+      const renderOptions = (list) => list.map(g => {
+        const isNumbered = /^kit\s+\d+$/i.test(g) || /^kit\s+salgados\s+\d+$/i.test(g);
+        const label = isNumbered ? `${g} pessoas (${grouped[g].length})` : `${g} (${grouped[g].length})`;
+        return `<option value="${g.replace(/"/g, '&quot;')}" ${g === activeGroup ? 'selected' : ''}>${label}</option>`;
+      }).join('');
+
+      let html = '';
+      if (festaGroups.length) html += `<optgroup label="🎉 Kits Festa (10 a 100 pessoas)">${renderOptions(festaGroups)}</optgroup>`;
+      if (boloDocesGroups.length) html += `<optgroup label="🎂 Kits Bolo & Doces">${renderOptions(boloDocesGroups)}</optgroup>`;
+      if (salgadosGroups.length) html += `<optgroup label="🍤 Kits de Salgados (15 a 100 pessoas)">${renderOptions(salgadosGroups)}</optgroup>`;
+      if (outrosGroups.length) html += `<optgroup label="🍔 Assados, Lanchinhos & Outros">${renderOptions(outrosGroups)}</optgroup>`;
+
+      groupSel.innerHTML = html;
+      window._presetsGrouped = grouped;
+      onPresetGroupChange(true);
+    }
+
+    function onPresetGroupChange(keepOption = false) {
+      const groupSel = document.getElementById('preset-group-select');
+      const optSel = document.getElementById('preset-option-select');
+      if (!groupSel || !optSel) return;
+      const grouped = window._presetsGrouped || {};
+      const list = grouped[groupSel.value] || [];
+      const prevOptId = keepOption ? optSel.value : '';
+
+      optSel.innerHTML = list.map(p => {
+        const parts = String(p.name || '').split('—');
+        const shortName = parts.length > 1 ? parts.slice(1).join('—').trim() : p.name;
+        return `<option value="${p.id}" ${p.id === prevOptId ? 'selected' : ''}>${shortName} — ${formatMoney(p.price)}</option>`;
+      }).join('');
+
+      renderPresetPreview();
+    }
+
+    function renderPresetPreview() {
+      const optSel = document.getElementById('preset-option-select');
+      const prevEl = document.getElementById('preset-preview');
+      if (!optSel || !prevEl) return;
+      const p = presets.find(x => x.id === optSel.value);
+      if (!p) {
+        prevEl.innerHTML = '<div class="text-slate-400">Selecione uma opção de kit acima.</div>';
+        return;
+      }
+      prevEl.innerHTML = `
+        <div class="flex flex-col gap-2">
+          <div class="text-sm font-extrabold text-aqua-900">${p.name}</div>
+          <div class="text-xs text-slate-600 whitespace-pre-line leading-relaxed">${p.items}</div>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold pt-1">
+            <span class="px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800">💵 Dinheiro / Pix: ${formatMoney(p.price)}</span>
+            <span class="px-2 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800">💳 Cartão (Débito / Crédito): ${formatMoney(calcWithFee(p.price, fees.card))}</span>
+          </div>
         </div>
-      `).join('');
+      `;
+    }
+
+    function applySelectedPreset() {
+      const optSel = document.getElementById('preset-option-select');
+      if (!optSel || !optSel.value) return;
+      applyPresetById(optSel.value);
+    }
+
+    function deleteSelectedPreset() {
+      const optSel = document.getElementById('preset-option-select');
+      if (!optSel || !optSel.value) return;
+      presets = presets.filter(p => p.id !== optSel.value);
+      savePresets();
+      renderPresets();
+      showToast('Kit removido dos atalhos.');
     }
 
     function applyPresetById(id) {
@@ -1040,6 +1380,16 @@
     }
 
     function openPresetModal() {
+      const dl = document.getElementById('pm-group-list');
+      if (dl) {
+        const groups = Object.keys(window._presetsGrouped || {});
+        dl.innerHTML = groups.map(g => `<option value="${g.replace(/"/g, '&quot;')}"></option>`).join('');
+      }
+      const groupSel = document.getElementById('preset-group-select');
+      const pmGroup = document.getElementById('pm-group');
+      if (pmGroup && groupSel && groupSel.value) {
+        pmGroup.value = groupSel.value;
+      }
       const m = document.getElementById('preset-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
     }
@@ -1051,14 +1401,28 @@
 
     function saveNewPreset(e) {
       e.preventDefault();
+      const group = document.getElementById('pm-group').value.trim();
+      const option = document.getElementById('pm-option').value.trim();
+      const fullName = `${group} — ${option}`;
+      const newId = 'pre_' + Date.now();
       presets.push({
-        id: 'pre_' + Date.now(),
-        name: document.getElementById('pm-name').value.trim(),
+        id: newId,
+        name: fullName,
         price: parseFloat(document.getElementById('pm-price').value) || 0,
         items: document.getElementById('pm-items').value.trim()
       });
       savePresets();
       renderPresets();
+      const groupSel = document.getElementById('preset-group-select');
+      if (groupSel) {
+        groupSel.value = group;
+        onPresetGroupChange(false);
+        const optSel = document.getElementById('preset-option-select');
+        if (optSel) {
+          optSel.value = newId;
+          renderPresetPreview();
+        }
+      }
       e.target.reset();
       closePresetModal();
       showToast('Kit adicionado aos atalhos!');
@@ -1516,22 +1880,45 @@
       }).join('');
     }
 
+    function renderAll() {
+      renderSummary();
+      renderKitchen();
+      renderDelivery();
+    }
+
     function switchTab(tab) {
       ['pedidos', 'cozinha', 'entregador', 'gerenciar'].forEach(t => {
-        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        const view = document.getElementById('view-' + t);
         const btn = document.getElementById('tab-' + t);
-        btn.className = t === tab
-          ? 'px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-aqua-500 text-white shadow-sm'
-          : 'px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition text-aqua-800 hover:bg-aqua-100';
+        if (view) view.classList.toggle('hidden', t !== tab);
+        if (btn) {
+          btn.className = t === tab
+            ? 'px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-aqua-500 text-white shadow-sm'
+            : 'px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition text-aqua-800 hover:bg-aqua-100';
+        }
       });
       renderAll();
     }
 
-    function renderAll() {
-      renderPresets();
-      renderSummary();
-      renderKitchen();
-      renderDelivery();
+    function renderCakeFlavorSelect() {
+      const sel = document.getElementById('cake-flavor-select');
+      if (!sel) return;
+      const current = sel.value;
+      sel.innerHTML = '<option value="">Escolha o sabor do bolo (opcional)...</option>' +
+        DEFAULT_CAKE_FLAVORS.map(f => `<option value="${f.replace(/"/g, '&quot;')}">${f}</option>`).join('');
+      if (current) sel.value = current;
+    }
+
+    function onCakeFlavorSelect(val) {
+      const notesEl = document.getElementById('f-notes');
+      if (!notesEl || !val) return;
+      const line = `Sabor do bolo: ${val}`;
+      if (/^Sabor do bolo:.*$/m.test(notesEl.value)) {
+        notesEl.value = notesEl.value.replace(/^Sabor do bolo:.*$/m, line);
+      } else {
+        notesEl.value = notesEl.value.trim() ? `${notesEl.value.trim()}\n${line}` : line;
+      }
+      showToast('Sabor do bolo adicionado nas observações!');
     }
 
     // Inicialização
@@ -1544,6 +1931,7 @@
     loadNeighborhoods();
     renderPresets();
     renderCatalog();
+    renderCakeFlavorSelect();
     renderNeighborhoods();
     document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
     document.getElementById('f-time').value = '14:00';
