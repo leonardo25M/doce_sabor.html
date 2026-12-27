@@ -12,7 +12,7 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
             aqua: {
               50: '#f0fdfa',
@@ -32,854 +32,1173 @@
     };
   </script>
   <style>
-    /* Modo escuro seguro isolado via classe no body */
-    body.safe-dark {
-      background-color: #0b1211 !important;
-      color: #e6f4f1 !important;
-    }
-    body.safe-dark header,
-    body.safe-dark section,
-    body.safe-dark .bg-white {
-      background-color: #111c1b !important;
-      color: #e6f4f1 !important;
-      border-color: #213835 !important;
-    }
-    body.safe-dark input,
-    body.safe-dark select,
-    body.safe-dark textarea {
-      background-color: #0d1615 !important;
-      color: #e6f4f1 !important;
-      border-color: #284541 !important;
-    }
-    body.safe-dark .text-aqua-900,
-    body.safe-dark .text-aqua-800,
-    body.safe-dark .text-slate-800 {
-      color: #d5f3ed !important;
-    }
-    body.safe-dark .text-slate-500,
-    body.safe-dark .text-slate-600 {
-      color: #9abcb6 !important;
-    }
+    body { background-color: #f4fefe; color: #0f172a; font-family: 'Inter', sans-serif; transition: background-color 0.2s ease, color 0.2s ease; }
+    body.dark-mode { background-color: #090d0d; color: #e6fffb; }
+    body.dark-mode header { background-color: rgba(12, 18, 18, 0.96) !important; border-color: #134e4a !important; }
+    body.dark-mode .bg-white { background-color: #111818 !important; color: #e6fffb !important; }
+    body.dark-mode .border-aqua-200, body.dark-mode .border-aqua-100 { border-color: #1f4e4a !important; }
+    body.dark-mode .text-aqua-900, body.dark-mode .text-slate-900 { color: #ccfbf1 !important; }
+    body.dark-mode .text-aqua-800, body.dark-mode .text-aqua-700, body.dark-mode .text-slate-800, body.dark-mode .text-slate-700 { color: #99f6e4 !important; }
+    body.dark-mode .text-slate-600, body.dark-mode .text-slate-500 { color: #7aa8a3 !important; }
+    body.dark-mode .bg-aqua-50, body.dark-mode .bg-aqua-50\/40, body.dark-mode .bg-aqua-50\/50, body.dark-mode .bg-aqua-50\/60 { background-color: #0d2422 !important; }
+    body.dark-mode .bg-aqua-100, body.dark-mode .bg-aqua-100\/70 { background-color: #134e4a !important; color: #ccfbf1 !important; }
+    body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background-color: #0b1212 !important; color: #e6fffb !important; border-color: #1f4e4a !important; }
+    body.dark-mode .bg-emerald-50 { background-color: #062b22 !important; border-color: #0f766e !important; color: #a7f3d0 !important; }
+    body.dark-mode .bg-indigo-50 { background-color: #141b36 !important; border-color: #3730a3 !important; color: #c7d2fe !important; }
+    body.dark-mode .bg-amber-50 { background-color: #2b1d06 !important; border-color: #92400e !important; color: #fde68a !important; }
+    body.dark-mode .bg-red-50 { background-color: #2b0c12 !important; border-color: #991b1b !important; color: #fecaca !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @media print {
-      .no-print { display: none !important; }
-      body { background: #fff !important; }
+      header, nav, .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .print-area { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
     }
   </style>
 </head>
-<body class="min-h-screen bg-aqua-50/60 text-slate-800 flex flex-col">
+<body class="min-h-screen flex flex-col">
+
   <!-- Cabeçalho -->
-  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-aqua-200">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-aqua-400 to-aqua-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow-sm">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-aqua-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-aqua-400 to-aqua-600 text-white font-extrabold flex items-center justify-center shadow-sm shrink-0">
           DS
         </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold text-aqua-900 truncate">Doce Sabor</h1>
-            <span id="cloud-status" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-bold bg-amber-50 border-amber-200 text-amber-800">
-              ● Conectando...
-            </span>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-extrabold text-aqua-900 leading-tight">Doce Sabor</h1>
+            <span id="cloud-status" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-aqua-200 bg-aqua-50 text-aqua-800 text-[10px] font-bold">● Conectando...</span>
           </div>
-          <p class="text-[11px] text-slate-500 truncate">Painel de Agendamentos • Cozinha • Entregas</p>
+          <p class="text-[11px] text-aqua-700">Painel de Agendamentos • Cozinha • Entregas</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <nav id="header-nav" class="hidden items-center gap-1.5 bg-aqua-50 p-1 rounded-2xl border border-aqua-200">
+          <button id="tab-pedidos" onclick="switchTab('pedidos')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">1. Kits & Agendamentos</button>
+          <button id="tab-cozinha" onclick="switchTab('cozinha')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">2. Cozinha</button>
+          <button id="tab-entregador" onclick="switchTab('entregador')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">3. Entregador</button>
+          <button id="tab-gerenciar" onclick="switchTab('gerenciar')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">4. Gerenciar Itens & Taxas</button>
+          <button id="tab-estatisticas" onclick="switchTab('estatisticas')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">5. Estatísticas & Relatórios</button>
+        </nav>
         <button id="theme-toggle-btn" type="button" onclick="toggleSafeTheme()" title="Alternar modo claro/escuro"
-          class="h-9 px-3 rounded-xl bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold whitespace-nowrap transition">
+          class="no-print h-9 px-3 rounded-xl bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold whitespace-nowrap shrink-0 transition">
           🌙 Escuro
         </button>
-        <button id="logout-btn" type="button" onclick="logoutFirebase()" title="Sair da conta"
-          class="hidden h-9 px-3 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold whitespace-nowrap transition">
+        <button id="auth-logout-btn" type="button" onclick="window._cloudSignOut && window._cloudSignOut()" title="Sair da conta"
+          class="no-print hidden h-9 px-3 rounded-xl bg-aqua-50 hover:bg-red-50 border border-aqua-200 hover:border-red-200 text-aqua-900 hover:text-red-600 text-xs font-bold whitespace-nowrap shrink-0 transition">
           Sair
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Tela de Login (E-mail e Senha) -->
-  <section id="auth-gate" class="flex-1 flex items-center justify-center px-4 py-10">
-    <div class="w-full max-w-sm bg-white rounded-3xl border border-aqua-200 shadow-lg p-6 space-y-4">
-      <div class="text-center space-y-1">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-aqua-400 to-aqua-600 text-white font-extrabold flex items-center justify-center shadow-sm">
-          DS
-        </div>
-        <h2 class="text-lg font-extrabold text-aqua-900">Acesso Restrito</h2>
-        <p class="text-xs text-slate-500">Entre com o e-mail e senha cadastrados no Firebase.</p>
+  <!-- Tela de Login (Firebase Auth - E-mail e Senha) -->
+  <section id="auth-gate" class="flex-1 max-w-md w-full mx-auto px-3 sm:px-6 py-10 flex items-center justify-center">
+    <form id="auth-login-form" onsubmit="window._cloudSignIn && window._cloudSignIn(event)"
+      class="w-full bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
+      <div class="space-y-1">
+        <h2 class="text-base sm:text-lg font-extrabold text-aqua-900">Entrar no Painel</h2>
+        <p class="text-xs text-slate-500">Use o e-mail e a senha cadastrados no Firebase Authentication.</p>
       </div>
-      <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-3">
-        <div class="space-y-1">
-          <label for="login-email" class="text-xs font-bold uppercase text-aqua-800">E-mail</label>
-          <input id="login-email" type="email" required autocomplete="username" placeholder="docessabor88@gmail.com"
-            class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
-        </div>
-        <div class="space-y-1">
-          <label for="login-password" class="text-xs font-bold uppercase text-aqua-800">Senha</label>
-          <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••"
-            class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
-        </div>
-        <p id="login-error" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
-        <button id="login-submit-btn" type="submit"
-          class="w-full h-11 rounded-2xl bg-aqua-500 hover:bg-aqua-600 text-white font-extrabold text-xs shadow-sm transition">
-          Entrar no Painel
-        </button>
-      </form>
-    </div>
+      <div class="space-y-1">
+        <label for="auth-email" class="text-xs font-bold uppercase text-aqua-800">E-mail</label>
+        <input id="auth-email" type="email" required autocomplete="email" placeholder="equipe@exemplo.com"
+          class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+      </div>
+      <div class="space-y-1">
+        <label for="auth-password" class="text-xs font-bold uppercase text-aqua-800">Senha</label>
+        <input id="auth-password" type="password" required autocomplete="current-password" placeholder="••••••••"
+          class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+      </div>
+      <p id="auth-error" class="hidden text-xs font-bold text-red-600"></p>
+      <button id="auth-submit-btn" type="submit"
+        class="w-full h-11 rounded-2xl bg-gradient-to-r from-aqua-500 to-aqua-600 hover:from-aqua-600 hover:to-aqua-700 text-white font-extrabold text-sm shadow-sm transition">
+        Entrar
+      </button>
+    </form>
   </section>
 
   <!-- Conteúdo Principal -->
   <main id="app-main" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
-    <!-- Navegação de Abas -->
-    <nav class="no-print flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-aqua-200 shadow-sm">
-      <button type="button" data-tab="schedule" onclick="switchTab('schedule')" class="tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-aqua-500 text-white">1. Agendamento</button>
-      <button type="button" data-tab="kitchen" onclick="switchTab('kitchen')" class="tab-btn px-4 py-2 rounded-xl text-xs font-extrabold text-aqua-900 hover:bg-aqua-50">2. Cozinha</button>
-      <button type="button" data-tab="delivery" onclick="switchTab('delivery')" class="tab-btn px-4 py-2 rounded-xl text-xs font-extrabold text-aqua-900 hover:bg-aqua-50">3. Entregador</button>
-      <button type="button" data-tab="catalog" onclick="switchTab('catalog')" class="tab-btn px-4 py-2 rounded-xl text-xs font-extrabold text-aqua-900 hover:bg-aqua-50">4. Itens &amp; Taxas</button>
-      <button type="button" data-tab="stats" onclick="switchTab('stats')" class="tab-btn px-4 py-2 rounded-xl text-xs font-extrabold text-aqua-900 hover:bg-aqua-50">5. Estatísticas &amp; Backup</button>
-    </nav>
 
-    <!-- Feedback visual -->
-    <div id="toast-box" class="hidden rounded-2xl px-4 py-3 text-xs font-bold border"></div>
-
-    <!-- ABA 1: AGENDAMENTO -->
-    <section id="tab-schedule" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <div class="lg:col-span-5 bg-white rounded-3xl border border-aqua-200 p-4 sm:p-5 space-y-4 shadow-sm">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold text-aqua-900 uppercase">Calendário</h2>
-          <div class="flex items-center gap-1">
-            <button type="button" onclick="changeMonth(-1)" class="w-8 h-8 rounded-xl bg-aqua-50 border border-aqua-200 font-bold">‹</button>
-            <span id="calendar-label" class="text-xs font-extrabold px-2 text-aqua-900"></span>
-            <button type="button" onclick="changeMonth(1)" class="w-8 h-8 rounded-xl bg-aqua-50 border border-aqua-200 font-bold">›</button>
-          </div>
-        </div>
-        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-500">
-          <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
-        </div>
-        <div id="calendar-grid" class="grid grid-cols-7 gap-1"></div>
-
-        <div class="pt-2 border-t border-aqua-100 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-aqua-900">Horários do Dia</span>
-            <span id="selected-date-label" class="text-xs font-bold text-aqua-600"></span>
-          </div>
-          <div id="time-slots" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5"></div>
-        </div>
-      </div>
-
-      <form id="order-form" onsubmit="saveOrder(event)" class="lg:col-span-7 bg-white rounded-3xl border border-aqua-200 p-4 sm:p-5 space-y-4 shadow-sm">
+    <!-- ÁREA 1: KITS & AGENDAMENTOS -->
+    <section id="view-pedidos" class="space-y-6">
+      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-extrabold text-aqua-900 uppercase">Novo Agendamento</h2>
-          <button type="button" onclick="openPresetModal()" class="px-3 py-1.5 rounded-xl bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-xs font-bold text-aqua-900">
-            + Novo Kit Salvo
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-aqua-900">⚡ Atalhos — Kits Pré-Montados</h2>
+            <p class="text-xs text-slate-500">Escolha primeiro a quantidade de pessoas e depois o tipo do kit para preencher o pedido automaticamente.</p>
+          </div>
+          <button type="button" onclick="openPresetModal()"
+            class="px-3.5 py-2 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
+            ➕ Adicionar Kit
           </button>
         </div>
 
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-3.5 rounded-2xl bg-aqua-50/50 border border-aqua-200 items-end">
+          <div class="md:col-span-4 space-y-1">
+            <label for="preset-group-select" class="text-[11px] font-bold uppercase text-aqua-800">1. Para quantas pessoas?</label>
+            <select id="preset-group-select" onchange="onPresetGroupChange()"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs sm:text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500"></select>
+          </div>
+          <div class="md:col-span-5 space-y-1">
+            <label for="preset-option-select" class="text-[11px] font-bold uppercase text-aqua-800">2. Qual opção de kit?</label>
+            <select id="preset-option-select" onchange="renderPresetPreview()"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs sm:text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500"></select>
+          </div>
+          <div class="md:col-span-3 flex gap-2">
+            <button type="button" onclick="applySelectedPreset()"
+              class="flex-1 h-10 px-3 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
+              Usar este Kit
+            </button>
+            <button type="button" onclick="openEditSelectedPresetModal()" title="Editar kit selecionado"
+              class="h-10 px-3 rounded-xl bg-white hover:bg-aqua-50 border border-aqua-200 text-aqua-900 text-sm font-bold transition">
+              ✏️
+            </button>
+            <button type="button" onclick="deleteSelectedPreset()" title="Remover este kit selecionado"
+              class="h-10 px-3 rounded-xl bg-white hover:bg-red-50 border border-aqua-200 hover:border-red-200 text-slate-400 hover:text-red-500 text-sm font-bold transition">
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-aqua-50/40 border border-aqua-200">
+          <label for="cake-flavor-top-select" class="text-[11px] font-bold uppercase text-aqua-800 whitespace-nowrap">🍰 Sabor do Bolo (Atalho):</label>
+          <select id="cake-flavor-top-select" onchange="onCakeFlavorSelect(this.value)"
+            class="flex-1 h-9 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-semibold text-aqua-900 focus:outline-none focus:border-aqua-500">
+            <option value="">Escolha o sabor do bolo (opcional)...</option>
+          </select>
+        </div>
+
+        <div id="preset-preview" class="p-3.5 rounded-2xl bg-aqua-50/40 border border-aqua-200/80 text-xs text-slate-700"></div>
+      </div>
+
+      <form id="order-form" onsubmit="handleCreateOrder(event)"
+        class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-6 space-y-5">
+        <div class="border-b border-aqua-100 pb-3">
+          <h2 class="text-base sm:text-lg font-extrabold text-aqua-900">📝 Novo Agendamento (WhatsApp)</h2>
+          <p class="text-xs text-slate-500">Preencha os dados do cliente, marque os itens do kit e escolha a data e o horário.</p>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="text-[11px] font-bold uppercase text-aqua-800">Data</label>
-            <input id="order-date" type="date" required class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Cliente *</label>
+            <input id="f-customer" type="text" required placeholder="Nome completo"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
           </div>
-          <div>
-            <label class="text-[11px] font-bold uppercase text-aqua-800">Horário</label>
-            <input id="order-time" type="time" required class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">WhatsApp / Telefone *</label>
+            <input id="f-phone" type="text" required placeholder="(11) 99999-9999"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
           </div>
-          <div>
-            <label class="text-[11px] font-bold uppercase text-aqua-800">Tipo</label>
-            <select id="order-type" onchange="toggleDeliveryFields()" class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm">
-              <option value="entrega">Entrega</option>
-              <option value="retirada">Retirada</option>
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Tipo *</label>
+            <select id="f-type" onchange="toggleAddressFields()"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-semibold focus:outline-none focus:border-aqua-500">
+              <option value="Entrega">Entrega</option>
+              <option value="Retirada">Retirada no Local</option>
             </select>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="text-[11px] font-bold uppercase text-aqua-800">Cliente</label>
-            <input id="order-client" type="text" required placeholder="Nome do cliente" class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
+        <div id="address-fields" class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-2xl bg-aqua-50/50 border border-aqua-200">
+          <div class="space-y-1 sm:col-span-2">
+            <label class="text-xs font-bold uppercase text-aqua-800">Endereço Completo *</label>
+            <input id="f-address" type="text" placeholder="Rua, número..."
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
           </div>
-          <div>
-            <label class="text-[11px] font-bold uppercase text-aqua-800">WhatsApp / Telefone</label>
-            <input id="order-phone" type="tel" required placeholder="(11) 99999-9999" class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
-          </div>
-        </div>
-
-        <div id="delivery-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="text-[11px] font-bold uppercase text-aqua-800">Bairro</label>
-            <select id="order-neighborhood" onchange="updateTotals()" class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm"></select>
-          </div>
-          <div>
-            <label class="text-[11px] font-bold uppercase text-aqua-800">Endereço Completo</label>
-            <input id="order-address" type="text" placeholder="Rua, número, referência" class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
-          </div>
-        </div>
-
-        <!-- Seletor de Kits em 2 Passos -->
-        <div class="p-3.5 rounded-2xl bg-aqua-50/70 border border-aqua-200 space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="text-[11px] font-bold uppercase text-aqua-800">1. Grupo / Pessoas</label>
-              <select id="preset-group" onchange="renderPresetOptions()" class="mt-1 w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm"></select>
-            </div>
-            <div>
-              <label class="text-[11px] font-bold uppercase text-aqua-800">2. Opção de Kit</label>
-              <div class="mt-1 flex gap-1.5">
-                <select id="preset-select" onchange="applySelectedPreset()" class="flex-1 h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm"></select>
-                <button type="button" onclick="editSelectedPreset()" title="Editar kit" class="px-2.5 h-10 rounded-xl bg-white border border-aqua-200 text-xs font-bold">✏️</button>
-                <button type="button" onclick="deleteSelectedPreset()" title="Excluir kit" class="px-2.5 h-10 rounded-xl bg-white border border-red-200 text-red-600 text-xs font-bold">🗑</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="text-[11px] font-bold uppercase text-aqua-800">🍰 Sabor do Bolo (Atalho)</label>
-              <input id="cake-flavor" type="text" placeholder="Ex.: Ninho com Morango" class="mt-1 w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm" />
-            </div>
-            <div>
-              <label class="text-[11px] font-bold uppercase text-aqua-800">Forma de Pagamento</label>
-              <select id="order-payment" onchange="updateTotals()" class="mt-1 w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm">
-                <option value="Pix/Dinheiro">Pix / Dinheiro</option>
-                <option value="Cartão">Cartão</option>
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Bairro *</label>
+            <div class="flex items-center rounded-xl bg-white border border-aqua-200 focus-within:border-aqua-500 overflow-hidden">
+              <input id="f-neighborhood" type="text" placeholder="Ex.: Centro" oninput="onNeighborhoodChange(this.value)"
+                class="w-full h-10 px-3 bg-transparent text-sm focus:outline-none min-w-0" />
+              <select id="f-neighborhood-select" aria-label="Selecionar bairro salvo" onchange="onNeighborhoodSelectChange(this.value)"
+                class="h-10 px-2.5 bg-aqua-50/70 border-l border-aqua-200 text-xs font-bold text-aqua-900 focus:outline-none max-w-[125px] shrink-0">
+                <option value="">Bairros...</option>
               </select>
             </div>
           </div>
-
-          <div id="preset-preview" class="text-xs text-aqua-900 bg-white rounded-xl p-3 border border-aqua-100 space-y-1"></div>
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Complemento (Ap, Bloco)</label>
+            <input id="f-complement" type="text" placeholder="Ex.: Ap 42, Bloco B"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Ponto de Referência</label>
+            <input id="f-reference" type="text" placeholder="Opcional"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">🛵 Taxa de Entrega (R$)</label>
+            <input id="f-delivery-fee" type="number" step="0.01" min="0" placeholder="0,00"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
+          </div>
         </div>
 
-        <!-- Busca e Itens Avulsos -->
-        <div class="space-y-2">
+        <div class="space-y-1">
+          <label class="text-xs font-bold uppercase text-aqua-800">Nome do Kit *</label>
+          <input id="f-kit-name" type="text" required placeholder="Ex.: Kit Festa M / Kit Personalizado"
+            class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-aqua-50/50 border border-aqua-200">
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">💵 Valor Dinheiro / Pix (R$) *</label>
+            <input id="f-price" type="number" step="0.01" min="0" required placeholder="0,00" oninput="updateCardPricePreview()"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">💳 Valor no Cartão — Débito / Crédito (R$) <span id="lbl-card-fee" class="text-[10px] font-semibold text-slate-500"></span></label>
+            <input id="f-price-card" type="number" step="0.01" min="0" placeholder="Calculado automaticamente"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-slate-800 focus:outline-none focus:border-aqua-500" />
+          </div>
+        </div>
+
+        <div class="space-y-2.5 p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <label class="text-[11px] font-bold uppercase text-aqua-800">Itens Avulsos / Ajustes</label>
-            <input id="catalog-search" type="search" oninput="renderCatalog()" placeholder="Buscar item..." class="h-8 px-3 rounded-xl border border-aqua-200 text-xs" />
+            <label class="text-xs font-bold uppercase text-aqua-900">✅ Marque o que vai no Kit e a Quantidade</label>
+            <div class="flex items-center gap-3">
+              <input id="catalog-search" type="text" placeholder="Buscar item..." oninput="renderCatalog()"
+                class="h-8 px-2.5 rounded-xl bg-white border border-aqua-200 text-xs focus:outline-none focus:border-aqua-500" />
+              <button type="button" onclick="clearItemSelections()"
+                class="text-[11px] font-bold text-slate-500 hover:text-red-500 transition">Limpar marcados</button>
+            </div>
           </div>
-          <div id="catalog-items" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1"></div>
+
+          <div class="p-3 rounded-2xl bg-white border border-aqua-200 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-aqua-900">🎂 Bolos (escolha o kg e a quantidade)</span>
+              <span class="text-[10px] font-semibold text-slate-500">Você pode adicionar mais de um bolo</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="cake-kg-select" class="h-9 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs font-bold text-aqua-900 focus:outline-none focus:border-aqua-500">
+                <option value="1kg">Bolo 1kg</option><option value="2kg">Bolo 2kg</option><option value="3kg">Bolo 3kg</option>
+                <option value="4kg">Bolo 4kg</option><option value="5kg">Bolo 5kg</option><option value="6kg">Bolo 6kg</option>
+                <option value="7kg">Bolo 7kg</option><option value="8kg">Bolo 8kg</option><option value="9kg">Bolo 9kg</option><option value="10kg">Bolo 10kg</option>
+              </select>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="stepCakeDraftQty(-1)" class="w-8 h-9 rounded-xl bg-aqua-50 border border-aqua-200 text-xs font-bold text-aqua-800">−</button>
+                <input id="cake-qty-input" type="number" min="1" value="1" class="w-12 h-9 text-center rounded-xl bg-white border border-aqua-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-aqua-500" />
+                <button type="button" onclick="stepCakeDraftQty(1)" class="w-8 h-9 rounded-xl bg-aqua-50 border border-aqua-200 text-xs font-bold text-aqua-800">+</button>
+              </div>
+              <button type="button" onclick="addCakeSelection()" class="h-9 px-3.5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">+ Adicionar Bolo</button>
+            </div>
+            <div class="pt-2 border-t border-aqua-100 flex flex-col sm:flex-row sm:items-center gap-2">
+              <label for="cake-flavor-select" class="text-[11px] font-bold uppercase text-aqua-800 whitespace-nowrap">🍰 Sabor do Bolo:</label>
+              <select id="cake-flavor-select" onchange="onCakeFlavorSelect(this.value)" class="flex-1 h-9 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs font-semibold text-aqua-900 focus:outline-none focus:border-aqua-500">
+                <option value="">Escolha o sabor do bolo (opcional)...</option>
+              </select>
+            </div>
+            <div id="selected-cakes-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div id="catalog-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-64 overflow-y-auto pr-1"></div>
+          <div class="space-y-1 pt-2">
+            <label class="text-xs font-bold uppercase text-aqua-800">Resumo do que vai no Kit (automático ou editável) *</label>
+            <textarea id="f-items" rows="4" required placeholder="Ex.:&#10;50 Coxinha&#10;1 Bolo 2kg&#10;50 Docinhos" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500"></textarea>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="text-[11px] font-bold uppercase text-aqua-800">Observações</label>
-            <textarea id="order-notes" rows="2" placeholder="Velas, topper, observações..." class="mt-1 w-full p-2.5 rounded-xl border border-aqua-200 text-sm"></textarea>
+        <div class="space-y-1">
+          <label class="text-xs font-bold uppercase text-aqua-800">Observações para a Cozinha (tema, sabor, escrita...)</label>
+          <textarea id="f-notes" rows="2" placeholder="Ex.: Bolo decorado em verde água e branco..." class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase text-aqua-900">📅 Data do Agendamento</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-lg bg-white border border-aqua-200 font-bold text-aqua-800 hover:bg-aqua-100">&lt;</button>
+                <span id="cal-month-label" class="text-xs font-extrabold text-aqua-900 min-w-[110px] text-center"></span>
+                <button type="button" onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-lg bg-white border border-aqua-200 font-bold text-aqua-800 hover:bg-aqua-100">&gt;</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-aqua-700">
+              <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+            </div>
+            <div id="calendar-grid" class="grid grid-cols-7 gap-1"></div>
+            <input id="f-date" type="hidden" required />
           </div>
-          <div class="rounded-2xl bg-aqua-900 text-white p-3.5 flex flex-col justify-between">
-            <div class="flex justify-between text-xs text-aqua-200">
-              <span>Taxa de entrega:</span>
-              <span id="summary-fee">R$ 0,00</span>
-            </div>
-            <div class="flex justify-between text-xs text-aqua-200">
-              <span>Taxa cartão:</span>
-              <span id="summary-card-fee">0%</span>
-            </div>
-            <div class="flex justify-between items-baseline pt-2 border-t border-aqua-700">
-              <span class="text-xs font-bold uppercase">Total</span>
-              <span id="summary-total" class="text-lg font-extrabold">R$ 0,00</span>
+
+          <div class="p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200 space-y-3">
+            <span class="text-xs font-bold uppercase text-aqua-900 block">⏰ Horário</span>
+            <div id="time-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+            <div class="flex items-center gap-2 pt-2 border-t border-aqua-200/70">
+              <label class="text-xs font-semibold text-slate-600">Outro horário:</label>
+              <input id="f-time" type="time" required oninput="onManualTimeChange(this.value)" class="h-9 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900" />
             </div>
           </div>
         </div>
 
-        <button type="submit" class="w-full h-11 rounded-2xl bg-aqua-500 hover:bg-aqua-600 text-white font-extrabold text-xs shadow-sm transition">
-          Salvar Agendamento
+        <button type="submit" class="w-full h-12 rounded-2xl bg-gradient-to-r from-aqua-500 to-aqua-600 hover:from-aqua-600 hover:to-aqua-700 text-white font-extrabold text-sm shadow-md transition">
+          ✅ Confirmar e Salvar Agendamento
         </button>
       </form>
-    </section>
 
-    <!-- ABA 2: COZINHA -->
-    <section id="tab-kitchen" class="tab-panel hidden bg-white rounded-3xl border border-aqua-200 p-4 sm:p-5 space-y-4 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-sm font-extrabold text-aqua-900 uppercase">Painel da Cozinha</h2>
-        <div class="flex gap-2">
-          <input id="kitchen-date-filter" type="date" onchange="renderKitchen()" class="h-9 px-3 rounded-xl border border-aqua-200 text-xs" />
-          <button type="button" onclick="window.print()" class="no-print h-9 px-3 rounded-xl bg-aqua-50 border border-aqua-200 text-xs font-bold text-aqua-900">🖨 Imprimir</button>
+      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-6 space-y-4 print-area">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-aqua-900">📋 Agendamentos Cadastrados (<span id="total-orders-count">0</span>)</h2>
+          <button type="button" onclick="window.print()" class="no-print px-3.5 py-2 rounded-xl bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold">🖨️ Imprimir Lista</button>
         </div>
-      </div>
-      <div id="kitchen-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-    </section>
-
-    <!-- ABA 3: ENTREGADOR -->
-    <section id="tab-delivery" class="tab-panel hidden bg-white rounded-3xl border border-aqua-200 p-4 sm:p-5 space-y-4 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-sm font-extrabold text-aqua-900 uppercase">Painel do Entregador</h2>
-        <select id="delivery-status-filter" onchange="renderDelivery()" class="h-9 px-3 rounded-xl border border-aqua-200 text-xs font-bold">
-          <option value="all">Todos</option>
-          <option value="pending">Aguardando Saída</option>
-          <option value="delivered">Entregues</option>
-        </select>
-      </div>
-      <div id="delivery-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-    </section>
-
-    <!-- ABA 4: ITENS & TAXAS -->
-    <section id="tab-catalog" class="tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-5">
-      <div class="bg-white rounded-3xl border border-aqua-200 p-4 sm:p-5 space-y-3 shadow-sm">
-        <h2 class="text-sm font-extrabold text-aqua-900 uppercase">Bairros &amp; Taxas de Entrega</h2>
-        <div class="flex gap-2">
-          <input id="new-nb-name" type="text" placeholder="Bairro" class="flex-1 h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
-          <input id="new-nb-fee" type="number" step="0.5" placeholder="R$" class="w-24 h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
-          <button type="button" onclick="addNeighborhood()" class="px-4 h-10 rounded-xl bg-aqua-500 text-white text-xs font-bold">+</button>
-        </div>
-        <div id="neighborhoods-list" class="space-y-1.5"></div>
-      </div>
-
-      <div class="bg-white rounded-3xl border border-aqua-200 p-4 sm:p-5 space-y-3 shadow-sm">
-        <h2 class="text-sm font-extrabold text-aqua-900 uppercase">Taxa de Cartão &amp; Mensagens</h2>
-        <div>
-          <label class="text-[11px] font-bold uppercase text-aqua-800">Taxa Cartão (%)</label>
-          <input id="cfg-card-fee" type="number" step="0.5" onchange="saveFeesConfig()" class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
-        </div>
-        <div>
-          <label class="text-[11px] font-bold uppercase text-aqua-800">Mensagem WhatsApp (Confirmação)</label>
-          <textarea id="cfg-whatsapp-msg" rows="2" onchange="saveTemplatesConfig()" class="mt-1 w-full p-2.5 rounded-xl border border-aqua-200 text-xs"></textarea>
-        </div>
-        <div>
-          <label class="text-[11px] font-bold uppercase text-aqua-800">Mensagem WhatsApp (Saiu para Entrega)</label>
-          <textarea id="cfg-start-delivery-msg" rows="2" onchange="saveTemplatesConfig()" class="mt-1 w-full p-2.5 rounded-xl border border-aqua-200 text-xs"></textarea>
-        </div>
+        <div id="orders-summary-list" class="space-y-2.5"></div>
       </div>
     </section>
 
-    <!-- ABA 5: ESTATÍSTICAS & BACKUP -->
-    <section id="tab-stats" class="tab-panel hidden bg-white rounded-3xl border border-aqua-200 p-4 sm:p-5 space-y-4 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-sm font-extrabold text-aqua-900 uppercase">Resumo &amp; Backup</h2>
+    <!-- ÁREA 2: COZINHA -->
+    <section id="view-cozinha" class="hidden space-y-5">
+      <div class="no-print bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-5 flex flex-wrap items-end justify-between gap-3">
+        <div class="flex flex-wrap items-end gap-3">
+          <div class="space-y-1">
+            <label class="text-[10px] font-bold uppercase text-aqua-800">Filtrar por Data</label>
+            <input id="k-filter-date" type="date" onchange="renderKitchen()" class="h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-semibold" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-[10px] font-bold uppercase text-aqua-800">Status</label>
+            <select id="k-filter-status" onchange="renderKitchen()" class="h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-semibold">
+              <option value="Todos">Todos</option><option value="Pendente">Pendente</option><option value="Em Produção">Em Produção</option><option value="Pronto">Pronto</option>
+            </select>
+          </div>
+          <button type="button" onclick="document.getElementById('k-filter-date').value=''; document.getElementById('k-filter-status').value='Todos'; renderKitchen();" class="h-10 px-3 rounded-xl bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-xs font-bold text-aqua-900">Limpar Filtro</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="printKitchenFull()" class="h-10 px-4 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold">🖨️ Imprimir Completa</button>
+          <button type="button" onclick="printKitchenSalgados()" class="h-10 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">🍤 Só Salgados (Fritura)</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-5 space-y-3 print-area">
+        <h3 class="text-sm font-extrabold text-aqua-900">📊 Montante Total para Produzir (Soma dos Pedidos Filtrados)</h3>
+        <div id="kitchen-totals" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2"></div>
+      </div>
+      <div id="kitchen-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ÁREA 3: ENTREGADOR -->
+    <section id="view-entregador" class="hidden space-y-5">
+      <div class="no-print bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-5 flex flex-wrap items-end justify-between gap-3">
+        <div class="flex flex-wrap items-end gap-3 flex-1">
+          <div class="space-y-1">
+            <label class="text-[10px] font-bold uppercase text-aqua-800">Filtrar por Data</label>
+            <input id="d-filter-date" type="date" onchange="renderDelivery()" class="h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-semibold" />
+          </div>
+          <div class="space-y-1 flex-1 min-w-[200px]">
+            <label class="text-[10px] font-bold uppercase text-aqua-800">Filtrar por Endereço / Bairro</label>
+            <input id="d-filter-address" type="text" placeholder="Ex.: Centro, Vila Nova..." oninput="renderDelivery()" class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-semibold" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-[10px] font-bold uppercase text-aqua-800">Status</label>
+            <select id="d-filter-status" onchange="renderDelivery()" class="h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-semibold">
+              <option value="Todos">Todos</option><option value="Aguardando Saída">Aguardando Saída</option><option value="Entregue">Entregue</option>
+            </select>
+          </div>
+          <button type="button" onclick="document.getElementById('d-filter-date').value=''; document.getElementById('d-filter-address').value=''; document.getElementById('d-filter-status').value='Todos'; renderDelivery();" class="h-10 px-3 rounded-xl bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-xs font-bold text-aqua-900">Limpar</button>
+        </div>
+        <button type="button" onclick="window.print()" class="h-10 px-4 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold">🖨️ Imprimir Entregas</button>
+      </div>
+      <div id="delivery-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ÁREA 4: GERENCIAR ITENS & TAXAS -->
+    <section id="view-gerenciar" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="border-b border-aqua-100 pb-3">
+          <h2 class="text-lg font-extrabold text-aqua-900">💳 Taxa Única de Cartão (Débito e Crédito)</h2>
+          <p class="text-xs text-slate-500">Calcula automaticamente o valor no cartão a partir do valor em Dinheiro / Pix.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Taxa Cartão — Débito / Crédito (%)</label>
+            <input id="cfg-card-fee" type="number" step="0.01" min="0" placeholder="Ex.: 4.99" class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900" />
+          </div>
+          <button type="button" onclick="saveFeeSettings()" class="h-10 px-5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition">💾 Salvar Taxa</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="border-b border-aqua-100 pb-3">
+          <h2 class="text-lg font-extrabold text-aqua-900">💬 Mensagens Automáticas do WhatsApp (Entregador)</h2>
+        </div>
+        <textarea id="cfg-whatsapp-msg" rows="3" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-sm"></textarea>
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="exportBackup()" class="px-3 py-2 rounded-xl bg-aqua-50 border border-aqua-200 text-xs font-bold text-aqua-900">Exportar JSON</button>
-          <button type="button" onclick="clearAllOrders()" class="px-3 py-2 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-700">Zerar Pedidos</button>
+          <button type="button" onclick="saveWhatsappTemplate()" class="h-10 px-4 rounded-xl bg-emerald-500 text-white text-xs font-bold">💾 Salvar Mensagem</button>
+          <button type="button" onclick="resetWhatsappTemplate()" class="h-10 px-4 rounded-xl bg-aqua-50 border border-aqua-200 text-aqua-900 text-xs font-bold">↺ Restaurar Padrão</button>
+        </div>
+        <div class="border-t border-aqua-100 pt-4 space-y-2">
+          <h3 class="text-sm font-extrabold text-aqua-900">🚀 Mensagem Automática — Iniciar Entrega</h3>
+          <textarea id="cfg-start-delivery-msg" rows="2" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-sm"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="saveStartDeliveryTemplate()" class="h-10 px-4 rounded-xl bg-teal-500 text-white text-xs font-bold">💾 Salvar Iniciar Entrega</button>
+            <button type="button" onclick="resetStartDeliveryTemplate()" class="h-10 px-4 rounded-xl bg-aqua-50 border border-aqua-200 text-aqua-900 text-xs font-bold">↺ Restaurar Padrão</button>
+          </div>
         </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="p-4 rounded-2xl bg-aqua-50 border border-aqua-200">
-          <p class="text-[11px] font-bold uppercase text-aqua-800">Total de Pedidos</p>
-          <p id="stat-count" class="text-2xl font-extrabold text-aqua-900 mt-1">0</p>
+
+      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="border-b border-aqua-100 pb-3">
+          <h2 class="text-lg font-extrabold text-aqua-900">🛵 Taxas de Entrega por Bairro</h2>
         </div>
-        <div class="p-4 rounded-2xl bg-aqua-50 border border-aqua-200">
-          <p class="text-[11px] font-bold uppercase text-aqua-800">Faturamento Estimado</p>
-          <p id="stat-revenue" class="text-2xl font-extrabold text-aqua-900 mt-1">R$ 0,00</p>
+        <form onsubmit="addNeighborhoodFee(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+          <div class="sm:col-span-6 space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Bairro *</label>
+            <input id="nb-new-name" type="text" required placeholder="Ex.: Centro" class="w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
+          </div>
+          <div class="sm:col-span-3 space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Taxa (R$) *</label>
+            <input id="nb-new-fee" type="number" step="0.01" min="0" required placeholder="0,00" class="w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm font-bold" />
+          </div>
+          <div class="sm:col-span-3">
+            <button type="submit" class="w-full h-10 px-4 rounded-xl bg-aqua-500 text-white text-xs font-bold">➕ Adicionar Bairro</button>
+          </div>
+        </form>
+        <div id="neighborhoods-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-aqua-100 pb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-aqua-900">📦 Itens Individuais do Kit</h2>
+            <p class="text-xs text-slate-500">Adicione ou remova os itens que aparecem nas caixas de seleção e no montante da Cozinha.</p>
+          </div>
+          <button type="button" onclick="restoreDefaultCatalog()" class="px-3.5 py-2 rounded-xl bg-aqua-50 border border-aqua-200 text-xs font-bold text-aqua-900">↺ Restaurar Padrão</button>
         </div>
-        <div class="p-4 rounded-2xl bg-aqua-50 border border-aqua-200">
-          <p class="text-[11px] font-bold uppercase text-aqua-800">Entregues</p>
-          <p id="stat-delivered" class="text-2xl font-extrabold text-aqua-900 mt-1">0</p>
+        <form onsubmit="addCatalogItem(event)" class="flex flex-col sm:flex-row gap-2.5">
+          <input id="cat-new-name" type="text" required placeholder="Ex.: Brigadeiro..." class="flex-1 h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
+          <button type="submit" class="h-10 px-5 rounded-xl bg-aqua-500 text-white text-xs font-bold">➕ Cadastrar Item</button>
+        </form>
+        <div id="catalog-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ÁREA 5: ESTATÍSTICAS & RELATÓRIOS -->
+    <section id="view-estatisticas" class="hidden space-y-5">
+      <div class="no-print bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-aqua-100 pb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-aqua-900">📈 Estatísticas, Relatório Completo & Backup</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="stat-month-filter" onchange="renderStatistics()" class="h-10 px-3 rounded-xl bg-aqua-50 border border-aqua-200 text-xs font-extrabold text-aqua-900">
+              <option value="all">Todos os meses</option>
+            </select>
+            <button type="button" onclick="printStatisticsReport()" class="h-10 px-4 rounded-xl bg-aqua-500 text-white text-xs font-bold">🖨️ Imprimir Relatório</button>
+            <button type="button" onclick="requestResetStatsOrders()" class="h-10 px-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">🗑️ Zerar Informações</button>
+            <button type="button" onclick="exportBackupJson('manual')" class="h-10 px-4 rounded-xl bg-emerald-500 text-white text-xs font-bold">💾 Baixar Backup (.json)</button>
+            <label class="h-10 px-4 rounded-xl bg-aqua-50 border border-aqua-200 text-aqua-900 text-xs font-bold flex items-center cursor-pointer">
+              📂 Restaurar Backup
+              <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
+            </label>
+          </div>
         </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 p-3.5 rounded-2xl bg-aqua-50/60 border border-aqua-200 items-end">
+          <div class="lg:col-span-4 space-y-1">
+            <label for="cfg-auto-backup" class="text-[11px] font-bold uppercase text-aqua-800">⏱️ Backup Automático (Download)</label>
+            <select id="cfg-auto-backup" onchange="saveAutoBackupSettings()" class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-bold text-aqua-900">
+              <option value="off">Desativado</option><option value="daily">1 vez por dia</option><option value="weekly">1 vez por semana</option>
+            </select>
+          </div>
+          <div class="lg:col-span-8 text-xs text-slate-600">
+            <strong class="text-aqua-900">Último backup:</strong> <span id="last-backup-label">Nunca realizado</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 print-area">
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
+          <div class="text-[11px] font-bold uppercase text-aqua-700">📦 Total de Kits / Pedidos</div>
+          <div id="stat-total-orders" class="text-2xl font-extrabold text-aqua-900 mt-1">0</div>
+          <div id="stat-orders-breakdown" class="text-[11px] text-slate-500 mt-1">0 entregas • 0 retiradas</div>
+        </div>
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
+          <div class="text-[11px] font-bold uppercase text-aqua-700">🏆 Dia Mais Forte</div>
+          <div id="stat-strongest-day" class="text-xl font-extrabold text-aqua-900 mt-1">—</div>
+          <div id="stat-strongest-day-sub" class="text-[11px] text-slate-500 mt-1">Sem pedidos ainda</div>
+        </div>
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
+          <div class="text-[11px] font-bold uppercase text-emerald-700">💵 Valor Total (Dinheiro / Pix)</div>
+          <div id="stat-total-cash" class="text-2xl font-extrabold text-emerald-800 mt-1">R$ 0,00</div>
+          <div id="stat-total-fees" class="text-[11px] text-slate-500 mt-1">Taxas entrega: R$ 0,00</div>
+        </div>
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
+          <div class="text-[11px] font-bold uppercase text-indigo-700">💳 Valor Total (Cartão)</div>
+          <div id="stat-total-card" class="text-2xl font-extrabold text-indigo-800 mt-1">R$ 0,00</div>
+          <div id="stat-total-salgados" class="text-[11px] text-slate-500 mt-1">Salgados/itens: 0 • Bolos: 0</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 print-area">
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
+          <div class="text-[11px] font-bold uppercase text-aqua-700">🎯 Ticket Médio (Dinheiro/Pix)</div>
+          <div id="stat-avg-ticket" class="text-xl font-extrabold text-aqua-900 mt-1">R$ 0,00</div>
+          <div id="stat-month-compare" class="text-[11px] text-slate-500 mt-1">Selecione um mês para comparar</div>
+        </div>
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
+          <div class="text-[11px] font-bold uppercase text-aqua-700">👩‍🍳 Status da Cozinha</div>
+          <div id="stat-kitchen-breakdown" class="text-xs font-bold text-slate-800 mt-1.5">0 pendentes • 0 produção • 0 prontos</div>
+        </div>
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
+          <div class="text-[11px] font-bold uppercase text-aqua-700">🛵 Status das Entregas</div>
+          <div id="stat-delivery-breakdown" class="text-xs font-bold text-slate-800 mt-1.5">0 entregues • 0 aguardando</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 print-area">
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-aqua-900">🎂 Valor e Quantidade por Kit</h3>
+          <div id="stat-kits-table" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-aqua-900">🍤 Quanto Salgado / Item Saiu</h3>
+          <div id="stat-salgados-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 print-area">
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-aqua-900">🗓️ Resumo por Mês</h3>
+          <div id="stat-months-table" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-aqua-900">📍 Bairros Mais Atendidos</h3>
+          <div id="stat-neighborhoods-table" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3 print-area">
+        <h3 class="text-sm font-extrabold text-aqua-900">🧾 Relatório Completo de Agendamentos</h3>
+        <div id="stat-full-report" class="space-y-2 text-xs"></div>
       </div>
     </section>
   </main>
 
-  <!-- Modal Novo/Editar Kit -->
-  <div id="preset-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-aqua-200 w-full max-w-md p-5 space-y-3 shadow-xl">
-      <h3 id="preset-modal-title" class="text-sm font-extrabold text-aqua-900 uppercase">Novo Kit Salvo</h3>
-      <input id="preset-edit-id" type="hidden" />
-      <div>
-        <label class="text-[11px] font-bold uppercase text-aqua-800">Grupo / Pessoas</label>
-        <input id="preset-modal-group" type="text" placeholder="Ex.: Festa 20 pessoas" class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
+  <!-- Modal: Adicionar / Editar Kit -->
+  <div id="preset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl border border-aqua-200 shadow-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="preset-modal-title" class="text-base font-extrabold text-aqua-900">➕ Novo Kit Pré-Montado</h3>
+        <button type="button" onclick="closePresetModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
       </div>
-      <div>
-        <label class="text-[11px] font-bold uppercase text-aqua-800">Nome do Kit</label>
-        <input id="preset-modal-name" type="text" placeholder="Ex.: Kit Festa Premium" class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
-      </div>
-      <div>
-        <label class="text-[11px] font-bold uppercase text-aqua-800">Preço Base (R$)</label>
-        <input id="preset-modal-price" type="number" step="0.01" class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
-      </div>
-      <div>
-        <label class="text-[11px] font-bold uppercase text-aqua-800">Itens do Kit</label>
-        <textarea id="preset-modal-items" rows="3" placeholder="Ex.: Bolo 2kg, 100 salgados, 50 doces" class="mt-1 w-full p-2.5 rounded-xl border border-aqua-200 text-sm"></textarea>
-      </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="closePresetModal()" class="px-4 h-10 rounded-xl border border-slate-200 text-xs font-bold">Cancelar</button>
-        <button type="button" onclick="savePresetModal()" class="px-4 h-10 rounded-xl bg-aqua-500 text-white text-xs font-bold">Salvar Kit</button>
+      <form onsubmit="saveNewPreset(event)" class="space-y-3">
+        <input id="pm-edit-id" type="hidden" value="" />
+        <div>
+          <label class="text-xs font-bold uppercase text-aqua-800">1. Grupo / Para quantas pessoas? *</label>
+          <input id="pm-group" type="text" list="pm-group-list" required class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
+          <datalist id="pm-group-list"></datalist>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-aqua-800">2. Opção do Kit *</label>
+          <input id="pm-option" type="text" required class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-aqua-800">Valor Dinheiro / Pix (R$) *</label>
+          <input id="pm-price" type="number" step="0.01" min="0" required class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-aqua-800">Itens do Kit *</label>
+          <textarea id="pm-items" rows="3" required class="mt-1 w-full p-3 rounded-xl border border-aqua-200 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closePresetModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-aqua-500 text-white text-xs font-bold">Salvar Kit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmar Exclusão -->
+  <div id="delete-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl border border-amber-200 shadow-2xl p-5 space-y-4 text-center">
+      <div class="text-3xl">⚠️</div>
+      <h3 id="delete-confirm-title" class="text-base font-extrabold text-slate-900">Confirmar Exclusão?</h3>
+      <p id="delete-confirm-desc" class="text-xs text-slate-500">Tem certeza que deseja remover este item?</p>
+      <div class="flex justify-center gap-2 pt-2">
+        <button type="button" onclick="closeDeleteConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">Cancelar</button>
+        <button type="button" onclick="confirmDeleteAction()" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold">Sim, Excluir</button>
       </div>
     </div>
   </div>
 
+  <!-- Modal: Desfazer Entrega -->
+  <div id="undo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl border border-aqua-200 shadow-2xl p-5 space-y-4 text-center">
+      <div class="text-3xl">↩️</div>
+      <h3 class="text-base font-extrabold text-slate-900">Desfazer Entrega?</h3>
+      <p class="text-xs text-slate-500">Tem certeza que deseja voltar este pedido para pendente?</p>
+      <div class="flex justify-center gap-2 pt-2">
+        <button type="button" onclick="closeUndoModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">Cancelar</button>
+        <button type="button" onclick="confirmUndoDelivery()" class="px-4 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold">Sim, Desfazer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Zerar Informações -->
+  <div id="reset-stats-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl border border-red-200 shadow-2xl p-5 space-y-4 text-center">
+      <div class="text-3xl">🗑️</div>
+      <h3 class="text-base font-extrabold text-slate-900">Zerar Informações?</h3>
+      <p class="text-xs text-slate-500">Tem certeza que quer zerar informações?</p>
+      <div class="flex justify-center gap-2 pt-2">
+        <button type="button" onclick="closeResetStatsModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">Cancelar</button>
+        <button type="button" onclick="confirmResetStatsOrders()" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold">Sim, Zerar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-2xl bg-aqua-900 text-white text-xs font-bold shadow-xl"></div>
+
   <script>
-    const STORAGE_KEY = 'doce_sabor_orders_v1';
+    const STORAGE_KEY = 'doce_sabor_orders_v2';
     const PRESETS_STORAGE_KEY = 'doce_sabor_presets_v1';
     const CATALOG_STORAGE_KEY = 'doce_sabor_catalog_v1';
-    const NEIGHBORHOODS_STORAGE_KEY = 'doce_sabor_neighborhoods_v1';
     const FEES_STORAGE_KEY = 'doce_sabor_fees_v1';
-    const WHATSAPP_TEMPLATE_KEY = 'doce_sabor_wa_tpl_v1';
-    const START_DELIVERY_TEMPLATE_KEY = 'doce_sabor_wa_delivery_tpl_v1';
-    const THEME_KEY = 'doce_sabor_safe_dark_v1';
+    const NEIGHBORHOODS_STORAGE_KEY = 'doce_sabor_neighborhoods_v1';
+    const WHATSAPP_TEMPLATE_KEY = 'doce_sabor_whatsapp_tpl_v1';
+    const START_DELIVERY_TEMPLATE_KEY = 'doce_sabor_start_delivery_tpl_v1';
+    const BACKUP_CFG_KEY = 'doce_sabor_auto_backup_v1';
+    const THEME_STORAGE_KEY = 'doce_sabor_theme_v1';
 
-    const DEFAULT_PRESETS = [
-      { id: 'p1', group: 'Festa 15 pessoas', name: 'Kit Festa Básico', price: 189, items: 'Bolo 1,5kg, 60 salgados, 30 doces' },
-      { id: 'p2', group: 'Festa 30 pessoas', name: 'Kit Festa Completo', price: 329, items: 'Bolo 3kg, 120 salgados, 60 doces' },
-      { id: 'p3', group: 'Salgados', name: 'Cento de Salgados Variados', price: 85, items: '100 salgados fritos e assados' }
-    ];
+    const DEFAULT_WHATSAPP_TEMPLATE = 'Olá, {cliente}! Sou o entregador da Doce Sabor. Estou saindo com o seu pedido ({kit}) para {endereco}, previsto para às {horario}. Valor: {dinheiro} (Dinheiro/Pix) ou {cartao} (Cartão).';
+    const START_DELIVERY_TEMPLATE = 'Olá, {cliente}! Estou iniciando a entrega do seu pedido ({kit}) para {endereco}. Nos próximos minutos a entrega será realizada!';
     const DEFAULT_CATALOG = [
-      { id: 'c1', name: 'Cento Salgados', price: 85 },
-      { id: 'c2', name: 'Cento Docinhos', price: 90 },
-      { id: 'c3', name: 'Bolo Extra (kg)', price: 78 },
-      { id: 'c4', name: 'Refrigerante 2L', price: 12 }
+      'Coxinha', 'Bolinha de carne', 'Bolinha de queijo', 'Bolinha de presunto e queijo',
+      'Mini pizza de queijo', 'Mini pizza de calabresa com queijo', 'Lanchinho de frango',
+      'Lanchinho de hot dog', 'Lanchinho de hambúrguer', 'Assadinho de frango',
+      'Assadinho de salsicha com cheddar', 'Brigadeiro tradicional', 'Brigadeiro de Ninho'
     ];
-    const DEFAULT_NEIGHBORHOODS = [
-      { name: 'Centro', fee: 10 },
-      { name: 'Jardim Paulista', fee: 15 },
-      { name: 'Vila Nova', fee: 18 }
+    const DEFAULT_CAKE_FLAVORS = [
+      'Beijinho (Massa branca ou de Chocolate)',
+      'Brigadeiro de Ninho Trufado (Massa branca ou de Chocolate)',
+      'Brigadeiro Tradicional (Massa branca ou de Chocolate)',
+      'Dois amores (Brigadeiro de Ninho + chocolate trufado)',
+      'Prestígio (Massa branca ou de chocolate)',
+      'Sensação (Massa de chocolate ou branca)'
     ];
-
-    let currentMonth = new Date();
-    let selectedDate = new Date().toISOString().slice(0, 10);
-    let selectedTime = '14:00';
-    let orders = loadJson(STORAGE_KEY, []);
-    let presets = loadJson(PRESETS_STORAGE_KEY, DEFAULT_PRESETS);
-    let catalog = loadJson(CATALOG_STORAGE_KEY, DEFAULT_CATALOG);
-    let neighborhoods = loadJson(NEIGHBORHOODS_STORAGE_KEY, DEFAULT_NEIGHBORHOODS);
-    let fees = loadJson(FEES_STORAGE_KEY, { card: 5 });
-    let whatsappTemplate = localStorage.getItem(WHATSAPP_TEMPLATE_KEY) || 'Olá {cliente}, seu pedido da Doce Sabor para {data} às {hora} está confirmado!';
-    let startDeliveryTemplate = localStorage.getItem(START_DELIVERY_TEMPLATE_KEY) || 'Olá {cliente}, seu pedido da Doce Sabor saiu para entrega!';
-    let selectedExtraIds = new Set();
-
-    function loadJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
+    const DEFAULT_PRESETS = [
+      { id: 'pre_10_1', name: 'Kit 10 — Salgados Fritos', price: 240.00, items: '1 Bolo 1kg\n20 Brigadeiro tradicional\n20 Brigadeiro de Ninho\n20 Coxinha\n20 Bolinha de carne\n20 Bolinha de queijo\n20 Bolinha de presunto e queijo' },
+      { id: 'pre_20_1', name: 'Kit 20 — Salgados Fritos', price: 430.00, items: '1 Bolo 2kg\n30 Brigadeiro tradicional\n30 Brigadeiro de Ninho\n50 Coxinha\n50 Bolinha de carne\n50 Bolinha de queijo\n50 Bolinha de presunto e queijo' },
+      { id: 'pre_30_1', name: 'Kit 30 — Salgados Fritos', price: 600.00, items: '1 Bolo 3kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n75 Coxinha\n75 Bolinha de carne\n75 Bolinha de queijo\n75 Bolinha de presunto e queijo' }
+    ];
+    const SAMPLE_ORDERS = [
+      {
+        id: 'ord_1', customer: 'Ana Clara Souza', phone: '(11) 98888-1122', type: 'Entrega',
+        address: 'Rua das Flores, 120', neighborhood: 'Centro', reference: 'Perto da padaria',
+        kitName: 'Kit 10 — Salgados Fritos', items: '1 Bolo 1kg\n20 Coxinha\n20 Bolinha de queijo',
+        notes: 'Sabor do bolo: Brigadeiro Tradicional', price: 240.00, priceCard: 251.98, deliveryFee: 15,
+        date: new Date().toISOString().split('T')[0], time: '14:00',
+        kitchenStatus: 'Pendente', deliveryStatus: 'Aguardando Saída'
       }
-    }
+    ];
+    const TIME_SLOTS = ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
 
-    function formatBRL(val) {
-      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
+    let orders = [], presets = [], catalog = [], neighborhoods = [];
+    let fees = { card: 4.99 };
+    let whatsappTemplate = DEFAULT_WHATSAPP_TEMPLATE;
+    let startDeliveryTemplate = START_DELIVERY_TEMPLATE;
+    let backupConfig = { frequency: 'off', lastBackupAt: 0 };
+    let selectedItemsMap = {}, selectedCakes = [];
+    let calViewYear = new Date().getFullYear(), calViewMonth = new Date().getMonth();
+    let pendingUndoOrderId = null, pendingDeleteAction = null, toastTimer = null;
 
-    function showToast(msg, isError = false) {
-      const box = document.getElementById('toast-box');
-      if (!box) return;
-      box.textContent = msg;
-      box.className = `rounded-2xl px-4 py-3 text-xs font-bold border ${
-        isError ? 'bg-red-50 border-red-200 text-red-700' : 'bg-emerald-50 border-emerald-200 text-emerald-800'
-      }`;
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
-    }
-
-    function toggleSafeTheme() {
-      const enabled = document.body.classList.toggle('safe-dark');
-      try { localStorage.setItem(THEME_KEY, enabled ? '1' : '0'); } catch (e) {}
+    function applySafeTheme(theme) {
+      const isDark = theme === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
       const btn = document.getElementById('theme-toggle-btn');
-      if (btn) btn.textContent = enabled ? '☀️ Claro' : '🌙 Escuro';
+      if (btn) btn.textContent = isDark ? '☀️ Claro' : '🌙 Escuro';
+    }
+    function toggleSafeTheme() {
+      const next = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (e) {}
+      applySafeTheme(next);
+    }
+    function loadSafeTheme() {
+      let saved = 'light';
+      try { saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light'; } catch (e) {}
+      applySafeTheme(saved === 'dark' ? 'dark' : 'light');
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = String(msg || '');
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+    const formatMoney = v => (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const pad2 = n => String(n).padStart(2, '0');
+    const formatDateBR = iso => {
+      if (!iso || !iso.includes('-')) return '--/--';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    };
+    const formatMonthLabel = ym => {
+      if (!ym || !ym.includes('-')) return 'Sem mês';
+      const [y, m] = ym.split('-');
+      const names = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+      return `${names[Math.max(0, Math.min(11, (parseInt(m, 10) || 1) - 1))]}/${y}`;
+    };
+    const calcWithFee = (base, pct) => Math.round((Number(base) || 0) * (1 + (Number(pct) || 0) / 100) * 100) / 100;
+    const getOrderPrices = o => {
+      const cash = Number(o.price) || 0;
+      const card = (o.priceCard !== undefined && o.priceCard !== null && o.priceCard !== '') ? Number(o.priceCard) : calcWithFee(cash, fees.card);
+      return { cash, card };
+    };
+
+    function loadFees() { try { const r = JSON.parse(localStorage.getItem(FEES_STORAGE_KEY) || 'null'); if (r && typeof r.card === 'number') fees.card = r.card; } catch (e) {} }
+    function saveFeeSettings() {
+      fees.card = Math.max(0, parseFloat(document.getElementById('cfg-card-fee').value) || 0);
+      try { localStorage.setItem(FEES_STORAGE_KEY, JSON.stringify(fees)); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'fees', fees);
+      updateFeeLabels(); updateCardPricePreview(); renderAll(); showToast('Taxa salva!');
+    }
+    function updateFeeLabels() {
+      const i = document.getElementById('cfg-card-fee'); if (i) i.value = fees.card;
+      const l = document.getElementById('lbl-card-fee'); if (l) l.textContent = `(taxa única ${fees.card.toFixed(2).replace('.', ',')}%)`;
+    }
+    function updateCardPricePreview() {
+      const base = parseFloat(document.getElementById('f-price')?.value) || 0;
+      const cEl = document.getElementById('f-price-card');
+      if (cEl) cEl.value = base > 0 ? calcWithFee(base, fees.card).toFixed(2) : '';
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll('.tab-panel').forEach((el) => el.classList.add('hidden'));
-      document.getElementById(`tab-${tab}`)?.classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        const active = btn.dataset.tab === tab;
-        btn.className = `tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition ${
-          active ? 'bg-aqua-500 text-white' : 'text-aqua-900 hover:bg-aqua-50'
-        }`;
-      });
-      renderAll();
+    function loadWhatsappTemplate() {
+      try { const r = localStorage.getItem(WHATSAPP_TEMPLATE_KEY); if (r && r.trim()) whatsappTemplate = r; } catch (e) {}
+      const el = document.getElementById('cfg-whatsapp-msg'); if (el) el.value = whatsappTemplate;
+    }
+    function saveWhatsappTemplate() {
+      whatsappTemplate = (document.getElementById('cfg-whatsapp-msg').value || '').trim() || DEFAULT_WHATSAPP_TEMPLATE;
+      try { localStorage.setItem(WHATSAPP_TEMPLATE_KEY, whatsappTemplate); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'whatsapp', { template: whatsappTemplate });
+      renderDelivery(); showToast('Mensagem salva!');
+    }
+    function resetWhatsappTemplate() { whatsappTemplate = DEFAULT_WHATSAPP_TEMPLATE; saveWhatsappTemplate(); }
+    function loadStartDeliveryTemplate() {
+      try { const r = localStorage.getItem(START_DELIVERY_TEMPLATE_KEY); if (r && r.trim()) startDeliveryTemplate = r; } catch (e) {}
+      const el = document.getElementById('cfg-start-delivery-msg'); if (el) el.value = startDeliveryTemplate;
+    }
+    function saveStartDeliveryTemplate() {
+      startDeliveryTemplate = (document.getElementById('cfg-start-delivery-msg').value || '').trim() || START_DELIVERY_TEMPLATE;
+      try { localStorage.setItem(START_DELIVERY_TEMPLATE_KEY, startDeliveryTemplate); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'start_delivery_whatsapp', { template: startDeliveryTemplate });
+      renderDelivery(); showToast('Mensagem de Iniciar Entrega salva!');
+    }
+    function resetStartDeliveryTemplate() { startDeliveryTemplate = START_DELIVERY_TEMPLATE; saveStartDeliveryTemplate(); }
+
+    function buildWaLink(o, tpl) {
+      const digits = String(o.phone || '').replace(/\D/g, '');
+      const phone = digits.length > 0 && digits.length <= 11 ? '55' + digits : digits;
+      const pr = getOrderPrices(o);
+      const addr = `${o.address}${o.neighborhood ? ', ' + o.neighborhood : ''}${o.complement ? ' (' + o.complement + ')' : ''}`;
+      const msg = (tpl || DEFAULT_WHATSAPP_TEMPLATE)
+        .replace(/\{cliente\}/g, o.customer || '').replace(/\{kit\}/g, o.kitName || '')
+        .replace(/\{endereco\}/g, addr).replace(/\{horario\}/g, o.time || '')
+        .replace(/\{dinheiro\}/g, formatMoney(pr.cash)).replace(/\{cartao\}/g, formatMoney(pr.card))
+        .replace(/\{taxa\}/g, formatMoney(o.deliveryFee || 0));
+      return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+    }
+    const buildWhatsappUrl = o => buildWaLink(o, whatsappTemplate);
+    const buildStartDeliveryWhatsappUrl = o => buildWaLink(o, startDeliveryTemplate);
+    function hasValidPhone(phone) { return String(phone || '').replace(/\D/g, '').length >= 10; }
+    function handleWhatsappClick(e, id, mode) {
+      const o = orders.find(x => x.id === id);
+      if (!o || !hasValidPhone(o.phone)) { e.preventDefault(); showToast('Telefone do cliente vazio ou incompleto.'); return false; }
+      e.currentTarget.href = mode === 'start' ? buildStartDeliveryWhatsappUrl(o) : buildWhatsappUrl(o);
+      return true;
     }
 
-    function changeMonth(delta) {
-      currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + delta, 1);
-      renderCalendar();
+    function loadOrders() { try { const r = localStorage.getItem(STORAGE_KEY); orders = r ? JSON.parse(r) : [...SAMPLE_ORDERS]; } catch (e) { orders = [...SAMPLE_ORDERS]; } }
+    function saveOrders() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); } catch (e) {} if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'orders', { list: orders }); }
+    function loadPresets() { try { const r = localStorage.getItem(PRESETS_STORAGE_KEY); presets = r ? JSON.parse(r) : [...DEFAULT_PRESETS]; } catch (e) { presets = [...DEFAULT_PRESETS]; } }
+    function savePresets() { try { localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(presets)); } catch (e) {} if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'presets', { list: presets }); }
+    function loadCatalog() { try { const r = localStorage.getItem(CATALOG_STORAGE_KEY); catalog = r ? JSON.parse(r) : [...DEFAULT_CATALOG]; } catch (e) { catalog = [...DEFAULT_CATALOG]; } }
+    function saveCatalog() { try { localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(catalog)); } catch (e) {} if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'catalog', { list: catalog }); }
+    function loadNeighborhoods() { try { const r = localStorage.getItem(NEIGHBORHOODS_STORAGE_KEY); neighborhoods = r ? JSON.parse(r) : []; } catch (e) { neighborhoods = []; } }
+    function saveNeighborhoods() { try { localStorage.setItem(NEIGHBORHOODS_STORAGE_KEY, JSON.stringify(neighborhoods)); } catch (e) {} if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'neighborhoods', { list: neighborhoods }); }
+
+    function loadBackupConfig() {
+      try { const r = JSON.parse(localStorage.getItem(BACKUP_CFG_KEY) || 'null'); if (r) { backupConfig.frequency = r.frequency || 'off'; backupConfig.lastBackupAt = Number(r.lastBackupAt) || 0; } } catch (e) {}
+      updateBackupUI();
+    }
+    function saveAutoBackupSettings() {
+      backupConfig.frequency = document.getElementById('cfg-auto-backup').value;
+      try { localStorage.setItem(BACKUP_CFG_KEY, JSON.stringify(backupConfig)); } catch (e) {}
+      updateBackupUI(); checkAutoBackupDue(); showToast('Backup automático salvo!');
+    }
+    function updateBackupUI() {
+      const s = document.getElementById('cfg-auto-backup'); if (s) s.value = backupConfig.frequency;
+      const l = document.getElementById('last-backup-label'); if (l) l.textContent = backupConfig.lastBackupAt ? new Date(backupConfig.lastBackupAt).toLocaleString('pt-BR') : 'Nunca realizado';
+    }
+    function exportBackupJson(mode = 'manual') {
+      const blob = new Blob([JSON.stringify({ app: 'Doce Sabor', exportedAt: new Date().toISOString(), orders, presets, catalog, neighborhoods, fees, whatsappTemplate, startDeliveryTemplate }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `doce-sabor-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      backupConfig.lastBackupAt = Date.now();
+      try { localStorage.setItem(BACKUP_CFG_KEY, JSON.stringify(backupConfig)); } catch (e) {}
+      updateBackupUI(); showToast(mode === 'auto' ? 'Backup automático baixado!' : 'Backup (.json) exportado!');
+    }
+    function checkAutoBackupDue() {
+      if (backupConfig.frequency === 'off') return;
+      const ms = backupConfig.frequency === 'daily' ? 86400000 : 604800000;
+      if (!backupConfig.lastBackupAt || (Date.now() - backupConfig.lastBackupAt) >= ms) exportBackupJson('auto');
+    }
+    function importBackupJson(e) {
+      const file = e.target.files?.[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const d = JSON.parse(String(reader.result || '{}'));
+          if (!Array.isArray(d.orders)) return showToast('Arquivo inválido.');
+          orders = d.orders;
+          if (Array.isArray(d.presets)) presets = d.presets;
+          if (Array.isArray(d.catalog)) catalog = d.catalog;
+          if (Array.isArray(d.neighborhoods)) neighborhoods = d.neighborhoods;
+          if (d.fees && typeof d.fees.card === 'number') fees = d.fees;
+          saveOrders(); savePresets(); saveCatalog(); saveNeighborhoods();
+          renderPresets(); renderCatalog(); renderNeighborhoods(); renderAll(); showToast('Backup restaurado!');
+        } catch { showToast('Erro ao ler backup.'); }
+      };
+      reader.readAsText(file); e.target.value = '';
     }
 
-    function renderCalendar() {
-      const label = document.getElementById('calendar-label');
-      const grid = document.getElementById('calendar-grid');
-      if (!label || !grid) return;
-      const y = currentMonth.getFullYear();
-      const m = currentMonth.getMonth();
-      label.textContent = currentMonth.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
-      const firstDay = new Date(y, m, 1).getDay();
-      const daysInMonth = new Date(y, m + 1, 0).getDate();
-      grid.innerHTML = '';
-      for (let i = 0; i < firstDay; i++) grid.innerHTML += '<div></div>';
-      for (let d = 1; d <= daysInMonth; d++) {
-        const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const count = orders.filter((o) => o.date === iso).length;
-        const isSel = iso === selectedDate;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `h-10 rounded-xl text-xs font-bold flex flex-col items-center justify-center border ${
-          isSel ? 'bg-aqua-500 text-white border-aqua-600' : 'bg-aqua-50/60 hover:bg-aqua-100 border-aqua-100'
-        }`;
-        btn.innerHTML = `<span>${d}</span>${count ? `<span class="text-[9px] opacity-80">${count}x</span>` : ''}`;
-        btn.onclick = () => {
-          selectedDate = iso;
-          document.getElementById('order-date').value = iso;
-          renderCalendar();
-          renderTimeSlots();
-        };
-        grid.appendChild(btn);
+    function addNeighborhoodFee(e) {
+      e.preventDefault();
+      const name = document.getElementById('nb-new-name').value.trim();
+      const fee = Math.max(0, parseFloat(document.getElementById('nb-new-fee').value) || 0);
+      if (!name) return;
+      const ex = neighborhoods.find(n => n.name.toLowerCase() === name.toLowerCase());
+      if (ex) ex.fee = fee; else neighborhoods.push({ name, fee });
+      saveNeighborhoods(); renderNeighborhoods(); e.target.reset(); showToast('Bairro salvo!');
+    }
+    function deleteNeighborhoodFee(name) { neighborhoods = neighborhoods.filter(n => n.name !== name); saveNeighborhoods(); renderNeighborhoods(); }
+    function renderNeighborhoods() {
+      const listEl = document.getElementById('neighborhoods-list');
+      if (listEl) listEl.innerHTML = neighborhoods.length ? neighborhoods.map(n => `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs font-semibold text-aqua-900"><span class="truncate">${n.name}</span><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-lg bg-white border border-aqua-200 font-bold">${formatMoney(n.fee)}</span><button type="button" onclick="deleteNeighborhoodFee('${n.name.replace(/'/g,"\\'")}')" class="text-slate-400 hover:text-red-500 font-bold">&times;</button></div></div>`).join('') : '<div class="col-span-full text-xs text-slate-400">Nenhum bairro cadastrado.</div>';
+      const sel = document.getElementById('f-neighborhood-select');
+      if (sel) {
+        const cur = (document.getElementById('f-neighborhood')?.value || '').trim().toLowerCase();
+        sel.innerHTML = '<option value="">Bairros...</option>' + neighborhoods.map(n => `<option value="${n.name.replace(/"/g,'&quot;')}" ${n.name.toLowerCase()===cur?'selected':''}>${n.name} (${formatMoney(n.fee)})</option>`).join('');
       }
-      document.getElementById('selected-date-label').textContent = selectedDate.split('-').reverse().join('/');
     }
-
-    function renderTimeSlots() {
-      const wrap = document.getElementById('time-slots');
-      if (!wrap) return;
-      const slots = ['09:00', '11:00', '13:00', '14:00', '16:00', '18:00', '19:30'];
-      wrap.innerHTML = slots.map((t) => {
-        const active = t === selectedTime;
-        return `<button type="button" onclick="selectTime('${t}')" class="h-8 rounded-xl text-xs font-bold border ${
-          active ? 'bg-aqua-500 text-white border-aqua-600' : 'bg-white border-aqua-200 text-aqua-900'
-        }">${t}</button>`;
-      }).join('');
+    function onNeighborhoodChange(v) {
+      const m = neighborhoods.find(n => n.name.toLowerCase() === String(v||'').trim().toLowerCase());
+      const sel = document.getElementById('f-neighborhood-select'); if (sel) sel.value = m ? m.name : '';
+      const feeEl = document.getElementById('f-delivery-fee'); if (feeEl && m) feeEl.value = Number(m.fee).toFixed(2);
     }
+    function onNeighborhoodSelectChange(v) { if (!v) return; document.getElementById('f-neighborhood').value = v; onNeighborhoodChange(v); }
 
-    function selectTime(t) {
-      selectedTime = t;
-      document.getElementById('order-time').value = t;
-      renderTimeSlots();
+    function restoreDefaultCatalog() { catalog = [...DEFAULT_CATALOG]; saveCatalog(); renderCatalog(); showToast('Catálogo restaurado!'); }
+    function addCatalogItem(e) { e.preventDefault(); const name = document.getElementById('cat-new-name').value.trim(); if (name && !catalog.includes(name)) { catalog.push(name); saveCatalog(); renderCatalog(); } e.target.reset(); }
+    function deleteCatalogItem(name) { catalog = catalog.filter(i => i !== name); delete selectedItemsMap[name]; saveCatalog(); renderCatalog(); syncItemsTextarea(); }
+    function renderCatalog() {
+      const listEl = document.getElementById('catalog-list');
+      if (listEl) listEl.innerHTML = catalog.map(name => `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs font-semibold text-aqua-900"><span class="truncate">${name}</span><button type="button" onclick="deleteCatalogItem('${name.replace(/'/g,"\\'")}')" class="text-slate-400 hover:text-red-500 font-bold">&times;</button></div>`).join('');
+      const boxEl = document.getElementById('catalog-checkboxes');
+      if (boxEl) {
+        const q = (document.getElementById('catalog-search')?.value || '').trim().toLowerCase();
+        const items = catalog.filter(n => !/^bolo\s+\d+\s*kg$/i.test(n.trim())).filter(n => !q || n.toLowerCase().includes(q));
+        boxEl.innerHTML = items.map(name => {
+          const qty = selectedItemsMap[name] || 0; const checked = qty > 0; const safe = name.replace(/'/g,"\\'");
+          return `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${checked ? 'bg-aqua-100/70 border-aqua-400' : 'bg-white border-aqua-200'}"><label class="flex items-center gap-2 cursor-pointer min-w-0 flex-1"><input type="checkbox" ${checked?'checked':''} onchange="toggleCatalogCheckbox('${safe}',this.checked)" class="w-4 h-4 accent-teal-600 rounded" /><span class="text-xs font-semibold truncate">${name}</span></label><div class="flex items-center gap-1"><button type="button" onclick="stepCatalogQty('${safe}',-1)" class="w-6 h-6 rounded-lg bg-white border border-aqua-200 text-xs font-bold">−</button><input type="number" min="0" value="${qty}" oninput="setCatalogQty('${safe}',this.value)" class="w-10 h-6 text-center rounded-lg bg-white border border-aqua-200 text-xs font-bold" /><button type="button" onclick="stepCatalogQty('${safe}',1)" class="w-6 h-6 rounded-lg bg-white border border-aqua-200 text-xs font-bold">+</button></div></div>`;
+        }).join('');
+      }
+      renderSelectedCakes();
     }
-
-    function toggleDeliveryFields() {
-      const isDelivery = document.getElementById('order-type').value === 'entrega';
-      document.getElementById('delivery-fields').classList.toggle('hidden', !isDelivery);
-      updateTotals();
+    function stepCakeDraftQty(d) { const el = document.getElementById('cake-qty-input'); if (el) el.value = Math.max(1, (parseInt(el.value,10)||1) + d); }
+    function addCakeSelection() {
+      const kg = document.getElementById('cake-kg-select').value;
+      const qty = Math.max(1, parseInt(document.getElementById('cake-qty-input').value,10)||1);
+      const ex = selectedCakes.find(c => c.kg === kg); if (ex) ex.qty += qty; else selectedCakes.push({ kg, qty });
+      document.getElementById('cake-qty-input').value = 1; renderSelectedCakes(); syncItemsTextarea();
+    }
+    function removeCakeSelection(kg) { selectedCakes = selectedCakes.filter(c => c.kg !== kg); renderSelectedCakes(); syncItemsTextarea(); }
+    function renderSelectedCakes() {
+      const el = document.getElementById('selected-cakes-list');
+      if (el) el.innerHTML = selectedCakes.map(c => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-aqua-100 border border-aqua-300 text-xs font-bold text-aqua-900">🎂 ${c.qty} Bolo ${c.kg}<button type="button" onclick="removeCakeSelection('${c.kg}')">&times;</button></span>`).join('');
+    }
+    function clearItemSelections() { selectedItemsMap = {}; selectedCakes = []; renderCatalog(); syncItemsTextarea(); }
+    function toggleCatalogCheckbox(name, c) { if (c) selectedItemsMap[name] = selectedItemsMap[name] || 1; else delete selectedItemsMap[name]; renderCatalog(); syncItemsTextarea(); }
+    function stepCatalogQty(name, d) { const n = Math.max(0, (selectedItemsMap[name]||0)+d); if (n>0) selectedItemsMap[name]=n; else delete selectedItemsMap[name]; renderCatalog(); syncItemsTextarea(); }
+    function setCatalogQty(name, v) { const n = Math.max(0, parseInt(v,10)||0); if (n>0) selectedItemsMap[name]=n; else delete selectedItemsMap[name]; syncItemsTextarea(); }
+    function syncItemsTextarea() {
+      const parts = [...selectedCakes.map(c => `${c.qty} Bolo ${c.kg}`), ...Object.entries(selectedItemsMap).filter(([,q])=>q>0).map(([n,q])=>`${q} ${n}`)];
+      if (parts.length) document.getElementById('f-items').value = parts.join('\n');
     }
 
     function renderPresets() {
-      const groups = [...new Set(presets.map((p) => p.group))];
-      const groupSel = document.getElementById('preset-group');
-      groupSel.innerHTML = groups.map((g) => `<option value="${g}">${g}</option>`).join('');
-      renderPresetOptions();
+      const groupSel = document.getElementById('preset-group-select');
+      const optSel = document.getElementById('preset-option-select');
+      if (!groupSel || !optSel) return;
+      const grouped = {};
+      presets.forEach(p => { const parts = String(p.name||'').split('—'); const g = parts.length>1 ? parts[0].trim() : 'Outros Kits'; (grouped[g] = grouped[g] || []).push(p); });
+      window._presetsGrouped = grouped;
+      const keys = Object.keys(grouped);
+      const prev = groupSel.value;
+      const active = keys.includes(prev) ? prev : keys[0];
+      groupSel.innerHTML = keys.map(g => `<option value="${g.replace(/"/g,'&quot;')}" ${g===active?'selected':''}>${g} (${grouped[g].length})</option>`).join('');
+      onPresetGroupChange(true);
     }
-
-    function renderPresetOptions() {
-      const group = document.getElementById('preset-group').value;
-      const list = presets.filter((p) => p.group === group);
-      const sel = document.getElementById('preset-select');
-      sel.innerHTML = list.map((p) => `<option value="${p.id}">${p.name} (${formatBRL(p.price)})</option>`).join('');
-      applySelectedPreset();
+    function onPresetGroupChange(keep = false) {
+      const g = document.getElementById('preset-group-select').value;
+      const optSel = document.getElementById('preset-option-select');
+      const list = (window._presetsGrouped || {})[g] || [];
+      const prev = keep ? optSel.value : '';
+      optSel.innerHTML = list.map(p => { const parts = String(p.name||'').split('—'); const shortName = parts.length>1 ? parts.slice(1).join('—').trim() : p.name; return `<option value="${p.id}" ${p.id===prev?'selected':''}>${shortName} — ${formatMoney(p.price)}</option>`; }).join('');
+      renderPresetPreview();
     }
-
+    function renderPresetPreview() {
+      const id = document.getElementById('preset-option-select').value;
+      const p = presets.find(x => x.id === id);
+      const prevEl = document.getElementById('preset-preview');
+      if (!p) { prevEl.innerHTML = '<div class="text-slate-400">Selecione um kit.</div>'; return; }
+      prevEl.innerHTML = `<div class="flex flex-col gap-2"><div class="text-sm font-extrabold text-aqua-900">${p.name}</div><div class="text-xs text-slate-600 whitespace-pre-line">${p.items}</div><div class="flex flex-wrap gap-2 text-[11px] font-bold pt-1"><span class="px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800">💵 Dinheiro / Pix: ${formatMoney(p.price)}</span><span class="px-2 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800">💳 Cartão: ${formatMoney(calcWithFee(p.price, fees.card))}</span></div></div>`;
+    }
     function applySelectedPreset() {
-      const id = document.getElementById('preset-select').value;
-      const p = presets.find((item) => item.id === id);
-      const preview = document.getElementById('preset-preview');
-      if (!p) {
-        preview.innerHTML = 'Selecione um kit.';
-        return;
-      }
-      preview.innerHTML = `<div class="font-extrabold">${p.name}</div><div>${p.items}</div><div class="font-bold text-aqua-700">Base: ${formatBRL(p.price)}</div>`;
-      updateTotals();
+      const p = presets.find(x => x.id === document.getElementById('preset-option-select').value);
+      if (!p) return;
+      document.getElementById('f-kit-name').value = p.name;
+      document.getElementById('f-price').value = p.price;
+      document.getElementById('f-price-card').value = calcWithFee(p.price, fees.card).toFixed(2);
+      document.getElementById('f-items').value = String(p.items||'').replace(/\s*\+\s*/g,'\n');
+      showToast(`${p.name} preenchido!`);
     }
-
-    function openPresetModal(editId = null) {
-      const modal = document.getElementById('preset-modal');
-      document.getElementById('preset-modal-title').textContent = editId ? 'Editar Kit Salvo' : 'Novo Kit Salvo';
-      document.getElementById('preset-edit-id').value = editId || '';
-      const p = presets.find((item) => item.id === editId);
-      document.getElementById('preset-modal-group').value = p ? p.group : (document.getElementById('preset-group').value || 'Festa');
-      document.getElementById('preset-modal-name').value = p ? p.name : '';
-      document.getElementById('preset-modal-price').value = p ? p.price : '';
-      document.getElementById('preset-modal-items').value = p ? p.items : '';
-      modal.classList.remove('hidden');
-    }
-
-    function editSelectedPreset() {
-      const id = document.getElementById('preset-select').value;
-      if (id) openPresetModal(id);
-    }
-
-    function closePresetModal() {
-      document.getElementById('preset-modal').classList.add('hidden');
-    }
-
-    function savePresetModal() {
-      const editId = document.getElementById('preset-edit-id').value;
-      const group = document.getElementById('preset-modal-group').value.trim();
-      const name = document.getElementById('preset-modal-name').value.trim();
-      const price = Number(document.getElementById('preset-modal-price').value || 0);
-      const items = document.getElementById('preset-modal-items').value.trim();
-      if (!group || !name) return showToast('Preencha grupo e nome do kit.', true);
-      if (editId) {
-        presets = presets.map((p) => (p.id === editId ? { ...p, group, name, price, items } : p));
-      } else {
-        presets.push({ id: 'p_' + Date.now(), group, name, price, items });
-      }
-      savePresets();
-      closePresetModal();
-      renderPresets();
-      showToast('Kit salvo!');
-    }
-
+    function openDeleteConfirmModal(title, desc, fn) { pendingDeleteAction = fn; document.getElementById('delete-confirm-title').textContent = title; document.getElementById('delete-confirm-desc').textContent = desc; const m = document.getElementById('delete-confirm-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeDeleteConfirmModal() { pendingDeleteAction = null; const m = document.getElementById('delete-confirm-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function confirmDeleteAction() { const fn = pendingDeleteAction; closeDeleteConfirmModal(); if (typeof fn === 'function') fn(); }
     function deleteSelectedPreset() {
-      const id = document.getElementById('preset-select').value;
-      if (!id) return;
-      presets = presets.filter((p) => p.id !== id);
-      savePresets();
-      renderPresets();
-      showToast('Kit removido.');
+      const id = document.getElementById('preset-option-select').value; if (!id) return;
+      const p = presets.find(x => x.id === id);
+      openDeleteConfirmModal('Remover Kit Pré-Montado?', `Remover "${p ? p.name : 'este kit'}"?`, () => { presets = presets.filter(x => x.id !== id); savePresets(); renderPresets(); showToast('Kit removido!'); });
+    }
+    function openEditSelectedPresetModal() {
+      const p = presets.find(x => x.id === document.getElementById('preset-option-select').value); if (!p) return;
+      const parts = String(p.name||'').split('—');
+      document.getElementById('preset-modal-title').textContent = '✏️ Editar Kit Pré-Montado';
+      document.getElementById('pm-edit-id').value = p.id;
+      document.getElementById('pm-group').value = parts.length>1 ? parts[0].trim() : 'Outros Kits';
+      document.getElementById('pm-option').value = parts.length>1 ? parts.slice(1).join('—').trim() : p.name;
+      document.getElementById('pm-price').value = p.price;
+      document.getElementById('pm-items').value = p.items;
+      const m = document.getElementById('preset-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function openPresetModal() {
+      document.getElementById('preset-modal-title').textContent = '➕ Novo Kit Pré-Montado';
+      document.getElementById('pm-edit-id').value = ''; document.getElementById('pm-option').value = ''; document.getElementById('pm-price').value = ''; document.getElementById('pm-items').value = '';
+      document.getElementById('pm-group').value = document.getElementById('preset-group-select').value || '';
+      const m = document.getElementById('preset-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closePresetModal() { const m = document.getElementById('preset-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function saveNewPreset(e) {
+      e.preventDefault();
+      const editId = document.getElementById('pm-edit-id').value.trim();
+      const fullName = `${document.getElementById('pm-group').value.trim()} — ${document.getElementById('pm-option').value.trim()}`;
+      const price = parseFloat(document.getElementById('pm-price').value) || 0;
+      const items = document.getElementById('pm-items').value.trim();
+      let targetId = editId;
+      if (editId) { const ex = presets.find(x => x.id === editId); if (ex) Object.assign(ex, { name: fullName, price, items }); }
+      else { targetId = 'pre_' + Date.now(); presets.push({ id: targetId, name: fullName, price, items }); }
+      savePresets(); renderPresets();
+      document.getElementById('preset-group-select').value = fullName.split('—')[0].trim();
+      onPresetGroupChange(false);
+      document.getElementById('preset-option-select').value = targetId;
+      renderPresetPreview(); closePresetModal(); showToast(editId ? 'Kit atualizado!' : 'Kit adicionado!');
     }
 
-    function renderCatalog() {
-      const q = (document.getElementById('catalog-search')?.value || '').toLowerCase();
-      const wrap = document.getElementById('catalog-items');
-      const filtered = catalog.filter((c) => c.name.toLowerCase().includes(q));
-      wrap.innerHTML = filtered.map((c) => {
-        const checked = selectedExtraIds.has(c.id) ? 'checked' : '';
-        return `<label class="flex items-center justify-between gap-2 p-2 rounded-xl border border-aqua-100 bg-aqua-50/40 text-xs cursor-pointer">
-          <span class="flex items-center gap-2"><input type="checkbox" ${checked} onchange="toggleExtra('${c.id}')" /> ${c.name}</span>
-          <span class="font-bold">${formatBRL(c.price)}</span>
-        </label>`;
-      }).join('');
+    function toggleAddressFields() {
+      const isDel = document.getElementById('f-type').value === 'Entrega';
+      document.getElementById('address-fields').classList.toggle('hidden', !isDel);
+      document.getElementById('f-address').required = isDel;
+      document.getElementById('f-neighborhood').required = isDel;
+    }
+    function changeCalendarMonth(d) { calViewMonth += d; if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; } if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; } renderCalendar(); }
+    function selectCalendarDate(iso) { document.getElementById('f-date').value = iso; renderCalendar(); renderTimeSlots(); }
+    function selectTimeSlot(t) { document.getElementById('f-time').value = t; renderTimeSlots(); }
+    function onManualTimeChange(t) { document.getElementById('f-time').value = t; renderTimeSlots(); }
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid'); if (!grid) return;
+      const months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+      document.getElementById('cal-month-label').textContent = `${months[calViewMonth]} ${calViewYear}`;
+      const sel = document.getElementById('f-date').value;
+      const first = new Date(calViewYear, calViewMonth, 1).getDay();
+      const days = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+      const counts = {}; orders.forEach(o => { if (o.date) counts[o.date] = (counts[o.date]||0)+1; });
+      let html = '<div></div>'.repeat(first);
+      for (let d = 1; d <= days; d++) {
+        const iso = `${calViewYear}-${pad2(calViewMonth+1)}-${pad2(d)}`;
+        const active = iso === sel;
+        html += `<button type="button" onclick="selectCalendarDate('${iso}')" class="relative h-9 rounded-xl text-xs font-bold ${active?'bg-aqua-500 text-white':'bg-white hover:bg-aqua-100 text-slate-700 border border-aqua-100'}">${d}${counts[iso]?`<span class="block w-1.5 h-1.5 rounded-full mx-auto ${active?'bg-white':'bg-aqua-500'}"></span>`:''}</button>`;
+      }
+      grid.innerHTML = html;
+    }
+    function renderTimeSlots() {
+      const grid = document.getElementById('time-slots-grid'); if (!grid) return;
+      const d = document.getElementById('f-date').value, tSel = document.getElementById('f-time').value;
+      grid.innerHTML = TIME_SLOTS.map(t => `<button type="button" onclick="selectTimeSlot('${t}')" class="py-2 px-1 rounded-xl text-xs font-bold border ${t===tSel?'bg-aqua-500 text-white border-aqua-600':'bg-white hover:bg-aqua-100 text-aqua-900 border-aqua-200'}">${t}</button>`).join('');
     }
 
-    function toggleExtra(id) {
-      if (selectedExtraIds.has(id)) selectedExtraIds.delete(id);
-      else selectedExtraIds.add(id);
-      updateTotals();
+    function handleCreateOrder(e) {
+      e.preventDefault();
+      const type = document.getElementById('f-type').value;
+      const base = parseFloat(document.getElementById('f-price').value) || 0;
+      const rawCard = parseFloat(document.getElementById('f-price-card').value);
+      orders.unshift({
+        id: 'ord_' + Date.now(), customer: document.getElementById('f-customer').value.trim(), phone: document.getElementById('f-phone').value.trim(),
+        type, address: type==='Entrega'?document.getElementById('f-address').value.trim():'', neighborhood: type==='Entrega'?document.getElementById('f-neighborhood').value.trim():'',
+        complement: type==='Entrega'?document.getElementById('f-complement').value.trim():'', reference: type==='Entrega'?document.getElementById('f-reference').value.trim():'',
+        deliveryFee: type==='Entrega'?(Math.max(0,parseFloat(document.getElementById('f-delivery-fee').value)||0)):0,
+        kitName: document.getElementById('f-kit-name').value.trim(), items: document.getElementById('f-items').value.trim(), notes: document.getElementById('f-notes').value.trim(),
+        price: base, priceCard: isNaN(rawCard)?calcWithFee(base, fees.card):rawCard,
+        date: document.getElementById('f-date').value, time: document.getElementById('f-time').value,
+        kitchenStatus: 'Pendente', deliveryStatus: type==='Entrega'?'Aguardando Saída':'Retirada'
+      });
+      saveOrders(); e.target.reset(); clearItemSelections();
+      document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('f-time').value = '14:00';
+      toggleAddressFields(); renderCalendar(); renderTimeSlots(); renderAll(); showToast('Agendamento salvo!');
+    }
+    function deleteOrder(id) {
+      const o = orders.find(x => x.id === id);
+      openDeleteConfirmModal('Excluir Agendamento?', `Excluir pedido de ${o ? o.customer : 'cliente'}?`, () => { orders = orders.filter(x => x.id !== id); saveOrders(); renderCalendar(); renderTimeSlots(); renderAll(); showToast('Excluído!'); });
     }
 
-    function renderNeighborhoods() {
-      const sel = document.getElementById('order-neighborhood');
-      sel.innerHTML = neighborhoods.map((n, i) => `<option value="${i}">${n.name} (${formatBRL(n.fee)})</option>`).join('');
-      const list = document.getElementById('neighborhoods-list');
-      list.innerHTML = neighborhoods.map((n, i) => `
-        <div class="flex items-center justify-between text-xs p-2 rounded-xl bg-aqua-50 border border-aqua-100">
-          <span>${n.name} — <strong>${formatBRL(n.fee)}</strong></span>
-          <button type="button" onclick="removeNeighborhood(${i})" class="text-red-600 font-bold">✕</button>
-        </div>
-      `).join('');
-      updateTotals();
+    function renderSummary() {
+      document.getElementById('total-orders-count').textContent = orders.length;
+      const el = document.getElementById('orders-summary-list');
+      el.innerHTML = orders.length ? orders.map(o => { const pr = getOrderPrices(o); return `<div class="p-3.5 rounded-2xl bg-aqua-50/40 border border-aqua-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div class="space-y-1"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-extrabold text-aqua-900">${o.customer}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-aqua-200/70 text-aqua-900">${o.type}</span><span class="text-[11px] font-bold text-aqua-700">${formatDateBR(o.date)} às ${o.time}</span></div><div class="text-xs text-slate-700"><strong>${o.kitName}</strong></div><div class="flex flex-wrap gap-2 text-[11px] font-bold"><span class="px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800">💵 ${formatMoney(pr.cash)}</span><span class="px-2 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800">💳 ${formatMoney(pr.card)}</span></div></div><div class="flex items-center gap-2"><span class="px-2.5 py-1 rounded-full bg-white border border-aqua-200 text-[10px] font-bold">${o.kitchenStatus}</span><button onclick="deleteOrder('${o.id}')" class="no-print px-2.5 py-1 rounded-lg bg-red-50 text-red-600 text-[10px] font-bold">Excluir</button></div></div>`; }).join('') : '<div class="text-xs text-slate-400 text-center py-6">Nenhum agendamento.</div>';
     }
 
-    function addNeighborhood() {
-      const name = document.getElementById('new-nb-name').value.trim();
-      const fee = Number(document.getElementById('new-nb-fee').value || 0);
-      if (!name) return;
-      neighborhoods.push({ name, fee });
-      document.getElementById('new-nb-name').value = '';
-      document.getElementById('new-nb-fee').value = '';
-      saveNeighborhoods();
-      renderNeighborhoods();
+    function parseItemsTotals(list, onlySalgados = false) {
+      const totals = {};
+      const salgadoRe = /(coxinha|salgad|presunto|queijo|carne|hamburguinho|hotdog|risole|bolinho|kibe|esfirra|pastel|empada)/i;
+      list.forEach(o => String(o.items||'').split(/[+,\n;]+/).forEach(part => {
+        const clean = part.trim(); if (!clean) return;
+        const m = clean.match(/^(\d+(?:[.,]\d+)?)\s*(?:x\s*)?(.+)$/i);
+        const qty = m ? parseFloat(m[1].replace(',','.')) : 1;
+        const name = (m ? m[2] : clean).trim();
+        if (onlySalgados && !salgadoRe.test(name)) return;
+        const key = name.charAt(0).toUpperCase() + name.slice(1);
+        totals[key] = (totals[key]||0) + qty;
+      }));
+      return totals;
     }
-
-    function removeNeighborhood(i) {
-      neighborhoods.splice(i, 1);
-      saveNeighborhoods();
-      renderNeighborhoods();
-    }
-
-    function updateTotals() {
-      const preset = presets.find((p) => p.id === document.getElementById('preset-select')?.value);
-      const base = preset ? Number(preset.price || 0) : 0;
-      const extras = [...selectedExtraIds].reduce((acc, id) => {
-        const item = catalog.find((c) => c.id === id);
-        return acc + (item ? Number(item.price || 0) : 0);
-      }, 0);
-      const isDelivery = document.getElementById('order-type')?.value === 'entrega';
-      const nb = neighborhoods[Number(document.getElementById('order-neighborhood')?.value || 0)];
-      const fee = isDelivery && nb ? Number(nb.fee || 0) : 0;
-      const payment = document.getElementById('order-payment')?.value;
-      const subtotal = base + extras + fee;
-      const cardPct = payment === 'Cartão' ? Number(fees.card || 0) : 0;
-      const total = subtotal * (1 + cardPct / 100);
-
-      document.getElementById('summary-fee').textContent = formatBRL(fee);
-      document.getElementById('summary-card-fee').textContent = `${cardPct}%`;
-      document.getElementById('summary-total').textContent = formatBRL(total);
-      return { total, fee, neighborhoodName: isDelivery && nb ? nb.name : 'Retirada', preset };
-    }
-
-    function saveOrder(event) {
-      event.preventDefault();
-      const phoneDigits = (document.getElementById('order-phone').value || '').replace(/\D/g, '');
-      if (phoneDigits.length < 10) return showToast('Informe um telefone válido com DDD.', true);
-
-      const totals = updateTotals();
-      const order = {
-        id: 'ord_' + Date.now(),
-        date: document.getElementById('order-date').value,
-        time: document.getElementById('order-time').value,
-        type: document.getElementById('order-type').value,
-        client: document.getElementById('order-client').value.trim(),
-        phone: phoneDigits,
-        neighborhood: totals.neighborhoodName,
-        address: document.getElementById('order-address').value.trim(),
-        presetName: totals.preset ? totals.preset.name : 'Personalizado',
-        itemsText: totals.preset ? totals.preset.items : '',
-        cakeFlavor: document.getElementById('cake-flavor').value.trim(),
-        payment: document.getElementById('order-payment').value,
-        notes: document.getElementById('order-notes').value.trim(),
-        total: totals.total,
-        delivered: false
-      };
-      orders.unshift(order);
-      saveOrders();
-      document.getElementById('order-form').reset();
-      selectedExtraIds.clear();
-      document.getElementById('order-date').value = selectedDate;
-      document.getElementById('order-time').value = selectedTime;
-      renderAll();
-      showToast('Agendamento salvo!');
-    }
-
+    function setKitchenStatus(id, st) { const o = orders.find(x => x.id === id); if (o) { o.kitchenStatus = st; saveOrders(); renderAll(); } }
     function renderKitchen() {
-      const dateFilter = document.getElementById('kitchen-date-filter')?.value;
-      const list = orders.filter((o) => !dateFilter || o.date === dateFilter);
-      const wrap = document.getElementById('kitchen-list');
-      wrap.innerHTML = list.length ? list.map((o) => `
-        <div class="p-4 rounded-2xl border border-aqua-200 bg-aqua-50/40 space-y-1.5">
-          <div class="flex justify-between text-xs font-extrabold text-aqua-900">
-            <span>${o.date.split('-').reverse().join('/')} às ${o.time}</span>
-            <span>${o.type.toUpperCase()}</span>
-          </div>
-          <div class="text-sm font-bold">${o.client} — ${o.presetName}</div>
-          <div class="text-xs text-slate-600">${o.itemsText}</div>
-          ${o.cakeFlavor ? `<div class="text-xs font-bold text-aqua-700">🍰 Sabor: ${o.cakeFlavor}</div>` : ''}
-          ${o.notes ? `<div class="text-xs text-amber-800">Obs: ${o.notes}</div>` : ''}
-        </div>
-      `).join('') : '<p class="text-xs text-slate-500">Nenhum pedido para o filtro selecionado.</p>';
+      const fDate = document.getElementById('k-filter-date').value, fSt = document.getElementById('k-filter-status').value;
+      const list = orders.filter(o => (!fDate || o.date === fDate) && (fSt === 'Todos' || o.kitchenStatus === fSt));
+      const totals = parseItemsTotals(list);
+      document.getElementById('kitchen-totals').innerHTML = Object.entries(totals).map(([n,q]) => `<div class="px-3 py-2 rounded-xl bg-aqua-50 border border-aqua-200 flex justify-between text-xs"><span class="truncate">${n}</span><strong>${q}</strong></div>`).join('') || '<div class="col-span-full text-xs text-slate-400">Sem itens.</div>';
+      document.getElementById('kitchen-list').innerHTML = list.map(o => `<div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3"><div class="flex justify-between"><div><h3 class="text-sm font-extrabold text-aqua-900">${o.customer}</h3><div class="text-xs font-bold text-aqua-700">${formatDateBR(o.date)} às ${o.time}</div></div><span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-aqua-100">${o.kitchenStatus}</span></div><div class="p-3 rounded-2xl bg-aqua-50/60 border border-aqua-200 text-xs whitespace-pre-line"><strong>${o.kitName}</strong>\n${o.items}${o.notes?'\nObs.: '+o.notes:''}</div><div class="flex gap-1.5"><button onclick="setKitchenStatus('${o.id}','Pendente')" class="flex-1 py-1.5 rounded-xl text-[11px] font-bold border">Pendente</button><button onclick="setKitchenStatus('${o.id}','Em Produção')" class="flex-1 py-1.5 rounded-xl text-[11px] font-bold border">Produção</button><button onclick="setKitchenStatus('${o.id}','Pronto')" class="flex-1 py-1.5 rounded-xl text-[11px] font-bold border">Pronto</button></div></div>`).join('');
     }
+    function printKitchenFull() { window.print(); }
+    function printKitchenSalgados() { window.print(); }
+
+    function markOrderDelivered(id) { const o = orders.find(x => x.id === id); if (o) { o.deliveryStatus = 'Entregue'; saveOrders(); renderDelivery(); showToast('Entregue!'); } }
+    function requestUndoDelivery(id) { pendingUndoOrderId = id; const m = document.getElementById('undo-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeUndoModal() { pendingUndoOrderId = null; const m = document.getElementById('undo-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function confirmUndoDelivery() { const o = orders.find(x => x.id === pendingUndoOrderId); if (o) { o.deliveryStatus = 'Aguardando Saída'; saveOrders(); renderDelivery(); } closeUndoModal(); }
 
     function renderDelivery() {
-      const status = document.getElementById('delivery-status-filter')?.value || 'all';
-      const list = orders.filter((o) => {
-        if (status === 'pending') return !o.delivered;
-        if (status === 'delivered') return o.delivered;
-        return true;
+      const fDate = document.getElementById('d-filter-date').value;
+      const fAddr = (document.getElementById('d-filter-address').value||'').trim().toLowerCase();
+      const fSt = document.getElementById('d-filter-status').value;
+      const list = orders.filter(o => o.type==='Entrega' && (!fDate||o.date===fDate) && (fSt==='Todos'||o.deliveryStatus===fSt) && (!fAddr||`${o.address} ${o.neighborhood}`.toLowerCase().includes(fAddr)));
+      document.getElementById('delivery-list').innerHTML = list.map(o => {
+        const isDel = o.deliveryStatus === 'Entregue'; const pr = getOrderPrices(o);
+        const addr = `${o.address}${o.neighborhood?', '+o.neighborhood:''}`;
+        return `<div class="bg-white rounded-3xl border ${isDel?'border-emerald-300':'border-aqua-200'} shadow-sm p-5 space-y-3"><div class="flex justify-between"><div><h3 class="text-sm font-extrabold">${o.customer} • ${o.phone}</h3><div class="text-xs text-aqua-700">${formatDateBR(o.date)}</div></div>${isDel?'<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">✅ Entregue</span>':''}</div><div class="p-3 rounded-2xl bg-aqua-50/60 border border-aqua-200 text-xs space-y-1"><div><strong>Endereço:</strong> ${addr}</div><div><strong>Pedido:</strong> ${o.kitName}</div><div class="font-bold text-emerald-800">💵 ${formatMoney(pr.cash)} • <span class="text-indigo-800">💳 ${formatMoney(pr.card)}</span></div></div><div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-aqua-100"><span class="px-2.5 py-1 rounded-xl bg-aqua-100 text-xs font-extrabold">⏰ ${o.time}</span><div class="flex flex-col items-end gap-1.5">${isDel?`<button onclick="requestUndoDelivery('${o.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">↩ Desfazer</button>`:`<div class="flex gap-1.5"><a href="${buildStartDeliveryWhatsappUrl(o)}" onclick="return handleWhatsappClick(event,'${o.id}','start')" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-teal-500 text-white text-[11px] font-bold">🚀 Iniciar Entrega</a><a href="${buildWhatsappUrl(o)}" onclick="return handleWhatsappClick(event,'${o.id}','normal')" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">💬 WhatsApp</a></div><div class="flex gap-1.5"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 text-[11px] font-bold">📍 Maps</a><a href="https://waze.com/ul?q=${encodeURIComponent(addr)}&navigate=yes" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-[11px] font-bold">🧭 Waze</a><button onclick="markOrderDelivered('${o.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 text-white text-[11px] font-bold">✅ Entregue</button></div>`}</div></div></div>`;
+      }).join('') || '<div class="col-span-full bg-white rounded-3xl border border-aqua-200 p-8 text-center text-xs text-slate-400">Nenhuma entrega.</div>';
+    }
+
+    function renderStatistics() {
+      const sel = document.getElementById('stat-month-filter');
+      const months = Array.from(new Set(orders.map(o => (o.date||'').slice(0,7)).filter(k => /^\d{4}-\d{2}$/.test(k)))).sort().reverse();
+      const cur = sel.value || 'all';
+      sel.innerHTML = '<option value="all">Todos os meses</option>' + months.map(m => `<option value="${m}">${formatMonthLabel(m)}</option>`).join('');
+      sel.value = (cur==='all'||months.includes(cur)) ? cur : 'all';
+      const list = sel.value==='all' ? orders : orders.filter(o => (o.date||'').startsWith(sel.value));
+      let cash=0, card=0, feesSum=0;
+      const byDay={}, byKit={}, byMonth={}, byNb={};
+      orders.forEach(o => { const pr=getOrderPrices(o), mk=(o.date||'').slice(0,7)||'sem'; (byMonth[mk]=byMonth[mk]||{count:0,cash:0,card:0,fees:0}).count++; byMonth[mk].cash+=pr.cash; byMonth[mk].card+=pr.card; byMonth[mk].fees+=(o.type==='Entrega'?Number(o.deliveryFee)||0:0); });
+      list.forEach(o => {
+        const pr=getOrderPrices(o), fee=o.type==='Entrega'?Number(o.deliveryFee)||0:0;
+        cash+=pr.cash; card+=pr.card; feesSum+=fee;
+        const d=o.date||'Sem data'; (byDay[d]=byDay[d]||{count:0,cash:0}).count++; byDay[d].cash+=pr.cash;
+        const k=o.kitName||'Kit'; (byKit[k]=byKit[k]||{count:0,cash:0,card:0}).count++; byKit[k].cash+=pr.cash; byKit[k].card+=pr.card;
+        if (o.type==='Entrega') { const nb=o.neighborhood||'Não informado'; (byNb[nb]=byNb[nb]||{count:0,fees:0}).count++; byNb[nb].fees+=fee; }
       });
-      const wrap = document.getElementById('delivery-list');
-      wrap.innerHTML = list.length ? list.map((o) => {
-        const waConfirm = `https://wa.me/55${o.phone}?text=${encodeURIComponent(whatsappTemplate.replace('{cliente}', o.client).replace('{data}', o.date).replace('{hora}', o.time))}`;
-        const waStart = `https://wa.me/55${o.phone}?text=${encodeURIComponent(startDeliveryTemplate.replace('{cliente}', o.client))}`;
-        return `
-          <div class="p-4 rounded-2xl border border-aqua-200 bg-aqua-50/40 space-y-2">
-            <div class="flex justify-between items-center">
-              <span class="text-xs font-extrabold text-aqua-900">${o.client} (${o.time})</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${o.delivered ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-                ${o.delivered ? 'Entregue' : 'Pendente'}
-              </span>
-            </div>
-            <div class="text-xs text-slate-600">${o.neighborhood} • ${o.address || 'Sem endereço'} • <strong>${formatBRL(o.total)}</strong></div>
-            <div class="flex flex-wrap gap-1.5 pt-1">
-              <a href="${waConfirm}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">WhatsApp</a>
-              <a href="${waStart}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-aqua-600 text-white text-[11px] font-bold">Saiu p/ Entrega</a>
-              <button type="button" onclick="toggleDelivered('${o.id}')" class="px-2.5 py-1.5 rounded-xl bg-white border border-aqua-200 text-[11px] font-bold">
-                ${o.delivered ? 'Reabrir' : 'Marcar Entregue'}
-              </button>
-              <button type="button" onclick="deleteOrder('${o.id}')" class="px-2.5 py-1.5 rounded-xl bg-red-50 text-red-700 text-[11px] font-bold">Excluir</button>
-            </div>
-          </div>
-        `;
-      }).join('') : '<p class="text-xs text-slate-500">Nenhum pedido encontrado.</p>';
+      const totals = parseItemsTotals(list);
+      const salRe = /(coxinha|salgad|presunto|queijo|carne|hamburguinho|hotdog|risole|bolinho|kibe|esfirra|pastel|empada)/i;
+      const salEntries = Object.entries(totals).filter(([n])=>salRe.test(n));
+      const cakesQty = Object.entries(totals).filter(([n])=>/^bolo\s+\d+\s*kg$/i.test(n.trim())).reduce((a,[,q])=>a+q,0);
+      document.getElementById('stat-total-orders').textContent = list.length;
+      document.getElementById('stat-orders-breakdown').textContent = `${list.filter(o=>o.type==='Entrega').length} entregas • ${list.filter(o=>o.type!=='Entrega').length} retiradas`;
+      const topDay = Object.entries(byDay).sort((a,b)=>b[1].count-a[1].count)[0];
+      document.getElementById('stat-strongest-day').textContent = topDay ? formatDateBR(topDay[0]) : '—';
+      document.getElementById('stat-strongest-day-sub').textContent = topDay ? `${topDay[1].count} pedido(s) • ${formatMoney(topDay[1].cash)}` : 'Sem pedidos';
+      document.getElementById('stat-total-cash').textContent = formatMoney(cash);
+      document.getElementById('stat-total-fees').textContent = `Taxas entrega: ${formatMoney(feesSum)}`;
+      document.getElementById('stat-total-card').textContent = formatMoney(card);
+      document.getElementById('stat-total-salgados').textContent = `Salgados/itens: ${salEntries.reduce((a,[,q])=>a+q,0)} • Bolos: ${cakesQty}`;
+      document.getElementById('stat-avg-ticket').textContent = formatMoney(list.length ? cash/list.length : 0);
+      document.getElementById('stat-kits-table').innerHTML = Object.entries(byKit).map(([n,i])=>`<div class="p-3 rounded-2xl bg-aqua-50/50 border border-aqua-200 flex justify-between"><div><strong>${n}</strong><div class="text-[11px] text-slate-500">${i.count} pedido(s)</div></div><div class="text-right font-bold text-emerald-800">${formatMoney(i.cash)}</div></div>`).join('') || '<div class="text-slate-400">Sem dados.</div>';
+      document.getElementById('stat-salgados-list').innerHTML = salEntries.map(([n,q])=>`<div class="px-3 py-2 rounded-xl bg-amber-50/60 border border-amber-200 flex justify-between"><span>${n}</span><strong>${q}</strong></div>`).join('') || '<div class="text-slate-400">Sem dados.</div>';
+      document.getElementById('stat-months-table').innerHTML = Object.entries(byMonth).map(([m,i])=>`<div class="p-3 rounded-2xl bg-aqua-50/50 border border-aqua-200 flex justify-between"><strong>${formatMonthLabel(m)}</strong><span class="font-bold text-emerald-800">${formatMoney(i.cash)}</span></div>`).join('') || '<div class="text-slate-400">Sem dados.</div>';
+      document.getElementById('stat-neighborhoods-table').innerHTML = Object.entries(byNb).map(([n,i])=>`<div class="p-3 rounded-2xl bg-aqua-50/50 border border-aqua-200 flex justify-between"><strong>${n}</strong><span>${i.count} entrega(s)</span></div>`).join('') || '<div class="text-slate-400">Sem dados.</div>';
+      document.getElementById('stat-full-report').innerHTML = list.map(o=>{const pr=getOrderPrices(o);return `<div class="p-3 rounded-2xl border border-aqua-200 flex justify-between"><div><strong>${formatDateBR(o.date)} ${o.time} • ${o.customer}</strong><div class="text-slate-500">${o.kitName}</div></div><div class="text-right font-bold text-emerald-800">${formatMoney(pr.cash)}</div></div>`;}).join('') || '<div class="text-slate-400">Sem dados.</div>';
     }
+    function printStatisticsReport() { renderStatistics(); window.print(); }
+    function requestResetStatsOrders() { const m = document.getElementById('reset-stats-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeResetStatsModal() { const m = document.getElementById('reset-stats-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function confirmResetStatsOrders() { orders = []; saveOrders(); renderCalendar(); renderTimeSlots(); renderAll(); closeResetStatsModal(); showToast('Informações zeradas!'); }
 
-    function toggleDelivered(id) {
-      orders = orders.map((o) => (o.id === id ? { ...o, delivered: !o.delivered } : o));
-      saveOrders();
-      renderAll();
+    function renderCakeFlavorSelect() {
+      [document.getElementById('cake-flavor-select'), document.getElementById('cake-flavor-top-select')].filter(Boolean).forEach(sel => {
+        const cur = sel.value;
+        sel.innerHTML = '<option value="">Escolha o sabor do bolo (opcional)...</option>' + DEFAULT_CAKE_FLAVORS.map(f => `<option value="${f.replace(/"/g,'&quot;')}">${f}</option>`).join('');
+        if (cur) sel.value = cur;
+      });
     }
-
-    function deleteOrder(id) {
-      orders = orders.filter((o) => o.id !== id);
-      saveOrders();
-      renderAll();
-    }
-
-    function renderStats() {
-      document.getElementById('stat-count').textContent = String(orders.length);
-      const rev = orders.reduce((acc, o) => acc + Number(o.total || 0), 0);
-      document.getElementById('stat-revenue').textContent = formatBRL(rev);
-      document.getElementById('stat-delivered').textContent = String(orders.filter((o) => o.delivered).length);
-    }
-
-    function saveFeesConfig() {
-      fees = { card: Number(document.getElementById('cfg-card-fee').value || 0) };
-      try { localStorage.setItem(FEES_STORAGE_KEY, JSON.stringify(fees)); } catch (e) {}
-      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'fees', fees);
-      updateTotals();
-      showToast('Taxa atualizada.');
-    }
-
-    function saveTemplatesConfig() {
-      whatsappTemplate = document.getElementById('cfg-whatsapp-msg').value;
-      startDeliveryTemplate = document.getElementById('cfg-start-delivery-msg').value;
-      try {
-        localStorage.setItem(WHATSAPP_TEMPLATE_KEY, whatsappTemplate);
-        localStorage.setItem(START_DELIVERY_TEMPLATE_KEY, startDeliveryTemplate);
-      } catch (e) {}
-      if (window._cloudSaveDoc) {
-        window._cloudSaveDoc('settings', 'whatsapp', { template: whatsappTemplate });
-        window._cloudSaveDoc('settings', 'start_delivery_whatsapp', { template: startDeliveryTemplate });
+    function onCakeFlavorSelect(v) {
+      [document.getElementById('cake-flavor-select'), document.getElementById('cake-flavor-top-select')].filter(Boolean).forEach(sel => { if (sel.value!==v) sel.value=v; });
+      const notes = document.getElementById('f-notes');
+      if (notes && v) {
+        const line = `Sabor do bolo: ${v}`;
+        notes.value = /^Sabor do bolo:.*$/m.test(notes.value) ? notes.value.replace(/^Sabor do bolo:.*$/m, line) : (notes.value.trim()?`${notes.value.trim()}\n${line}`:line);
+        showToast('Sabor adicionado nas observações!');
       }
-      showToast('Mensagens salvas.');
     }
-
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify({ orders, presets, catalog, neighborhoods, fees }, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `doce-sabor-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function clearAllOrders() {
-      orders = [];
-      saveOrders();
+    function renderAll() { renderSummary(); renderKitchen(); renderDelivery(); renderStatistics(); }
+    function switchTab(tab) {
+      ['pedidos','cozinha','entregador','gerenciar','estatisticas'].forEach(t => {
+        document.getElementById('view-'+t).classList.toggle('hidden', t!==tab);
+        document.getElementById('tab-'+t).className = t===tab ? 'px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-aqua-500 text-white shadow-sm' : 'px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition text-aqua-800 hover:bg-aqua-100';
+      });
       renderAll();
-      showToast('Pedidos zerados.');
     }
 
-    function saveOrders() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); } catch (e) {}
-      if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'orders', { list: orders });
-    }
-    function savePresets() {
-      try { localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(presets)); } catch (e) {}
-      if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'presets', { list: presets });
-    }
-    function saveNeighborhoods() {
-      try { localStorage.setItem(NEIGHBORHOODS_STORAGE_KEY, JSON.stringify(neighborhoods)); } catch (e) {}
-      if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'neighborhoods', { list: neighborhoods });
-    }
-
-    function renderAll() {
-      renderCalendar();
-      renderTimeSlots();
-      renderCatalog();
-      renderKitchen();
-      renderDelivery();
-      renderStats();
-      updateTotals();
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      if (localStorage.getItem(THEME_KEY) === '1') {
-        document.body.classList.add('safe-dark');
-        document.getElementById('theme-toggle-btn').textContent = '☀️ Claro';
-      }
-      document.getElementById('order-date').value = selectedDate;
-      document.getElementById('order-time').value = selectedTime;
-      document.getElementById('cfg-card-fee').value = fees.card;
-      document.getElementById('cfg-whatsapp-msg').value = whatsappTemplate;
-      document.getElementById('cfg-start-delivery-msg').value = startDeliveryTemplate;
-      renderPresets();
-      renderNeighborhoods();
-      renderAll();
-    });
+    loadSafeTheme(); loadFees(); updateFeeLabels(); loadWhatsappTemplate(); loadStartDeliveryTemplate(); loadBackupConfig();
+    loadOrders(); loadPresets(); loadCatalog(); loadNeighborhoods();
+    renderPresets(); renderCatalog(); renderCakeFlavorSelect(); renderNeighborhoods();
+    document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
+    document.getElementById('f-time').value = '14:00';
+    toggleAddressFields(); renderCalendar(); renderTimeSlots(); checkAutoBackupDue(); switchTab('pedidos');
   </script>
 
-  <!-- Sincronização em Tempo Real na Nuvem (Firebase Firestore + Auth E-mail/Senha) -->
+  <!-- Sincronização em Tempo Real na Nuvem (Firebase Firestore) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      signInWithEmailAndPassword,
-      signInWithCustomToken,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const statusEl = document.getElementById('cloud-status');
     const authGateEl = document.getElementById('auth-gate');
-    const mainEl = document.getElementById('app-main');
-    const logoutBtn = document.getElementById('logout-btn');
-    const loginErrorEl = document.getElementById('login-error');
-    const loginSubmitBtn = document.getElementById('login-submit-btn');
+    const appMainEl = document.getElementById('app-main');
+    const headerNavEl = document.getElementById('header-nav');
+    const themeToggleBtnEl = document.getElementById('theme-toggle-btn');
+    const logoutBtnEl = document.getElementById('auth-logout-btn');
+    const authErrorEl = document.getElementById('auth-error');
+    const authSubmitBtn = document.getElementById('auth-submit-btn');
 
     const setStatus = (text, cls) => {
       if (!statusEl) return;
@@ -887,16 +1206,21 @@
       statusEl.className = `hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-bold ${cls}`;
     };
 
-    const setAuthUi = (loggedIn) => {
-      if (authGateEl) authGateEl.classList.toggle('hidden', loggedIn);
-      if (mainEl) mainEl.classList.toggle('hidden', !loggedIn);
-      if (logoutBtn) logoutBtn.classList.toggle('hidden', !loggedIn);
+    const setAuthError = (msg) => {
+      if (!authErrorEl) return;
+      if (msg) {
+        authErrorEl.textContent = msg;
+        authErrorEl.classList.remove('hidden');
+      } else {
+        authErrorEl.textContent = '';
+        authErrorEl.classList.add('hidden');
+      }
     };
 
     let unsubscribers = [];
     const clearListeners = () => {
-      unsubscribers.forEach((unsub) => {
-        try { unsub(); } catch (e) {}
+      unsubscribers.forEach((fn) => {
+        try { fn(); } catch (e) {}
       });
       unsubscribers = [];
     };
@@ -919,53 +1243,62 @@
       const auth = getAuth(app);
       const db = getFirestore(app);
 
-      window.handleLoginSubmit = async (event) => {
-        event.preventDefault();
-        const email = (document.getElementById('login-email')?.value || '').trim();
-        const password = document.getElementById('login-password')?.value || '';
-        if (loginErrorEl) loginErrorEl.classList.add('hidden');
-        if (loginSubmitBtn) {
-          loginSubmitBtn.disabled = true;
-          loginSubmitBtn.textContent = 'Entrando...';
-        }
+      window._cloudSignIn = async (e) => {
+        e.preventDefault();
+        setAuthError('');
+        const email = (document.getElementById('auth-email')?.value || '').trim();
+        const password = document.getElementById('auth-password')?.value || '';
+        if (authSubmitBtn) authSubmitBtn.disabled = true;
         try {
           await signInWithEmailAndPassword(auth, email, password);
         } catch (err) {
-          console.error('Login error:', err);
-          if (loginErrorEl) {
-            loginErrorEl.textContent = 'E-mail ou senha inválidos. Verifique o usuário no Firebase.';
-            loginErrorEl.classList.remove('hidden');
-          }
+          console.error('Erro de login:', err);
+          setAuthError('E-mail ou senha inválidos.');
         } finally {
-          if (loginSubmitBtn) {
-            loginSubmitBtn.disabled = false;
-            loginSubmitBtn.textContent = 'Entrar no Painel';
-          }
+          if (authSubmitBtn) authSubmitBtn.disabled = false;
         }
       };
 
-      window.logoutFirebase = async () => {
+      window._cloudSignOut = async () => {
         clearListeners();
         window._cloudSaveDoc = null;
-        try { await signOut(auth); } catch (e) {}
-        setAuthUi(false);
-        setStatus('● Desconectado', 'bg-amber-50 border-amber-200 text-amber-800');
+        try {
+          await signOut(auth);
+        } catch (err) {
+          console.error('Erro ao sair:', err);
+        }
       };
 
-      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-        try { await signInWithCustomToken(auth, __initial_auth_token); } catch (e) {}
-      }
+      const bindSync = (colName, docId, onData) => {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+        const unsub = onSnapshot(ref, (snap) => {
+          if (!snap.exists()) return;
+          onData(snap.data());
+        }, (err) => {
+          console.error('Erro de sincronização:', err);
+          setStatus('● Offline', 'bg-red-50 border-red-200 text-red-700');
+        });
+        unsubscribers.push(unsub);
+      };
 
       onAuthStateChanged(auth, (user) => {
         clearListeners();
+
         if (!user || user.isAnonymous) {
           window._cloudSaveDoc = null;
-          setAuthUi(false);
+          if (appMainEl) appMainEl.classList.add('hidden');
+          if (headerNavEl) { headerNavEl.classList.add('hidden'); headerNavEl.classList.remove('flex'); }
+          if (authGateEl) authGateEl.classList.remove('hidden');
+          if (logoutBtnEl) logoutBtnEl.classList.add('hidden');
           setStatus('● Login Necessário', 'bg-amber-50 border-amber-200 text-amber-800');
           return;
         }
 
-        setAuthUi(true);
+        setAuthError('');
+        if (authGateEl) authGateEl.classList.add('hidden');
+        if (appMainEl) appMainEl.classList.remove('hidden');
+        if (headerNavEl) { headerNavEl.classList.remove('hidden'); headerNavEl.classList.add('flex'); }
+        if (logoutBtnEl) logoutBtnEl.classList.remove('hidden');
 
         window._cloudSaveDoc = async (colName, docId, payload) => {
           if (!auth.currentUser) return;
@@ -977,23 +1310,11 @@
           }
         };
 
-        const bindSync = (colName, docId, onData) => {
-          const ref = doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
-          const unsub = onSnapshot(ref, (snap) => {
-            if (!snap.exists()) return;
-            onData(snap.data());
-          }, (err) => {
-            console.error('Erro de sincronização:', err);
-            setStatus('● Offline', 'bg-red-50 border-red-200 text-red-700');
-          });
-          unsubscribers.push(unsub);
-        };
-
         bindSync('data', 'orders', (d) => {
           if (Array.isArray(d.list)) {
             orders = d.list;
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); } catch (e) {}
-            renderAll();
+            renderCalendar(); renderTimeSlots(); renderAll();
           }
         });
         bindSync('data', 'presets', (d) => {
@@ -1001,6 +1322,13 @@
             presets = d.list;
             try { localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(presets)); } catch (e) {}
             renderPresets();
+          }
+        });
+        bindSync('data', 'catalog', (d) => {
+          if (Array.isArray(d.list)) {
+            catalog = d.list;
+            try { localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(catalog)); } catch (e) {}
+            renderCatalog();
           }
         });
         bindSync('data', 'neighborhoods', (d) => {
@@ -1014,7 +1342,7 @@
           if (typeof d.card === 'number') {
             fees = { card: d.card };
             try { localStorage.setItem(FEES_STORAGE_KEY, JSON.stringify(fees)); } catch (e) {}
-            updateTotals();
+            updateFeeLabels(); updateCardPricePreview(); renderAll();
           }
         });
         bindSync('settings', 'whatsapp', (d) => {
@@ -1038,7 +1366,6 @@
       });
     } catch (e) {
       console.error('Firebase init error:', e);
-      setAuthUi(false);
       setStatus('● Modo Local', 'bg-amber-50 border-amber-200 text-amber-800');
     }
   </script>
