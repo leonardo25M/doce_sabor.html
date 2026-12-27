@@ -166,9 +166,14 @@
           </div>
           <div class="space-y-1">
             <label class="text-xs font-bold uppercase text-aqua-800">Bairro *</label>
-            <input id="f-neighborhood" type="text" list="neighborhoods-datalist" placeholder="Ex.: Centro" oninput="onNeighborhoodChange(this.value)"
-              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
-            <datalist id="neighborhoods-datalist"></datalist>
+            <div class="flex items-center rounded-xl bg-white border border-aqua-200 focus-within:border-aqua-500 overflow-hidden">
+              <input id="f-neighborhood" type="text" placeholder="Ex.: Centro" oninput="onNeighborhoodChange(this.value)"
+                class="w-full h-10 px-3 bg-transparent text-sm focus:outline-none min-w-0" />
+              <select id="f-neighborhood-select" aria-label="Selecionar bairro salvo" onchange="onNeighborhoodSelectChange(this.value)"
+                class="h-10 px-2.5 bg-aqua-50/70 border-l border-aqua-200 text-xs font-bold text-aqua-900 focus:outline-none max-w-[125px] shrink-0">
+                <option value="">Bairros...</option>
+              </select>
+            </div>
           </div>
           <div class="space-y-1">
             <label class="text-xs font-bold uppercase text-aqua-800">Complemento (Ap, Bloco)</label>
@@ -531,6 +536,10 @@
             <p class="text-xs text-slate-500">Acompanhe kits vendidos, dia mais forte, faturamento, saída de salgados e exporte backups.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <select id="stat-month-filter" onchange="renderStatistics()"
+              class="h-10 px-3 rounded-xl bg-aqua-50 border border-aqua-200 text-xs font-extrabold text-aqua-900 focus:outline-none focus:border-aqua-500">
+              <option value="all">Todos os meses</option>
+            </select>
             <button type="button" onclick="printStatisticsReport()"
               class="h-10 px-4 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition">
               🖨️ Imprimir Relatório
@@ -594,6 +603,23 @@
         </div>
       </div>
 
+      <!-- Indicadores Operacionais & Comparativo Mensal -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 print-area">
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
+          <div class="text-[11px] font-bold uppercase text-aqua-700">🎯 Ticket Médio (Dinheiro/Pix)</div>
+          <div id="stat-avg-ticket" class="text-xl font-extrabold text-aqua-900 mt-1">R$ 0,00</div>
+          <div id="stat-month-compare" class="text-[11px] text-slate-500 mt-1">Selecione um mês para comparar</div>
+        </div>
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
+          <div class="text-[11px] font-bold uppercase text-aqua-700">👩‍🍳 Status da Cozinha</div>
+          <div id="stat-kitchen-breakdown" class="text-xs font-bold text-slate-800 mt-1.5 space-y-0.5">0 pendentes • 0 produção • 0 prontos</div>
+        </div>
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
+          <div class="text-[11px] font-bold uppercase text-aqua-700">🛵 Status das Entregas</div>
+          <div id="stat-delivery-breakdown" class="text-xs font-bold text-slate-800 mt-1.5 space-y-0.5">0 entregues • 0 aguardando</div>
+        </div>
+      </div>
+
       <!-- Detalhamento por Kit + Saída de Salgados -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 print-area">
         <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
@@ -603,6 +629,18 @@
         <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
           <h3 class="text-sm font-extrabold text-aqua-900">🍤 Quanto Salgado / Item Saiu</h3>
           <div id="stat-salgados-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Resumo Mensal + Bairros Mais Atendidos -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 print-area">
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-aqua-900">🗓️ Resumo por Mês</h3>
+          <div id="stat-months-table" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-aqua-900">📍 Bairros Mais Atendidos</h3>
+          <div id="stat-neighborhoods-table" class="space-y-2 text-xs"></div>
         </div>
       </div>
 
@@ -950,6 +988,18 @@
     let calViewYear = new Date().getFullYear();
     let calViewMonth = new Date().getMonth();
     let pendingUndoOrderId = null;
+    let toastTimer = null;
+
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = String(message || '');
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2800);
+    }
 
     function formatMoney(v) {
       return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -965,12 +1015,20 @@
       return `${d}/${m}/${y}`;
     }
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window._toastT);
-      window._toastT = setTimeout(() => el.classList.add('hidden'), 2400);
+    function formatMonthLabel(ym) {
+      if (!ym || !ym.includes('-')) return 'Sem mês';
+      const [y, m] = ym.split('-');
+      const names = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+      const idx = Math.max(0, Math.min(11, (parseInt(m, 10) || 1) - 1));
+      return `${names[idx]}/${y}`;
+    }
+
+    function getPrevMonthKey(ym) {
+      if (!ym || !ym.includes('-')) return '';
+      let [y, m] = ym.split('-').map(n => parseInt(n, 10));
+      m -= 1;
+      if (m < 1) { m = 12; y -= 1; }
+      return `${y}-${pad2(m)}`;
     }
 
     function loadFees() {
@@ -1368,16 +1426,35 @@
       if (dl) {
         dl.innerHTML = neighborhoods.map(n => `<option value="${n.name.replace(/"/g, '&quot;')}">${formatMoney(n.fee)}</option>`).join('');
       }
+      const sel = document.getElementById('f-neighborhood-select');
+      if (sel) {
+        const currentTyped = (document.getElementById('f-neighborhood')?.value || '').trim().toLowerCase();
+        const match = neighborhoods.find(n => n.name.toLowerCase() === currentTyped);
+        sel.innerHTML = '<option value="">Bairros...</option>' +
+          neighborhoods.map(n => {
+            const safe = n.name.replace(/"/g, '&quot;');
+            const selected = match && match.name === n.name ? 'selected' : '';
+            return `<option value="${safe}" ${selected}>${n.name} (${formatMoney(n.fee)})</option>`;
+          }).join('');
+      }
     }
 
     function onNeighborhoodChange(val) {
       const feeEl = document.getElementById('f-delivery-fee');
-      if (!feeEl) return;
+      const sel = document.getElementById('f-neighborhood-select');
       const typed = String(val || '').trim().toLowerCase();
       const match = neighborhoods.find(n => n.name.toLowerCase() === typed);
-      if (match) {
+      if (sel) sel.value = match ? match.name : '';
+      if (feeEl && match) {
         feeEl.value = Number(match.fee).toFixed(2);
       }
+    }
+
+    function onNeighborhoodSelectChange(val) {
+      const inputEl = document.getElementById('f-neighborhood');
+      if (!val) return;
+      if (inputEl) inputEl.value = val;
+      onNeighborhoodChange(val);
     }
 
     function restoreDefaultCatalog() {
@@ -1738,6 +1815,8 @@
       document.getElementById('f-neighborhood').required = isDelivery;
       if (!isDelivery) {
         document.getElementById('f-delivery-fee').value = '';
+        const sel = document.getElementById('f-neighborhood-select');
+        if (sel) sel.value = '';
       }
     }
 
@@ -2193,8 +2272,25 @@
     }
 
     function renderStatistics() {
-      const totalOrders = orders.length;
-      const deliveries = orders.filter(o => o.type === 'Entrega').length;
+      const monthSel = document.getElementById('stat-month-filter');
+      const monthKeys = Array.from(new Set(
+        orders.map(o => (o.date || '').slice(0, 7)).filter(k => /^\d{4}-\d{2}$/.test(k))
+      )).sort().reverse();
+
+      if (monthSel) {
+        const current = monthSel.value || 'all';
+        monthSel.innerHTML = '<option value="all">Todos os meses</option>' +
+          monthKeys.map(k => `<option value="${k}">${formatMonthLabel(k)}</option>`).join('');
+        monthSel.value = (current === 'all' || monthKeys.includes(current)) ? current : 'all';
+      }
+
+      const selectedMonth = monthSel ? monthSel.value : 'all';
+      const filteredOrders = selectedMonth === 'all'
+        ? orders
+        : orders.filter(o => (o.date || '').startsWith(selectedMonth));
+
+      const totalOrders = filteredOrders.length;
+      const deliveries = filteredOrders.filter(o => o.type === 'Entrega').length;
       const pickups = totalOrders - deliveries;
 
       let totalCash = 0;
@@ -2202,8 +2298,24 @@
       let totalDeliveryFees = 0;
       const byDay = {};
       const byKit = {};
+      const byMonth = {};
+      const byNeighborhood = {};
+      const kitchenCounts = { Pendente: 0, 'Em Produção': 0, Pronto: 0 };
+      let deliveredCount = 0;
+      let pendingDeliveryCount = 0;
 
       orders.forEach(o => {
+        const pr = getOrderPrices(o);
+        const fee = o.type === 'Entrega' ? (Number(o.deliveryFee) || 0) : 0;
+        const mKey = (o.date || '').slice(0, 7) || 'sem-mes';
+        if (!byMonth[mKey]) byMonth[mKey] = { count: 0, cash: 0, card: 0, fees: 0 };
+        byMonth[mKey].count += 1;
+        byMonth[mKey].cash += pr.cash;
+        byMonth[mKey].card += pr.card;
+        byMonth[mKey].fees += fee;
+      });
+
+      filteredOrders.forEach(o => {
         const pr = getOrderPrices(o);
         const fee = o.type === 'Entrega' ? (Number(o.deliveryFee) || 0) : 0;
         totalCash += pr.cash;
@@ -2220,12 +2332,24 @@
         byKit[kitKey].count += 1;
         byKit[kitKey].cash += pr.cash;
         byKit[kitKey].card += pr.card;
+
+        if (o.type === 'Entrega') {
+          const nb = (o.neighborhood || 'Não informado').trim();
+          if (!byNeighborhood[nb]) byNeighborhood[nb] = { count: 0, fees: 0 };
+          byNeighborhood[nb].count += 1;
+          byNeighborhood[nb].fees += fee;
+          if (o.deliveryStatus === 'Entregue') deliveredCount += 1;
+          else pendingDeliveryCount += 1;
+        }
+
+        if (kitchenCounts[o.kitchenStatus] !== undefined) kitchenCounts[o.kitchenStatus] += 1;
+        else kitchenCounts.Pendente += 1;
       });
 
       const dayEntries = Object.entries(byDay).sort((a, b) => (b[1].count - a[1].count) || (b[1].cash - a[1].cash));
       const strongest = dayEntries[0];
 
-      const totals = parseItemsTotals(orders, false);
+      const totals = parseItemsTotals(filteredOrders, false);
       const salgadoRegex = /(coxinha|salgad|presunto|queijo|carne|hamburguinho|hotdog|risole|bolinho|kibe|esfirra|pastel|empada)/i;
       const salgadoEntries = Object.entries(totals).filter(([name]) => salgadoRegex.test(name));
       const totalSalgadosQty = salgadoEntries.reduce((acc, [, q]) => acc + q, 0);
@@ -2242,7 +2366,7 @@
         if (elDaySub) elDaySub.textContent = `${strongest[1].count} pedido(s) • ${formatMoney(strongest[1].cash)}`;
       } else {
         if (elDay) elDay.textContent = '—';
-        if (elDaySub) elDaySub.textContent = 'Sem pedidos ainda';
+        if (elDaySub) elDaySub.textContent = 'Sem pedidos no período';
       }
 
       const elCash = document.getElementById('stat-total-cash');
@@ -2254,6 +2378,36 @@
       if (elCard) elCard.textContent = formatMoney(totalCard);
       const elSalCount = document.getElementById('stat-total-salgados');
       if (elSalCount) elSalCount.textContent = `Salgados/itens: ${totalSalgadosQty}`;
+
+      const avgTicket = totalOrders > 0 ? totalCash / totalOrders : 0;
+      const elAvg = document.getElementById('stat-avg-ticket');
+      if (elAvg) elAvg.textContent = formatMoney(avgTicket);
+
+      const elCompare = document.getElementById('stat-month-compare');
+      if (elCompare) {
+        if (selectedMonth !== 'all') {
+          const prevKey = getPrevMonthKey(selectedMonth);
+          const prevInfo = byMonth[prevKey];
+          if (prevInfo && prevInfo.cash > 0) {
+            const diffPct = ((totalCash - prevInfo.cash) / prevInfo.cash) * 100;
+            const sign = diffPct >= 0 ? '+' : '';
+            elCompare.textContent = `${sign}${diffPct.toFixed(1)}% vs ${formatMonthLabel(prevKey)} (${formatMoney(prevInfo.cash)})`;
+          } else {
+            elCompare.textContent = `Sem base em ${formatMonthLabel(prevKey)}`;
+          }
+        } else {
+          elCompare.textContent = `${monthKeys.length} mês(es) com registro`;
+        }
+      }
+
+      const elKitBreak = document.getElementById('stat-kitchen-breakdown');
+      if (elKitBreak) {
+        elKitBreak.textContent = `${kitchenCounts.Pendente} pendentes • ${kitchenCounts['Em Produção']} produção • ${kitchenCounts.Pronto} prontos`;
+      }
+      const elDelBreak = document.getElementById('stat-delivery-breakdown');
+      if (elDelBreak) {
+        elDelBreak.textContent = `${deliveredCount} entregues • ${pendingDeliveryCount} aguardando`;
+      }
 
       const kitsEl = document.getElementById('stat-kits-table');
       if (kitsEl) {
@@ -2270,7 +2424,7 @@
                 <div class="text-[10px] text-indigo-700">Cartão: ${formatMoney(info.card)}</div>
               </div>
             </div>`).join('')
-          : '<div class="text-slate-400">Nenhum kit registrado ainda.</div>';
+          : '<div class="text-slate-400">Nenhum kit registrado no período.</div>';
       }
 
       const salEl = document.getElementById('stat-salgados-list');
@@ -2282,13 +2436,46 @@
               <span class="font-semibold text-slate-800 truncate">${name}</span>
               <span class="font-extrabold text-amber-900">${qty}</span>
             </div>`).join('')
-          : '<div class="col-span-full text-slate-400">Nenhum salgado contabilizado ainda.</div>';
+          : '<div class="col-span-full text-slate-400">Nenhum salgado contabilizado no período.</div>';
+      }
+
+      const monthsEl = document.getElementById('stat-months-table');
+      if (monthsEl) {
+        const mEntries = Object.entries(byMonth).sort((a, b) => b[0].localeCompare(a[0]));
+        monthsEl.innerHTML = mEntries.length
+          ? mEntries.map(([mKey, info]) => `
+            <div class="p-3 rounded-2xl bg-aqua-50/50 border border-aqua-200 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-aqua-900">${formatMonthLabel(mKey)}</div>
+                <div class="text-[11px] text-slate-500">${info.count} pedido(s) • Taxas: ${formatMoney(info.fees)}</div>
+              </div>
+              <div class="text-right font-bold">
+                <div class="text-emerald-800">${formatMoney(info.cash)}</div>
+                <div class="text-[10px] text-indigo-700">Cartão: ${formatMoney(info.card)}</div>
+              </div>
+            </div>`).join('')
+          : '<div class="text-slate-400">Nenhum mês registrado ainda.</div>';
+      }
+
+      const nbEl = document.getElementById('stat-neighborhoods-table');
+      if (nbEl) {
+        const nbEntries = Object.entries(byNeighborhood).sort((a, b) => b[1].count - a[1].count);
+        nbEl.innerHTML = nbEntries.length
+          ? nbEntries.map(([nb, info]) => `
+            <div class="p-3 rounded-2xl bg-aqua-50/50 border border-aqua-200 flex items-center justify-between gap-2">
+              <div class="font-extrabold text-aqua-900 truncate">${nb}</div>
+              <div class="text-right font-bold shrink-0">
+                <div class="text-slate-800">${info.count} entrega(s)</div>
+                <div class="text-[10px] text-aqua-700">Taxas: ${formatMoney(info.fees)}</div>
+              </div>
+            </div>`).join('')
+          : '<div class="text-slate-400">Nenhuma entrega registrada no período.</div>';
       }
 
       const repEl = document.getElementById('stat-full-report');
       if (repEl) {
-        repEl.innerHTML = orders.length
-          ? orders.map(o => {
+        repEl.innerHTML = filteredOrders.length
+          ? filteredOrders.map(o => {
             const pr = getOrderPrices(o);
             return `
               <div class="p-3 rounded-2xl border border-aqua-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -2304,7 +2491,7 @@
                 </div>
               </div>`;
           }).join('')
-          : '<div class="text-slate-400">Nenhum agendamento no relatório.</div>';
+          : '<div class="text-slate-400">Nenhum agendamento no relatório para este filtro.</div>';
       }
     }
 
