@@ -1,21 +1,18 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Doce Sabor — Kits Festa & Encomendas</title>
+  <title>Doce Sabor — Painel de Agendamentos</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Playfair Display', 'serif'],
-          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
             aqua: {
               50: '#f0fdfa',
@@ -35,527 +32,1401 @@
     };
   </script>
   <style>
-    body {
-      background-color: #ffffff;
-      color: #134e4a;
-    }
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-    }
-    .soft-shadow {
-      box-shadow: 0 12px 32px -12px rgba(13, 148, 136, 0.16);
+    body { background-color: #f4fefe; color: #0f172a; font-family: 'Inter', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      header, nav, .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-area { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
     }
   </style>
 </head>
-<body class="font-sans antialiased text-slate-700 bg-white">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Cabeçalho / Navegação -->
-  <header class="sticky top-0 z-40 glass-nav border-b border-aqua-100">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#inicio" class="flex items-center gap-2.5 shrink-0">
-        <div class="w-10 h-10 rounded-full bg-aqua-500 text-white flex items-center justify-center font-display text-lg font-bold shadow-md shadow-aqua-200">
+  <!-- Cabeçalho -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-aqua-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-aqua-400 to-aqua-600 text-white font-extrabold flex items-center justify-center shadow-sm shrink-0">
           DS
         </div>
-        <div class="leading-tight">
-          <div class="font-display font-bold text-lg text-aqua-900">Doce Sabor</div>
-          <div class="text-[10px] font-semibold uppercase tracking-widest text-aqua-600">Kits Festa</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-aqua-900 leading-tight">Doce Sabor</h1>
+          <p class="text-[11px] text-aqua-700">Painel de Agendamentos • Cozinha • Entregas</p>
         </div>
-      </a>
-
-      <!-- Menu Desktop -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
-        <a href="#inicio" class="hover:text-aqua-600 transition">Início</a>
-        <a href="#monte-seu-kit" class="hover:text-aqua-600 transition">Monte seu Kit</a>
-        <a href="#kits-prontos" class="hover:text-aqua-600 transition">Kits Pré-Montados</a>
-        <a href="#agendamento" class="hover:text-aqua-600 transition">Agendamento</a>
-        <a href="#quem-somos" class="hover:text-aqua-600 transition">Quem Somos</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <a href="#agendamento"
-           class="px-4 py-2 rounded-full bg-aqua-500 hover:bg-aqua-600 text-white text-xs sm:text-sm font-bold transition shadow-md shadow-aqua-200 whitespace-nowrap">
-          Agendar Data
-        </a>
-        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl border border-aqua-200 text-aqua-800" aria-label="Abrir menu">
-          ☰
-        </button>
       </div>
-    </div>
 
-    <!-- Menu Mobile -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-aqua-100 px-4 py-3 space-y-2 text-sm font-semibold text-slate-700">
-      <a href="#inicio" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-aqua-600">Início</a>
-      <a href="#monte-seu-kit" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-aqua-600">Monte seu Kit</a>
-      <a href="#kits-prontos" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-aqua-600">Kits Pré-Montados</a>
-      <a href="#agendamento" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-aqua-600">Agendamento</a>
-      <a href="#quem-somos" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-aqua-600">Quem Somos</a>
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-aqua-50 p-1 rounded-2xl border border-aqua-200">
+        <button id="tab-pedidos" onclick="switchTab('pedidos')"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+          1. Kits & Agendamentos
+        </button>
+        <button id="tab-cozinha" onclick="switchTab('cozinha')"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+          2. Cozinha
+        </button>
+        <button id="tab-entregador" onclick="switchTab('entregador')"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+          3. Entregador
+        </button>
+        <button id="tab-gerenciar" onclick="switchTab('gerenciar')"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+          4. Gerenciar Itens & Taxas
+        </button>
+      </nav>
     </div>
   </header>
 
-  <!-- Seção 1: Início (Hero) -->
-  <section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-aqua-50 via-white to-aqua-100/50 border-b border-aqua-100">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-aqua-200 text-aqua-700 text-xs font-bold shadow-sm">
-          🎂 Encomendas abertas com agendamento online
-        </span>
-        <h1 class="font-display text-4xl sm:text-5xl font-bold text-aqua-900 leading-tight">
-          Sua festa mais doce, prática e inesquecível.
-        </h1>
-        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-          Na <strong class="text-aqua-800">Doce Sabor</strong>, você escolhe um kit festa pronto ou monta do seu jeito — com bolos fofinhos, docinhos artesanais e salgadinhos crocantes — e já agenda o melhor dia e horário.
-        </p>
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a href="#monte-seu-kit"
-             class="px-6 py-3 rounded-full bg-aqua-500 hover:bg-aqua-600 text-white font-bold text-sm transition shadow-lg shadow-aqua-200">
-            Monte seu Kit
-          </a>
-          <a href="#kits-prontos"
-             class="px-6 py-3 rounded-full bg-white hover:bg-aqua-50 border border-aqua-300 text-aqua-800 font-bold text-sm transition">
-            Ver Kits Pré-Montados
-          </a>
-        </div>
-        <div class="grid grid-cols-3 gap-4 pt-6 max-w-md border-t border-aqua-200/70">
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- ÁREA 1: KITS & AGENDAMENTOS -->
+    <section id="view-pedidos" class="space-y-6">
+      <!-- Atalhos de Kits Pré-Montados -->
+      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-xl font-extrabold text-aqua-800">+100%</div>
-            <div class="text-[11px] text-slate-500 font-medium">Feito na hora</div>
+            <h2 class="text-sm sm:text-base font-extrabold text-aqua-900">⚡ Atalhos — Kits Pré-Montados</h2>
+            <p class="text-xs text-slate-500">Clique para preencher o pedido automaticamente com os valores em Dinheiro/Pix, Débito e Crédito.</p>
           </div>
-          <div>
-            <div class="text-xl font-extrabold text-aqua-800">Agenda</div>
-            <div class="text-[11px] text-slate-500 font-medium">Data e horário</div>
-          </div>
-          <div>
-            <div class="text-xl font-extrabold text-aqua-800">Kits</div>
-            <div class="text-[11px] text-slate-500 font-medium">Para todo evento</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card Visual Hero -->
-      <div class="lg:col-span-5">
-        <div class="relative bg-white rounded-3xl p-6 sm:p-8 soft-shadow border border-aqua-100 space-y-5">
-          <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-aqua-100 to-aqua-50 border border-aqua-200 flex flex-col items-center justify-center text-center p-6">
-            <div class="text-6xl mb-3">🎂</div>
-            <div class="font-display text-xl font-bold text-aqua-900">Kit Festa Completo</div>
-            <p class="text-xs text-aqua-700 mt-1">Bolo decorado • Docinhos • Salgadinhos</p>
-          </div>
-          <div class="flex items-center justify-between text-sm">
-            <div>
-              <div class="text-xs text-slate-500">A partir de</div>
-              <div class="text-2xl font-extrabold text-aqua-700">R$ 169,90</div>
-            </div>
-            <a href="#kits-prontos" class="px-4 py-2 rounded-xl bg-aqua-50 hover:bg-aqua-100 text-aqua-800 text-xs font-bold transition">
-              Escolher →
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Seção 2: Kits Pré-Montados -->
-  <section id="kits-prontos" class="py-16 sm:py-20 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="text-xs font-bold uppercase tracking-widest text-aqua-600">Praticidade para sua festa</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-aqua-900">Kits Pré-Montados</h2>
-        <p class="text-sm text-slate-600">Escolha um dos nossos combos prontos e avance direto para o agendamento da data e horário.</p>
-      </div>
-
-      <div id="preset-kits-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-    </div>
-  </section>
-
-  <!-- Seção 3: Monte seu Kit -->
-  <section id="monte-seu-kit" class="py-16 sm:py-20 bg-aqua-50/70 border-y border-aqua-100">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="text-xs font-bold uppercase tracking-widest text-aqua-600">Personalize tudo</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-aqua-900">Monte seu Kit</h2>
-        <p class="text-sm text-slate-600">Selecione cada item abaixo e veja o valor atualizado na hora.</p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Opções -->
-        <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-aqua-100 soft-shadow space-y-6">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div class="space-y-1.5">
-              <label for="kit-size" class="text-xs font-bold uppercase tracking-wider text-aqua-800">1. Tamanho do Bolo</label>
-              <select id="kit-size" onchange="updateCustomKit()"
-                class="w-full h-11 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-sm text-slate-700 focus:outline-none focus:border-aqua-500">
-                <option value="110" data-label="Bolo P (10–15 pessoas)">P — 10 a 15 pessoas (R$ 110,00)</option>
-                <option value="155" data-label="Bolo M (20–25 pessoas)" selected>M — 20 a 25 pessoas (R$ 155,00)</option>
-                <option value="210" data-label="Bolo G (30–40 pessoas)">G — 30 a 40 pessoas (R$ 210,00)</option>
-              </select>
-            </div>
-
-            <div class="space-y-1.5">
-              <label for="kit-flavor" class="text-xs font-bold uppercase tracking-wider text-aqua-800">2. Massa do Bolo</label>
-              <select id="kit-flavor" onchange="updateCustomKit()"
-                class="w-full h-11 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-sm text-slate-700 focus:outline-none focus:border-aqua-500">
-                <option value="Chocolate">Chocolate</option>
-                <option value="Baunilha">Baunilha</option>
-                <option value="Red Velvet">Red Velvet</option>
-                <option value="Cenoura">Cenoura</option>
-              </select>
-            </div>
-
-            <div class="space-y-1.5">
-              <label for="kit-filling" class="text-xs font-bold uppercase tracking-wider text-aqua-800">3. Recheio</label>
-              <select id="kit-filling" onchange="updateCustomKit()"
-                class="w-full h-11 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-sm text-slate-700 focus:outline-none focus:border-aqua-500">
-                <option value="Brigadeiro Tradicional">Brigadeiro Tradicional</option>
-                <option value="Ninho com Nutella">Ninho com Nutella</option>
-                <option value="Beijinho">Beijinho</option>
-                <option value="Doce de Leite com Nozes">Doce de Leite com Nozes</option>
-                <option value="Morango com Chantilly">Morango com Chantilly</option>
-              </select>
-            </div>
-
-            <div class="space-y-1.5">
-              <label for="kit-sweets" class="text-xs font-bold uppercase tracking-wider text-aqua-800">4. Docinhos Artesanais</label>
-              <select id="kit-sweets" onchange="updateCustomKit()"
-                class="w-full h-11 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-sm text-slate-700 focus:outline-none focus:border-aqua-500">
-                <option value="0" data-label="Sem docinhos">Não incluir (R$ 0,00)</option>
-                <option value="65" data-label="50 docinhos sortidos" selected>50 unidades (+ R$ 65,00)</option>
-                <option value="120" data-label="100 docinhos sortidos">100 unidades (+ R$ 120,00)</option>
-              </select>
-            </div>
-
-            <div class="space-y-1.5 sm:col-span-2">
-              <label for="kit-savory" class="text-xs font-bold uppercase tracking-wider text-aqua-800">5. Salgadinhos Fritos</label>
-              <select id="kit-savory" onchange="updateCustomKit()"
-                class="w-full h-11 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-sm text-slate-700 focus:outline-none focus:border-aqua-500">
-                <option value="0" data-label="Sem salgadinhos">Não incluir (R$ 0,00)</option>
-                <option value="55" data-label="50 salgadinhos">50 unidades (+ R$ 55,00)</option>
-                <option value="99" data-label="100 salgadinhos" selected>100 unidades (+ R$ 99,00)</option>
-                <option value="185" data-label="200 salgadinhos">200 unidades (+ R$ 185,00)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="space-y-1.5">
-            <label for="kit-notes" class="text-xs font-bold uppercase tracking-wider text-aqua-800">6. Tema / Observações (opcional)</label>
-            <textarea id="kit-notes" rows="2" oninput="updateCustomKit()" placeholder="Ex.: Cor da decoração, escrita no topo do bolo..."
-              class="w-full p-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-sm text-slate-700 focus:outline-none focus:border-aqua-500 resize-none"></textarea>
-          </div>
-        </div>
-
-        <!-- Resumo em Tempo Real -->
-        <div class="lg:col-span-4 bg-white rounded-3xl p-6 border-2 border-aqua-300 soft-shadow space-y-4">
-          <h3 class="font-display text-xl font-bold text-aqua-900">Resumo do seu Kit</h3>
-          <div id="custom-kit-summary" class="space-y-2 text-sm text-slate-600 border-y border-aqua-100 py-4"></div>
-          <div class="flex items-end justify-between">
-            <span class="text-xs font-bold uppercase text-slate-500">Total Estimado</span>
-            <span id="custom-kit-total" class="text-2xl font-extrabold text-aqua-700">R$ 0,00</span>
-          </div>
-          <button onclick="applyCustomKitToSchedule()"
-            class="w-full py-3 rounded-full bg-aqua-500 hover:bg-aqua-600 text-white font-bold text-sm transition shadow-md shadow-aqua-200">
-            Usar este Kit no Agendamento
+          <button type="button" onclick="openPresetModal()"
+            class="px-3.5 py-2 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
+            ➕ Adicionar Kit
           </button>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Seção 4: Agendamento de Data e Horário -->
-  <section id="agendamento" class="py-16 sm:py-20 bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="text-xs font-bold uppercase tracking-widest text-aqua-600">Reserve sua data</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-aqua-900">Agendamento Online</h2>
-        <p class="text-sm text-slate-600">Escolha o dia, o horário de retirada ou entrega e confirme seu pedido.</p>
+        <div id="presets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
-      <form onsubmit="confirmSchedule(event)" class="bg-aqua-50/40 rounded-3xl p-6 sm:p-8 border border-aqua-200 soft-shadow space-y-6">
-        <!-- Kit Selecionado -->
-        <div class="p-4 rounded-2xl bg-white border border-aqua-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-aqua-600">Kit Selecionado</div>
-            <div id="sched-selected-kit" class="text-sm font-bold text-aqua-900">Nenhum kit selecionado ainda (monte ou escolha acima)</div>
-          </div>
-          <div id="sched-selected-price" class="text-lg font-extrabold text-aqua-700 shrink-0">R$ 0,00</div>
+      <!-- Formulário de Novo Agendamento -->
+      <form id="order-form" onsubmit="handleCreateOrder(event)"
+        class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-6 space-y-5">
+        <div class="border-b border-aqua-100 pb-3">
+          <h2 class="text-base sm:text-lg font-extrabold text-aqua-900">📝 Novo Agendamento (WhatsApp)</h2>
+          <p class="text-xs text-slate-500">Preencha os dados do cliente, marque os itens do kit e escolha a data e o horário.</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="space-y-1.5">
-            <label for="sched-name" class="text-xs font-bold uppercase tracking-wider text-aqua-800">Seu Nome</label>
-            <input id="sched-name" type="text" required placeholder="Ex.: Maria Oliveira"
-              class="w-full h-11 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Cliente *</label>
+            <input id="f-customer" type="text" required placeholder="Nome completo"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
           </div>
-
-          <div class="space-y-1.5">
-            <label for="sched-phone" class="text-xs font-bold uppercase tracking-wider text-aqua-800">WhatsApp</label>
-            <input id="sched-phone" type="tel" required placeholder="(11) 99999-9999"
-              class="w-full h-11 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">WhatsApp / Telefone *</label>
+            <input id="f-phone" type="text" required placeholder="(11) 99999-9999"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
           </div>
-
-          <div class="space-y-1.5">
-            <label for="sched-date" class="text-xs font-bold uppercase tracking-wider text-aqua-800">Data da Festa / Retirada</label>
-            <input id="sched-date" type="date" required
-              class="w-full h-11 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
-          </div>
-
-          <div class="space-y-1.5">
-            <label for="sched-time" class="text-xs font-bold uppercase tracking-wider text-aqua-800">Horário</label>
-            <select id="sched-time" required
-              class="w-full h-11 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500">
-              <option value="">Selecione o horário...</option>
-              <option value="09:00">09:00</option>
-              <option value="10:30">10:30</option>
-              <option value="12:00">12:00</option>
-              <option value="14:00">14:00</option>
-              <option value="15:30">15:30</option>
-              <option value="17:00">17:00</option>
-              <option value="18:30">18:30</option>
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Tipo *</label>
+            <select id="f-type" onchange="toggleAddressFields()"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-semibold focus:outline-none focus:border-aqua-500">
+              <option value="Entrega">Entrega</option>
+              <option value="Retirada">Retirada no Local</option>
             </select>
           </div>
         </div>
 
-        <button type="submit"
-          class="w-full py-3.5 rounded-full bg-aqua-500 hover:bg-aqua-600 text-white font-bold text-sm transition shadow-lg shadow-aqua-200">
-          Confirmar Agendamento
-        </button>
+        <!-- Campos de Endereço -->
+        <div id="address-fields" class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-2xl bg-aqua-50/50 border border-aqua-200">
+          <div class="space-y-1 sm:col-span-2">
+            <label class="text-xs font-bold uppercase text-aqua-800">Endereço Completo *</label>
+            <input id="f-address" type="text" placeholder="Rua, número..."
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Bairro *</label>
+            <input id="f-neighborhood" type="text" list="neighborhoods-datalist" placeholder="Ex.: Centro" oninput="onNeighborhoodChange(this.value)"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+            <datalist id="neighborhoods-datalist"></datalist>
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Complemento (Ap, Bloco)</label>
+            <input id="f-complement" type="text" placeholder="Ex.: Ap 42, Bloco B"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Ponto de Referência</label>
+            <input id="f-reference" type="text" placeholder="Opcional"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">🛵 Taxa de Entrega (R$)</label>
+            <input id="f-delivery-fee" type="number" step="0.01" min="0" placeholder="0,00"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
+          </div>
+        </div>
 
-        <!-- Confirmação Visual -->
-        <div id="sched-confirmation" class="hidden p-4 rounded-2xl bg-aqua-100/70 border border-aqua-300 text-aqua-900 space-y-3">
-          <div class="font-bold text-sm">✅ Agendamento registrado com sucesso!</div>
-          <pre id="sched-receipt" class="text-xs font-mono bg-white p-3 rounded-xl border border-aqua-200 whitespace-pre-wrap"></pre>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="copyReceipt()"
-              class="px-4 py-2 rounded-full bg-white border border-aqua-300 text-aqua-800 text-xs font-bold hover:bg-aqua-50 transition">
-              Copiar Resumo
+        <!-- Nome do Kit -->
+        <div class="space-y-1">
+          <label class="text-xs font-bold uppercase text-aqua-800">Nome do Kit *</label>
+          <input id="f-kit-name" type="text" required placeholder="Ex.: Kit Festa M / Kit Personalizado"
+            class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+        </div>
+
+        <!-- Valores no Cartão (Taxa Única Débito / Crédito) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-aqua-50/50 border border-aqua-200">
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">💵 Valor Dinheiro / Pix (R$) *</label>
+            <input id="f-price" type="number" step="0.01" min="0" required placeholder="0,00" oninput="updateCardPricePreview()"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">💳 Valor no Cartão — Débito / Crédito (R$) <span id="lbl-card-fee" class="text-[10px] font-semibold text-slate-500"></span></label>
+            <input id="f-price-card" type="number" step="0.01" min="0" placeholder="Calculado automaticamente"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-slate-800 focus:outline-none focus:border-aqua-500" />
+          </div>
+        </div>
+
+        <!-- Seleção de Itens Individuais com Checkboxes -->
+        <div class="space-y-2.5 p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-bold uppercase text-aqua-900">✅ Marque o que vai no Kit e a Quantidade</label>
+            <button type="button" onclick="clearItemSelections()"
+              class="text-[11px] font-bold text-slate-500 hover:text-red-500 transition">Limpar marcados</button>
+          </div>
+          <!-- Seletor Unificado de Bolos (KG + Quantidade + Mais de um bolo) -->
+          <div class="p-3 rounded-2xl bg-white border border-aqua-200 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-aqua-900">🎂 Bolos (escolha o kg e a quantidade)</span>
+              <span class="text-[10px] font-semibold text-slate-500">Você pode adicionar mais de um bolo</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="cake-kg-select"
+                class="h-9 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs font-bold text-aqua-900 focus:outline-none focus:border-aqua-500">
+                <option value="1kg">Bolo 1kg</option>
+                <option value="2kg">Bolo 2kg</option>
+                <option value="3kg">Bolo 3kg</option>
+                <option value="4kg">Bolo 4kg</option>
+                <option value="5kg">Bolo 5kg</option>
+                <option value="6kg">Bolo 6kg</option>
+                <option value="7kg">Bolo 7kg</option>
+                <option value="8kg">Bolo 8kg</option>
+                <option value="9kg">Bolo 9kg</option>
+                <option value="10kg">Bolo 10kg</option>
+              </select>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="stepCakeDraftQty(-1)" class="w-8 h-9 rounded-xl bg-aqua-50 border border-aqua-200 text-xs font-bold text-aqua-800">−</button>
+                <input id="cake-qty-input" type="number" min="1" value="1"
+                  class="w-12 h-9 text-center rounded-xl bg-white border border-aqua-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-aqua-500" />
+                <button type="button" onclick="stepCakeDraftQty(1)" class="w-8 h-9 rounded-xl bg-aqua-50 border border-aqua-200 text-xs font-bold text-aqua-800">+</button>
+              </div>
+              <button type="button" onclick="addCakeSelection()"
+                class="h-9 px-3.5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
+                + Adicionar Bolo
+              </button>
+            </div>
+            <div id="selected-cakes-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div id="catalog-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-64 overflow-y-auto pr-1"></div>
+          <div class="space-y-1 pt-2">
+            <label class="text-xs font-bold uppercase text-aqua-800">Resumo do que vai no Kit (automático ou editável) *</label>
+            <textarea id="f-items" rows="4" required placeholder="Ex.:&#10;50 Coxinha&#10;1 Bolo 2kg&#10;50 Docinhos"
+              class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500"></textarea>
+          </div>
+        </div>
+
+        <!-- Observações para a Cozinha -->
+        <div class="space-y-1">
+          <label class="text-xs font-bold uppercase text-aqua-800">Observações para a Cozinha (tema, sabor, escrita...)</label>
+          <textarea id="f-notes" rows="2" placeholder="Ex.: Bolo decorado em verde água e branco..."
+            class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500"></textarea>
+        </div>
+
+        <!-- Calendário + Horários -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase text-aqua-900">📅 Data do Agendamento</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-lg bg-white border border-aqua-200 font-bold text-aqua-800 hover:bg-aqua-100">&lt;</button>
+                <span id="cal-month-label" class="text-xs font-extrabold text-aqua-900 min-w-[110px] text-center"></span>
+                <button type="button" onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-lg bg-white border border-aqua-200 font-bold text-aqua-800 hover:bg-aqua-100">&gt;</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-aqua-700">
+              <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+            </div>
+            <div id="calendar-grid" class="grid grid-cols-7 gap-1"></div>
+            <input id="f-date" type="hidden" required />
+            <div class="text-[10px] text-slate-500 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-aqua-500 inline-block"></span> Dias com pedidos já agendados
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200 space-y-3">
+            <span class="text-xs font-bold uppercase text-aqua-900 block">⏰ Horário</span>
+            <div id="time-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+            <div class="flex items-center gap-2 pt-2 border-t border-aqua-200/70">
+              <label class="text-xs font-semibold text-slate-600">Outro horário:</label>
+              <input id="f-time" type="time" required oninput="onManualTimeChange(this.value)"
+                class="h-9 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit"
+          class="w-full h-12 rounded-2xl bg-gradient-to-r from-aqua-500 to-aqua-600 hover:from-aqua-600 hover:to-aqua-700 text-white font-extrabold text-sm shadow-md transition">
+          ✅ Confirmar e Salvar Agendamento
+        </button>
+      </form>
+
+      <!-- Lista Completa de Agendamentos -->
+      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-6 space-y-4 print-area">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-aqua-900">📋 Agendamentos Cadastrados (<span id="total-orders-count">0</span>)</h2>
+          <button type="button" onclick="window.print()"
+            class="no-print px-3.5 py-2 rounded-xl bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold">
+            🖨️ Imprimir Lista
+          </button>
+        </div>
+        <div id="orders-summary-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ÁREA 2: COZINHA -->
+    <section id="view-cozinha" class="hidden space-y-5">
+      <div class="no-print bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-5 flex flex-wrap items-end justify-between gap-3">
+        <div class="flex flex-wrap items-end gap-3">
+          <div class="space-y-1">
+            <label class="text-[10px] font-bold uppercase text-aqua-800">Filtrar por Data</label>
+            <input id="k-filter-date" type="date" onchange="renderKitchen()"
+              class="h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-semibold" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-[10px] font-bold uppercase text-aqua-800">Status</label>
+            <select id="k-filter-status" onchange="renderKitchen()"
+              class="h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-semibold">
+              <option value="Todos">Todos</option>
+              <option value="Pendente">Pendente</option>
+              <option value="Em Produção">Em Produção</option>
+              <option value="Pronto">Pronto</option>
+            </select>
+          </div>
+          <button type="button" onclick="document.getElementById('k-filter-date').value=''; document.getElementById('k-filter-status').value='Todos'; renderKitchen();"
+            class="h-10 px-3 rounded-xl bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-xs font-bold text-aqua-900">
+            Limpar Filtro
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="printKitchenFull()"
+            class="h-10 px-4 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold">
+            🖨️ Imprimir Completa
+          </button>
+          <button type="button" onclick="printKitchenSalgados()"
+            class="h-10 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">
+            🍤 Só Salgados (Fritura)
+          </button>
+        </div>
+      </div>
+
+      <!-- Montante Total para Produzir -->
+      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-5 space-y-3 print-area">
+        <h3 class="text-sm font-extrabold text-aqua-900">📊 Montante Total para Produzir (Soma dos Pedidos Filtrados)</h3>
+        <div id="kitchen-totals" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2"></div>
+      </div>
+
+      <!-- Cards da Cozinha -->
+      <div id="kitchen-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ÁREA 3: ENTREGADOR -->
+    <section id="view-entregador" class="hidden space-y-5">
+      <div class="no-print bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-5 flex flex-wrap items-end justify-between gap-3">
+        <div class="flex flex-wrap items-end gap-3 flex-1">
+          <div class="space-y-1">
+            <label class="text-[10px] font-bold uppercase text-aqua-800">Filtrar por Data</label>
+            <input id="d-filter-date" type="date" onchange="renderDelivery()"
+              class="h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-semibold" />
+          </div>
+          <div class="space-y-1 flex-1 min-w-[200px]">
+            <label class="text-[10px] font-bold uppercase text-aqua-800">Filtrar por Endereço / Bairro</label>
+            <input id="d-filter-address" type="text" placeholder="Ex.: Centro, Vila Nova..." oninput="renderDelivery()"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-semibold" />
+          </div>
+          <button type="button" onclick="document.getElementById('d-filter-date').value=''; document.getElementById('d-filter-address').value=''; renderDelivery();"
+            class="h-10 px-3 rounded-xl bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-xs font-bold text-aqua-900">
+            Limpar
+          </button>
+        </div>
+        <button type="button" onclick="window.print()"
+          class="h-10 px-4 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold">
+          🖨️ Imprimir Entregas
+        </button>
+      </div>
+
+      <div id="delivery-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ÁREA 4: GERENCIAR ITENS & TAXAS -->
+    <section id="view-gerenciar" class="hidden space-y-5">
+      <!-- Configuração das Taxas -->
+      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="border-b border-aqua-100 pb-3">
+          <h2 class="text-lg font-extrabold text-aqua-900">💳 Taxa Única de Cartão (Débito e Crédito)</h2>
+          <p class="text-xs text-slate-500">Essa taxa única calcula automaticamente o valor no cartão (débito ou crédito) a partir do valor em Dinheiro / Pix.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+          <div class="space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Taxa Cartão — Débito / Crédito (%)</label>
+            <input id="cfg-card-fee" type="number" step="0.01" min="0" placeholder="Ex.: 4.99"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
+          </div>
+          <button type="button" onclick="saveFeeSettings()"
+            class="h-10 px-5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
+            💾 Salvar Taxa
+          </button>
+        </div>
+      </div>
+
+      <!-- Catálogo de Itens Individuais -->
+      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-aqua-100 pb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-aqua-900">🛵 Taxas de Entrega por Bairro</h2>
+            <p class="text-xs text-slate-500">Cadastre os bairros e suas taxas. No agendamento, a taxa entra automaticamente (e pode ser modificada se quiser).</p>
+          </div>
+        </div>
+
+        <form onsubmit="addNeighborhoodFee(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+          <div class="sm:col-span-6 space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Bairro *</label>
+            <input id="nb-new-name" type="text" required placeholder="Ex.: Centro, Vila Nova..."
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          </div>
+          <div class="sm:col-span-3 space-y-1">
+            <label class="text-xs font-bold uppercase text-aqua-800">Taxa (R$) *</label>
+            <input id="nb-new-fee" type="number" step="0.01" min="0" required placeholder="0,00"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
+          </div>
+          <div class="sm:col-span-3">
+            <button type="submit"
+              class="w-full h-10 px-4 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
+              ➕ Adicionar Bairro
             </button>
           </div>
+        </form>
+
+        <div id="neighborhoods-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-5">
+            <h2 class="text-lg font-extrabold text-aqua-900">📦 Itens Individuais do Kit</h2>
+            <p class="text-xs text-slate-500">Adicione ou remova os itens que aparecem nas caixas de seleção e no montante da Cozinha.</p>
+          </div>
+          <button type="button" onclick="restoreDefaultCatalog()"
+            class="px-3.5 py-2 rounded-xl bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-xs font-bold text-aqua-900">
+            ↺ Restaurar Padrão
+          </button>
+        </div>
+
+        <form onsubmit="addCatalogItem(event)" class="flex flex-col sm:flex-row gap-2.5">
+          <input id="cat-new-name" type="text" required placeholder="Ex.: Brigadeiro, Refrigerante 2L, Empadinha..."
+            class="flex-1 h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          <button type="submit"
+            class="h-10 px-5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
+            ➕ Cadastrar Item
+          </button>
+        </form>
+
+        <div id="catalog-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Adicionar Kit Pré-Montado -->
+  <div id="preset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl border border-aqua-200 shadow-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-aqua-900">➕ Novo Kit Pré-Montado</h3>
+        <button type="button" onclick="closePresetModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="saveNewPreset(event)" class="space-y-3">
+        <div>
+          <label class="text-xs font-bold uppercase text-aqua-800">Nome do Kit *</label>
+          <input id="pm-name" type="text" required placeholder="Ex.: Kit Festa G"
+            class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-aqua-800">Valor Dinheiro / Pix (R$) *</label>
+          <input id="pm-price" type="number" step="0.01" min="0" required placeholder="199.90"
+            class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-aqua-800">Itens do Kit *</label>
+          <textarea id="pm-items" rows="3" required placeholder="Ex.: 1 Bolo 3kg + 100 Coxinha + 50 Docinhos"
+            class="mt-1 w-full p-3 rounded-xl border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closePresetModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-aqua-500 text-white text-xs font-bold">Salvar Kit</button>
         </div>
       </form>
     </div>
-  </section>
+  </div>
 
-  <!-- Seção 5: Quem Somos -->
-  <section id="quem-somos" class="py-16 sm:py-20 bg-aqua-50/70 border-t border-aqua-100">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-5">
-        <div class="bg-white rounded-3xl p-8 border border-aqua-100 soft-shadow text-center space-y-3">
-          <div class="w-20 h-20 mx-auto rounded-full bg-aqua-500 text-white flex items-center justify-center font-display text-3xl font-bold shadow-lg shadow-aqua-200">
-            DS
-          </div>
-          <div class="font-display text-2xl font-bold text-aqua-900">Doce Sabor</div>
-          <p class="text-xs uppercase tracking-widest text-aqua-600 font-semibold">Confeitaria & Kits Festa</p>
-        </div>
-      </div>
-
-      <div class="md:col-span-7 space-y-4">
-        <span class="text-xs font-bold uppercase tracking-widest text-aqua-600">Nossa História</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-aqua-900">Quem Somos</h2>
-        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          A <strong class="text-aqua-800">Doce Sabor</strong> nasceu com o propósito de tornar cada comemoração mais leve, bonita e saborosa. Preparamos nossos kits festa com ingredientes frescos, carinho em cada detalhe e pontualidade na entrega ou retirada.
-        </p>
-        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Seja para um aniversário em família, uma festa infantil ou uma celebração especial, nosso compromisso é oferecer qualidade, sabor marcante e um atendimento rápido.
-        </p>
+  <!-- Modal: Confirmar Desfazer Entrega -->
+  <div id="undo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl border border-aqua-200 shadow-2xl p-5 space-y-4 text-center">
+      <div class="text-3xl">↩️</div>
+      <h3 class="text-base font-extrabold text-slate-900">Desfazer Entrega?</h3>
+      <p class="text-xs text-slate-500">Tem certeza que deseja voltar este pedido para pendente e reativar os botões de GPS?</p>
+      <div class="flex justify-center gap-2 pt-2">
+        <button type="button" onclick="closeUndoModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">Cancelar</button>
+        <button type="button" onclick="confirmUndoDelivery()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Sim, Desfazer</button>
       </div>
     </div>
-  </section>
-
-  <!-- Rodapé -->
-  <footer class="bg-aqua-900 text-aqua-100 py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <div class="font-display text-base font-bold text-white">Doce Sabor — Kits Festa</div>
-      <div class="text-aqua-200">© 2026 Doce Sabor. Todos os direitos reservados.</div>
-    </div>
-  </footer>
+  </div>
 
   <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full bg-aqua-800 text-white text-xs font-bold shadow-xl"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-2xl bg-aqua-900 text-white text-xs font-bold shadow-xl"></div>
 
   <script>
-    const PRESET_KITS = [
+    const STORAGE_KEY = 'doce_sabor_orders_v2';
+    const PRESETS_STORAGE_KEY = 'doce_sabor_presets_v1';
+    const CATALOG_STORAGE_KEY = 'doce_sabor_catalog_v1';
+    const FEES_STORAGE_KEY = 'doce_sabor_fees_v1';
+    const NEIGHBORHOODS_STORAGE_KEY = 'doce_sabor_neighborhoods_v1';
+    const DEFAULT_CATALOG = [
+      'Coxinha',
+      'Salgado de Presunto',
+      'Salgado de Queijo',
+      'Salgado de Carne',
+      'Hamburguinho',
+      'Mini Hotdog',
+      'Bolo 1kg',
+      'Bolo 2kg',
+      'Bolo 3kg',
+      'Bolo 4kg',
+      'Bolo 5kg',
+      'Bolo 6kg',
+      'Bolo 7kg',
+      'Bolo 8kg',
+      'Bolo 9kg',
+      'Bolo 10kg'
+    ];
+
+    const DEFAULT_PRESETS = [
+      { id: 'pre_1', name: 'Kit 10', price: 129.90, items: '1 Bolo 1kg\n10 Coxinha' },
+      { id: 'pre_2', name: 'Kit 20', price: 199.90, items: '1 Bolo 2kg\n10 Coxinha\n10 Salgado de Presunto' },
+      { id: 'pre_3', name: 'Kit 30', price: 299.90, items: '1 Bolo 3kg\n10 Coxinha\n10 Salgado de Carne\n10 Mini Hotdog' }
+    ];
+
+    const SAMPLE_ORDERS = [
       {
-        id: 'essencial',
-        name: 'Kit Festa Essencial',
-        serves: 'Até 15 pessoas',
-        price: 169.90,
-        emoji: '🎉',
-        items: ['1 Bolo P decorado (1,5kg)', '30 Docinhos sortidos', '50 Salgadinhos fritos']
-      },
-      {
-        id: 'familia',
-        name: 'Kit Festa Família',
-        serves: 'Até 25 pessoas',
-        price: 269.90,
-        emoji: '🎂',
-        featured: true,
-        items: ['1 Bolo M decorado (2,5kg)', '60 Docinhos sortidos', '100 Salgadinhos fritos']
-      },
-      {
-        id: 'super',
-        name: 'Kit Super Festa',
-        serves: 'Até 40 pessoas',
-        price: 399.90,
-        emoji: '✨',
-        items: ['1 Bolo G decorado (4kg)', '100 Docinhos sortidos', '200 Salgadinhos fritos']
+        id: 'ord_1',
+        customer: 'Ana Clara Souza',
+        phone: '(11) 98888-1122',
+        type: 'Entrega',
+        address: 'Rua das Flores, 120',
+        neighborhood: 'Centro',
+        reference: 'Perto da padaria',
+        kitName: 'Kit Festa M',
+        items: '1 Bolo 2kg + 50 Coxinha + 50 Salgado de Queijo',
+        notes: 'Decoração branco e verde-água',
+        price: 199.90,
+        priceDebit: 203.88,
+        priceCredit: 209.88,
+        date: new Date().toISOString().split('T')[0],
+        time: '14:00',
+        kitchenStatus: 'Pendente',
+        deliveryStatus: 'Aguardando Saída'
       }
     ];
 
-    let selectedOrder = {
-      title: 'Nenhum kit selecionado',
-      details: '',
-      total: 0
-    };
+    const TIME_SLOTS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00'];
 
-    function formatBRL(value) {
-      return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    let orders = [];
+    let presets = [];
+    let catalog = [];
+    let neighborhoods = [];
+    let fees = { card: 4.99 };
+    let selectedItemsMap = {};
+    let selectedCakes = [];
+    let calViewYear = new Date().getFullYear();
+    let calViewMonth = new Date().getMonth();
+    let pendingUndoOrderId = null;
+
+    function formatMoney(v) {
+      return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function formatDateBR(iso) {
+      if (!iso || !iso.includes('-')) return '--/--';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
     }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
-      clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
-    function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
+    function loadFees() {
+      try {
+        const raw = localStorage.getItem(FEES_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            fees.card = parseFloat(parsed.card ?? parsed.credit ?? parsed.debit) || 0;
+          }
+        }
+      } catch (e) {}
     }
 
-    function renderPresetKits() {
-      const grid = document.getElementById('preset-kits-grid');
-      grid.innerHTML = PRESET_KITS.map(kit => `
-        <div class="bg-white rounded-3xl p-6 border ${kit.featured ? 'border-2 border-aqua-400 soft-shadow' : 'border-aqua-100 shadow-sm'} flex flex-col justify-between space-y-5 relative">
-          ${kit.featured ? '<span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-aqua-500 text-white text-[10px] font-bold uppercase tracking-wider">Mais pedido</span>' : ''}
-          <div class="space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-aqua-50 border border-aqua-100 flex items-center justify-center text-2xl">${kit.emoji}</div>
-            <div>
-              <h3 class="font-display text-xl font-bold text-aqua-900">${kit.name}</h3>
-              <p class="text-xs font-semibold text-aqua-600">${kit.serves}</p>
+    function saveFeeSettings() {
+      const c = parseFloat(document.getElementById('cfg-card-fee').value) || 0;
+      fees = { card: Math.max(0, c) };
+      try { localStorage.setItem(FEES_STORAGE_KEY, JSON.stringify(fees)); } catch (e) {}
+      updateFeeLabels();
+      updateCardPricePreview();
+      renderAll();
+      showToast('Taxa única de cartão salva!');
+    }
+
+    function updateFeeLabels() {
+      const cInput = document.getElementById('cfg-card-fee');
+      if (cInput) cInput.value = fees.card;
+      const cl = document.getElementById('lbl-card-fee');
+      if (cl) cl.textContent = `(taxa única ${fees.card.toFixed(2).replace('.', ',')}%)`;
+    }
+
+    function calcWithFee(basePrice, feePct) {
+      const p = Number(basePrice) || 0;
+      const f = Number(feePct) || 0;
+      return Math.round(p * (1 + f / 100) * 100) / 100;
+    }
+
+    function getOrderPrices(o) {
+      const cash = Number(o.price) || 0;
+      const card = (o.priceCard !== undefined && o.priceCard !== null && o.priceCard !== '')
+        ? Number(o.priceCard)
+        : (o.priceCredit !== undefined && o.priceCredit !== null && o.priceCredit !== '')
+          ? Number(o.priceCredit)
+          : calcWithFee(cash, fees.card);
+      return { cash, card };
+    }
+
+    function updateCardPricePreview() {
+      const base = parseFloat(document.getElementById('f-price')?.value) || 0;
+      const cEl = document.getElementById('f-price-card');
+      if (!cEl) return;
+      if (base > 0) {
+        cEl.value = calcWithFee(base, fees.card).toFixed(2);
+      } else {
+        cEl.value = '';
+      }
+    }
+
+    function loadOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        orders = raw ? JSON.parse(raw) : [...SAMPLE_ORDERS];
+      } catch (e) { orders = [...SAMPLE_ORDERS]; }
+    }
+
+    function saveOrders() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); } catch (e) {}
+    }
+
+    function loadPresets() {
+      try {
+        const raw = localStorage.getItem(PRESETS_STORAGE_KEY);
+        presets = raw ? JSON.parse(raw) : [...DEFAULT_PRESETS];
+      } catch (e) { presets = [...DEFAULT_PRESETS]; }
+    }
+
+    function savePresets() {
+      try { localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(presets)); } catch (e) {}
+    }
+
+    function loadCatalog() {
+      try {
+        const raw = localStorage.getItem(CATALOG_STORAGE_KEY);
+        catalog = raw ? JSON.parse(raw) : [...DEFAULT_CATALOG];
+      } catch (e) { catalog = [...DEFAULT_CATALOG]; }
+    }
+
+    function saveCatalog() {
+      try { localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(catalog)); } catch (e) {}
+    }
+
+    function loadNeighborhoods() {
+      try {
+        const raw = localStorage.getItem(NEIGHBORHOODS_STORAGE_KEY);
+        neighborhoods = raw ? JSON.parse(raw) : [];
+      } catch (e) { neighborhoods = []; }
+    }
+
+    function saveNeighborhoods() {
+      try { localStorage.setItem(NEIGHBORHOODS_STORAGE_KEY, JSON.stringify(neighborhoods)); } catch (e) {}
+    }
+
+    function addNeighborhoodFee(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('nb-new-name');
+      const feeInput = document.getElementById('nb-new-fee');
+      const name = nameInput.value.trim();
+      const fee = Math.max(0, parseFloat(feeInput.value) || 0);
+      if (!name) return;
+      const existing = neighborhoods.find(n => n.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.fee = fee;
+        showToast(`Taxa de ${existing.name} atualizada!`);
+      } else {
+        neighborhoods.push({ name, fee });
+        showToast(`Bairro ${name} adicionado!`);
+      }
+      saveNeighborhoods();
+      renderNeighborhoods();
+      nameInput.value = '';
+      feeInput.value = '';
+      nameInput.focus();
+    }
+
+    function deleteNeighborhoodFee(name) {
+      neighborhoods = neighborhoods.filter(n => n.name !== name);
+      saveNeighborhoods();
+      renderNeighborhoods();
+      showToast('Bairro removido.');
+    }
+
+    function renderNeighborhoods() {
+      const listEl = document.getElementById('neighborhoods-list');
+      if (listEl) {
+        listEl.innerHTML = neighborhoods.length
+          ? neighborhoods.map(n => `
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs font-semibold text-aqua-900">
+              <span class="truncate">${n.name}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-2 py-0.5 rounded-lg bg-white border border-aqua-200 font-bold text-aqua-800">${formatMoney(n.fee)}</span>
+                <button type="button" onclick="deleteNeighborhoodFee('${n.name.replace(/'/g, "\\'")}')"
+                  class="text-slate-400 hover:text-red-500 font-bold">&times;</button>
+              </div>
+            </div>`).join('')
+          : '<div class="col-span-full text-xs text-slate-400">Nenhum bairro cadastrado ainda.</div>';
+      }
+      const dl = document.getElementById('neighborhoods-datalist');
+      if (dl) {
+        dl.innerHTML = neighborhoods.map(n => `<option value="${n.name.replace(/"/g, '&quot;')}">${formatMoney(n.fee)}</option>`).join('');
+      }
+    }
+
+    function onNeighborhoodChange(val) {
+      const feeEl = document.getElementById('f-delivery-fee');
+      if (!feeEl) return;
+      const typed = String(val || '').trim().toLowerCase();
+      const match = neighborhoods.find(n => n.name.toLowerCase() === typed);
+      if (match) {
+        feeEl.value = Number(match.fee).toFixed(2);
+      }
+    }
+
+    function restoreDefaultCatalog() {
+      catalog = [...DEFAULT_CATALOG];
+      saveCatalog();
+      renderCatalog();
+      showToast('Lista padrão restaurada!');
+    }
+
+    function addCatalogItem(e) {
+      e.preventDefault();
+      const input = document.getElementById('cat-new-name');
+      const name = input.value.trim();
+      if (!name) return;
+      if (!catalog.includes(name)) {
+        catalog.push(name);
+        saveCatalog();
+        renderCatalog();
+        showToast(`${name} adicionado!`);
+      }
+      input.value = '';
+    }
+
+    function deleteCatalogItem(name) {
+      catalog = catalog.filter(i => i !== name);
+      delete selectedItemsMap[name];
+      saveCatalog();
+      renderCatalog();
+      syncItemsTextarea();
+    }
+
+    function renderCatalog() {
+      const listEl = document.getElementById('catalog-list');
+      if (listEl) {
+        listEl.innerHTML = catalog.map(name => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs font-semibold text-aqua-900">
+            <span class="truncate">${name}</span>
+            <button type="button" onclick="deleteCatalogItem('${name.replace(/'/g, "\\'")}')"
+              class="text-slate-400 hover:text-red-500 font-bold">&times;</button>
+          </div>
+        `).join('');
+      }
+      const boxEl = document.getElementById('catalog-checkboxes');
+      if (boxEl) {
+        const nonCakeCatalog = catalog.filter(name => !/^bolo\s+\d+\s*kg$/i.test(name.trim()));
+        boxEl.innerHTML = nonCakeCatalog.map(name => {
+          const qty = selectedItemsMap[name] || 0;
+          const checked = qty > 0;
+          const safe = name.replace(/'/g, "\\'");
+          return `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition ${checked ? 'bg-aqua-100/70 border-aqua-400' : 'bg-white border-aqua-200'}">
+              <label class="flex items-center gap-2 cursor-pointer min-w-0 flex-1">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCatalogCheckbox('${safe}', this.checked)"
+                  class="w-4 h-4 accent-teal-600 rounded shrink-0" />
+                <span class="text-xs font-semibold text-slate-800 truncate">${name}</span>
+              </label>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="stepCatalogQty('${safe}', -1)" class="w-6 h-6 rounded-lg bg-white border border-aqua-200 text-xs font-bold text-aqua-800">−</button>
+                <input type="number" min="0" value="${qty}" oninput="setCatalogQty('${safe}', this.value)"
+                  class="w-10 h-6 text-center rounded-lg bg-white border border-aqua-200 text-xs font-bold text-slate-800" />
+                <button type="button" onclick="stepCatalogQty('${safe}', 1)" class="w-6 h-6 rounded-lg bg-white border border-aqua-200 text-xs font-bold text-aqua-800">+</button>
+              </div>
             </div>
-            <ul class="space-y-1.5 text-sm text-slate-600 pt-2 border-t border-aqua-50">
-              ${kit.items.map(i => `<li class="flex items-center gap-2"><span class="text-aqua-500">✓</span>${i}</li>`).join('')}
-            </ul>
-          </div>
-          <div class="space-y-3 pt-2">
-            <div class="text-2xl font-extrabold text-aqua-800">${formatBRL(kit.price)}</div>
-            <button onclick="selectPresetKit('${kit.id}')"
-              class="w-full py-2.5 rounded-full ${kit.featured ? 'bg-aqua-500 hover:bg-aqua-600 text-white' : 'bg-aqua-50 hover:bg-aqua-100 text-aqua-800'} font-bold text-sm transition">
-              Escolher este Kit
-            </button>
-          </div>
+          `;
+        }).join('');
+      }
+      renderSelectedCakes();
+    }
+
+    function stepCakeDraftQty(delta) {
+      const el = document.getElementById('cake-qty-input');
+      if (!el) return;
+      const next = Math.max(1, (parseInt(el.value, 10) || 1) + delta);
+      el.value = next;
+    }
+
+    function addCakeSelection() {
+      const kg = document.getElementById('cake-kg-select')?.value || '1kg';
+      const qtyEl = document.getElementById('cake-qty-input');
+      const qty = Math.max(1, parseInt(qtyEl?.value, 10) || 1);
+      const existing = selectedCakes.find(c => c.kg === kg);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        selectedCakes.push({ kg, qty });
+      }
+      if (qtyEl) qtyEl.value = 1;
+      renderSelectedCakes();
+      syncItemsTextarea();
+    }
+
+    function removeCakeSelection(kg) {
+      selectedCakes = selectedCakes.filter(c => c.kg !== kg);
+      renderSelectedCakes();
+      syncItemsTextarea();
+    }
+
+    function renderSelectedCakes() {
+      const el = document.getElementById('selected-cakes-list');
+      if (!el) return;
+      if (!selectedCakes.length) {
+        el.innerHTML = '';
+        return;
+      }
+      el.innerHTML = selectedCakes.map(c => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-aqua-100 border border-aqua-300 text-xs font-bold text-aqua-900">
+          <span>🎂 ${c.qty} Bolo ${c.kg}</span>
+          <button type="button" onclick="removeCakeSelection('${c.kg}')" class="text-aqua-700 hover:text-red-500 font-extrabold leading-none">&times;</button>
+        </span>
+      `).join('');
+    }
+    function clearItemSelections() {
+      selectedItemsMap = {};
+      selectedCakes = [];
+      renderCatalog();
+      syncItemsTextarea();
+    }
+
+    function toggleCatalogCheckbox(name, isChecked) {
+      if (isChecked) {
+        selectedItemsMap[name] = selectedItemsMap[name] || 1;
+      } else {
+        delete selectedItemsMap[name];
+      }
+      renderCatalog();
+      syncItemsTextarea();
+    }
+
+    function stepCatalogQty(name, delta) {
+      const next = Math.max(0, (selectedItemsMap[name] || 0) + delta);
+      if (next > 0) {
+        selectedItemsMap[name] = next;
+      } else {
+        delete selectedItemsMap[name];
+      }
+      renderCatalog();
+      syncItemsTextarea();
+    }
+
+    function setCatalogQty(name, val) {
+      const n = Math.max(0, parseInt(val, 10) || 0);
+      if (n > 0) {
+        selectedItemsMap[name] = n;
+      } else {
+        delete selectedItemsMap[name];
+      }
+      syncItemsTextarea();
+    }
+
+    function syncItemsTextarea() {
+      const cakeParts = selectedCakes.filter(c => c.qty > 0).map(c => `${c.qty} Bolo ${c.kg}`);
+      const itemParts = Object.entries(selectedItemsMap).filter(([, q]) => q > 0).map(([n, q]) => `${q} ${n}`);
+      const parts = [...cakeParts, ...itemParts];
+      if (parts.length) document.getElementById('f-items').value = parts.join('\n');
+    }
+
+    function renderPresets() {
+      const grid = document.getElementById('presets-grid');
+      if (!grid) return;
+      grid.innerHTML = presets.map(p => `
+        <div class="relative group">
+          <button type="button" onclick="applyPresetById('${p.id}')"
+            class="w-full h-full text-left p-3 pr-8 rounded-2xl bg-aqua-50/70 hover:bg-aqua-100 border border-aqua-200 transition">
+            <div class="text-xs font-extrabold text-aqua-900">${p.name}</div>
+            <div class="text-[11px] font-bold text-emerald-700 mt-0.5">
+              💵 Dinheiro / Pix: ${formatMoney(p.price)}
+            </div>
+            <div class="text-[11px] font-bold text-indigo-700">
+              💳 Cartão (Débito / Crédito): ${formatMoney(calcWithFee(p.price, fees.card))}
+            </div>
+            <div class="text-[11px] text-slate-600 mt-0.5">${p.items}</div>
+          </button>
+          <button type="button" onclick="deletePreset('${p.id}', event)" title="Remover atalho"
+            class="absolute top-2 right-2 w-6 h-6 rounded-lg bg-white/80 hover:bg-red-50 text-slate-400 hover:text-red-500 text-xs font-bold flex items-center justify-center transition">&times;</button>
         </div>
       `).join('');
     }
 
-    function selectPresetKit(id) {
-      const kit = PRESET_KITS.find(k => k.id === id);
-      if (!kit) return;
-      selectedOrder = {
-        title: `${kit.name} (${kit.serves})`,
-        details: kit.items.join(' • '),
-        total: kit.price
-      };
-      updateScheduleDisplay();
-      document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
-      showToast(`${kit.name} selecionado!`);
+    function applyPresetById(id) {
+      const p = presets.find(x => x.id === id);
+      if (!p) return;
+      const kitNameEl = document.getElementById('f-kit-name');
+      const priceEl = document.getElementById('f-price');
+      const cardEl = document.getElementById('f-price-card');
+      const itemsEl = document.getElementById('f-items');
+      if (kitNameEl) kitNameEl.value = p.name;
+      if (priceEl) priceEl.value = p.price;
+      if (cardEl) cardEl.value = calcWithFee(p.price, fees.card).toFixed(2);
+      if (itemsEl) itemsEl.value = String(p.items || '').replace(/\s*\+\s*/g, '\n');
+      showToast(`${p.name} preenchido!`);
     }
 
-    function updateCustomKit() {
-      const sizeEl = document.getElementById('kit-size');
-      const flavorEl = document.getElementById('kit-flavor');
-      const fillingEl = document.getElementById('kit-filling');
-      const sweetsEl = document.getElementById('kit-sweets');
-      const savoryEl = document.getElementById('kit-savory');
-      const notesEl = document.getElementById('kit-notes');
-
-      const sizePrice = Number(sizeEl.value) || 0;
-      const sweetsPrice = Number(sweetsEl.value) || 0;
-      const savoryPrice = Number(savoryEl.value) || 0;
-      const total = sizePrice + sweetsPrice + savoryPrice;
-
-      const sizeLabel = sizeEl.options[sizeEl.selectedIndex].dataset.label;
-      const sweetsLabel = sweetsEl.options[sweetsEl.selectedIndex].dataset.label;
-      const savoryLabel = savoryEl.options[savoryEl.selectedIndex].dataset.label;
-      const notes = notesEl.value.trim();
-
-      const summary = document.getElementById('custom-kit-summary');
-      summary.innerHTML = `
-        <div><strong class="text-aqua-900">Bolo:</strong> ${sizeLabel}</div>
-        <div><strong class="text-aqua-900">Massa:</strong> ${flavorEl.value}</div>
-        <div><strong class="text-aqua-900">Recheio:</strong> ${fillingEl.value}</div>
-        <div><strong class="text-aqua-900">Docinhos:</strong> ${sweetsLabel}</div>
-        <div><strong class="text-aqua-900">Salgadinhos:</strong> ${savoryLabel}</div>
-        ${notes ? `<div><strong class="text-aqua-900">Obs.:</strong> ${notes}</div>` : ''}
-      `;
-      document.getElementById('custom-kit-total').textContent = formatBRL(total);
-
-      return {
-        title: `Kit Personalizado — ${sizeLabel}`,
-        details: `Massa: ${flavorEl.value} | Recheio: ${fillingEl.value} | ${sweetsLabel} | ${savoryLabel}${notes ? ' | Obs: ' + notes : ''}`,
-        total
-      };
+    function openPresetModal() {
+      const m = document.getElementById('preset-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
     }
 
-    function applyCustomKitToSchedule() {
-      selectedOrder = updateCustomKit();
-      updateScheduleDisplay();
-      document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
-      showToast('Kit personalizado adicionado ao agendamento!');
+    function closePresetModal() {
+      const m = document.getElementById('preset-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
     }
 
-    function updateScheduleDisplay() {
-      document.getElementById('sched-selected-kit').textContent = selectedOrder.title;
-      document.getElementById('sched-selected-price').textContent = formatBRL(selectedOrder.total);
+    function saveNewPreset(e) {
+      e.preventDefault();
+      presets.push({
+        id: 'pre_' + Date.now(),
+        name: document.getElementById('pm-name').value.trim(),
+        price: parseFloat(document.getElementById('pm-price').value) || 0,
+        items: document.getElementById('pm-items').value.trim()
+      });
+      savePresets();
+      renderPresets();
+      e.target.reset();
+      closePresetModal();
+      showToast('Kit adicionado aos atalhos!');
     }
 
-    function confirmSchedule(event) {
-      event.preventDefault();
-      const name = document.getElementById('sched-name').value.trim();
-      const phone = document.getElementById('sched-phone').value.trim();
-      const date = document.getElementById('sched-date').value;
-      const time = document.getElementById('sched-time').value;
-      if (!name || !phone || !date || !time) return;
-
-      const [y, m, d] = date.split('-');
-      const brDate = `${d}/${m}/${y}`;
-
-      const receipt =
-`🍰 AGENDAMENTO — DOCE SABOR
-Cliente: ${name}
-WhatsApp: ${phone}
-Data: ${brDate} às ${time}
-Kit: ${selectedOrder.title}
-${selectedOrder.details ? 'Itens: ' + selectedOrder.details + '\n' : ''}Valor Estimado: ${formatBRL(selectedOrder.total)}`;
-
-      document.getElementById('sched-receipt').textContent = receipt;
-      document.getElementById('sched-confirmation').classList.remove('hidden');
-      showToast('Agendamento confirmado!');
+    function deletePreset(id, e) {
+      e.stopPropagation();
+      presets = presets.filter(p => p.id !== id);
+      savePresets();
+      renderPresets();
     }
 
-    function copyReceipt() {
-      const text = document.getElementById('sched-receipt').textContent || '';
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Resumo copiado!');
-      } catch (e) {
-        showToast('Não foi possível copiar.');
+    function toggleAddressFields() {
+      const type = document.getElementById('f-type').value;
+      const box = document.getElementById('address-fields');
+      const isDelivery = type === 'Entrega';
+      box.classList.toggle('hidden', !isDelivery);
+      document.getElementById('f-address').required = isDelivery;
+      document.getElementById('f-neighborhood').required = isDelivery;
+      if (!isDelivery) {
+        document.getElementById('f-delivery-fee').value = '';
       }
-      document.body.removeChild(ta);
     }
 
-    // Define data mínima como hoje
-    const dateInput = document.getElementById('sched-date');
-    if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+    function changeCalendarMonth(delta) {
+      calViewMonth += delta;
+      if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
+      if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; }
+      renderCalendar();
+    }
 
-    renderPresetKits();
-    selectedOrder = updateCustomKit();
-    updateScheduleDisplay();
+    function selectCalendarDate(isoDate) {
+      document.getElementById('f-date').value = isoDate;
+      renderCalendar();
+      renderTimeSlots();
+    }
+
+    function selectTimeSlot(timeStr) {
+      document.getElementById('f-time').value = timeStr;
+      renderTimeSlots();
+    }
+
+    function onManualTimeChange(timeStr) {
+      document.getElementById('f-time').value = timeStr;
+      renderTimeSlots();
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      if (!grid) return;
+      const monthNames = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+      document.getElementById('cal-month-label').textContent = `${monthNames[calViewMonth]} ${calViewYear}`;
+
+      const selectedDate = document.getElementById('f-date').value;
+      const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+
+      const countByDate = {};
+      orders.forEach(o => { if (o.date) countByDate[o.date] = (countByDate[o.date] || 0) + 1; });
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) {
+        html += '<div></div>';
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${calViewYear}-${pad2(calViewMonth + 1)}-${pad2(day)}`;
+        const isSelected = iso === selectedDate;
+        const hasOrders = !!countByDate[iso];
+        html += `
+          <button type="button" onclick="selectCalendarDate('${iso}')"
+            class="relative h-9 rounded-xl text-xs font-bold transition flex flex-col items-center justify-center ${isSelected ? 'bg-aqua-500 text-white shadow-sm' : 'bg-white hover:bg-aqua-100 text-slate-700 border border-aqua-100'}">
+            <span>${day}</span>
+            ${hasOrders ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-aqua-500'}"></span>` : ''}
+          </button>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderTimeSlots() {
+      const grid = document.getElementById('time-slots-grid');
+      if (!grid) return;
+      const selectedDate = document.getElementById('f-date').value;
+      const selectedTime = document.getElementById('f-time').value;
+      const countByTime = {};
+      orders.forEach(o => {
+        if (o.date === selectedDate && o.time) countByTime[o.time] = (countByTime[o.time] || 0) + 1;
+      });
+      grid.innerHTML = TIME_SLOTS.map(t => {
+        const active = t === selectedTime;
+        const count = countByTime[t] || 0;
+        return `
+          <button type="button" onclick="selectTimeSlot('${t}')"
+            class="py-2 px-1 rounded-xl text-xs font-bold border transition flex flex-col items-center ${active ? 'bg-aqua-500 text-white border-aqua-600 shadow-sm' : 'bg-white hover:bg-aqua-100 text-aqua-900 border-aqua-200'}">
+            <span>${t}</span>
+            ${count > 0 ? `<span class="text-[9px] font-semibold ${active ? 'text-aqua-100' : 'text-aqua-600'}">${count} ped.</span>` : ''}
+          </button>`;
+      }).join('');
+    }
+
+    function handleCreateOrder(e) {
+      e.preventDefault();
+      const type = document.getElementById('f-type').value;
+      const basePrice = parseFloat(document.getElementById('f-price').value) || 0;
+      const rawCard = parseFloat(document.getElementById('f-price-card').value);
+      const deliveryFee = type === 'Entrega' ? (Math.max(0, parseFloat(document.getElementById('f-delivery-fee').value) || 0)) : 0;
+      const order = {
+        id: 'ord_' + Date.now(),
+        customer: document.getElementById('f-customer').value.trim(),
+        phone: document.getElementById('f-phone').value.trim(),
+        type,
+        address: type === 'Entrega' ? document.getElementById('f-address').value.trim() : '',
+        neighborhood: type === 'Entrega' ? document.getElementById('f-neighborhood').value.trim() : '',
+        complement: type === 'Entrega' ? document.getElementById('f-complement').value.trim() : '',
+        reference: type === 'Entrega' ? document.getElementById('f-reference').value.trim() : '',
+        deliveryFee,
+        kitName: document.getElementById('f-kit-name').value.trim(),
+        items: document.getElementById('f-items').value.trim(),
+        notes: document.getElementById('f-notes').value.trim(),
+        price: basePrice,
+        priceCard: isNaN(rawCard) ? calcWithFee(basePrice, fees.card) : rawCard,
+        date: document.getElementById('f-date').value,
+        time: document.getElementById('f-time').value,
+        kitchenStatus: 'Pendente',
+        deliveryStatus: type === 'Entrega' ? 'Aguardando Saída' : 'Retirada'
+      };
+      orders.unshift(order);
+      saveOrders();
+      e.target.reset();
+      selectedItemsMap = {};
+      selectedCakes = [];
+      document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('f-time').value = '14:00';
+      toggleAddressFields();
+      renderCatalog();
+      renderCalendar();
+      renderTimeSlots();
+      renderAll();
+      showToast('Agendamento salvo com sucesso!');
+    }
+
+    function deleteOrder(id) {
+      orders = orders.filter(o => o.id !== id);
+      saveOrders();
+      renderCalendar();
+      renderTimeSlots();
+      renderAll();
+      showToast('Agendamento excluído.');
+    }
+
+    function renderSummary() {
+      document.getElementById('total-orders-count').textContent = orders.length;
+      const el = document.getElementById('orders-summary-list');
+      if (!orders.length) {
+        el.innerHTML = '<div class="text-xs text-slate-400 text-center py-6">Nenhum agendamento cadastrado ainda.</div>';
+        return;
+      }
+      el.innerHTML = orders.map(o => {
+        const pr = getOrderPrices(o);
+        return `
+        <div class="p-3.5 rounded-2xl bg-aqua-50/40 border border-aqua-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold text-aqua-900">${o.customer}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${o.type === 'Entrega' ? 'bg-aqua-200/70 text-aqua-900' : 'bg-slate-200 text-slate-700'}">${o.type}</span>
+              <span class="text-[11px] font-bold text-aqua-700">${formatDateBR(o.date)} às ${o.time}</span>
+            </div>
+            <div class="text-xs text-slate-700"><strong>${o.kitName}</strong> — ${o.items}</div>
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+              <span class="px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800">💵 Dinheiro / Pix: ${formatMoney(pr.cash)}</span>
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800">💳 Cartão (Débito / Crédito): ${formatMoney(pr.card)}</span>
+              ${o.type === 'Entrega' && Number(o.deliveryFee) > 0 ? `<span class="px-2 py-0.5 rounded-lg bg-aqua-50 border border-aqua-200 text-aqua-900">🛵 Taxa de Entrega: ${formatMoney(o.deliveryFee)}</span>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-white border border-aqua-200 text-[10px] font-bold text-aqua-800">${o.kitchenStatus}</span>
+            <button onclick="deleteOrder('${o.id}')" class="no-print px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-[10px] font-bold">Excluir</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function getFilteredKitchenOrders() {
+      const fDate = document.getElementById('k-filter-date').value;
+      const fStatus = document.getElementById('k-filter-status').value;
+      return orders.filter(o => {
+        if (fDate && o.date !== fDate) return false;
+        if (fStatus !== 'Todos' && o.kitchenStatus !== fStatus) return false;
+        return true;
+      }).sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+    }
+
+    function parseItemsTotals(list, onlySalgados = false) {
+      const totals = {};
+      const salgadoRegex = /(coxinha|salgad|presunto|queijo|carne|hamburguinho|hotdog|risole|bolinho|kibe|esfirra|pastel|empada)/i;
+      list.forEach(o => {
+        const parts = String(o.items || '').split(/[+,\n;]+/);
+        parts.forEach(part => {
+          const clean = part.trim();
+          if (!clean) return;
+          const m = clean.match(/^(\d+(?:[.,]\d+)?)\s*(?:x\s*)?(.+)$/i);
+          const qty = m ? parseFloat(m[1].replace(',', '.')) : 1;
+          const name = (m ? m[2] : clean).trim();
+          if (onlySalgados && !salgadoRegex.test(name)) return;
+          const key = name.charAt(0).toUpperCase() + name.slice(1);
+          totals[key] = (totals[key] || 0) + qty;
+        });
+      });
+      return totals;
+    }
+
+    function setKitchenStatus(id, status) {
+      const o = orders.find(x => x.id === id);
+      if (!o) return;
+      o.kitchenStatus = status;
+      saveOrders();
+      renderAll();
+    }
+
+    function renderKitchen() {
+      const list = getFilteredKitchenOrders();
+      const totals = parseItemsTotals(list, false);
+      const totalsEl = document.getElementById('kitchen-totals');
+      const entries = Object.entries(totals).sort(([aName], [bName]) => {
+        const cakeMatchA = String(aName).trim().match(/^bolo\s+(\d+)\s*kg$/i);
+        const cakeMatchB = String(bName).trim().match(/^bolo\s+(\d+)\s*kg$/i);
+        if (cakeMatchA && cakeMatchB) {
+          return Number(cakeMatchA[1]) - Number(cakeMatchB[1]);
+        }
+        if (cakeMatchA) return -1;
+        if (cakeMatchB) return 1;
+        return String(aName).localeCompare(String(bName), 'pt-BR');
+      });
+      totalsEl.innerHTML = entries.length
+        ? entries.map(([name, qty]) => `
+            <div class="px-3 py-2 rounded-xl bg-aqua-50 border border-aqua-200 flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-700 truncate">${name}</span>
+              <span class="font-extrabold text-aqua-900">${qty}</span>
+            </div>`).join('')
+        : '<div class="col-span-full text-xs text-slate-400">Nenhum item encontrado para o filtro atual.</div>';
+
+      const el = document.getElementById('kitchen-list');
+      if (!list.length) {
+        el.innerHTML = '<div class="col-span-full bg-white rounded-3xl border border-aqua-200 p-8 text-center text-xs text-slate-400">Nenhum pedido para a cozinha neste filtro.</div>';
+        return;
+      }
+      el.innerHTML = list.map(o => `
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3 print-area">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-aqua-900">${o.customer}</h3>
+              <div class="text-xs font-bold text-aqua-700">${formatDateBR(o.date)} às ${o.time} • ${o.type}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-aqua-100 text-aqua-900">${o.kitchenStatus}</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-aqua-50/60 border border-aqua-200 text-xs text-slate-800 space-y-1">
+            <div><strong>${o.kitName}</strong></div>
+            <div>${o.items}</div>
+            ${o.notes ? `<div class="text-amber-800 bg-amber-50 p-2 rounded-xl border border-amber-200 mt-1"><strong>Obs.:</strong> ${o.notes}</div>` : ''}
+          </div>
+          <div class="no-print flex flex-wrap gap-1.5 pt-1">
+            <button onclick="setKitchenStatus('${o.id}', 'Pendente')" class="flex-1 py-1.5 rounded-xl text-[11px] font-bold border ${o.kitchenStatus === 'Pendente' ? 'bg-amber-100 border-amber-300 text-amber-900' : 'bg-white border-aqua-200 text-slate-600'}">Pendente</button>
+            <button onclick="setKitchenStatus('${o.id}', 'Em Produção')" class="flex-1 py-1.5 rounded-xl text-[11px] font-bold border ${o.kitchenStatus === 'Em Produção' ? 'bg-sky-100 border-sky-300 text-sky-900' : 'bg-white border-aqua-200 text-slate-600'}">Produção</button>
+            <button onclick="setKitchenStatus('${o.id}', 'Pronto')" class="flex-1 py-1.5 rounded-xl text-[11px] font-bold border ${o.kitchenStatus === 'Pronto' ? 'bg-emerald-100 border-emerald-300 text-emerald-900' : 'bg-white border-aqua-200 text-slate-600'}">Pronto</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function printKitchenFull() {
+      const list = getFilteredKitchenOrders();
+      const totals = parseItemsTotals(list, false);
+      const entries = Object.entries(totals).sort(([aName], [bName]) => {
+        const cakeMatchA = String(aName).trim().match(/^bolo\s+(\d+)\s*kg$/i);
+        const cakeMatchB = String(bName).trim().match(/^bolo\s+(\d+)\s*kg$/i);
+        if (cakeMatchA && cakeMatchB) return Number(cakeMatchA[1]) - Number(cakeMatchB[1]);
+        if (cakeMatchA) return -1;
+        if (cakeMatchB) return 1;
+        return String(aName).localeCompare(String(bName), 'pt-BR');
+      });
+      const w = window.open('', '_blank', 'width=860,height=680');
+      if (!w) { showToast('Permita pop-ups para imprimir a lista completa.'); return; }
+      w.document.write(`
+        <html><head><title>Cozinha — Lista Completa</title>
+        <style>
+          body{font-family:Inter,Arial,sans-serif;padding:24px;color:#0f172a}
+          h1{color:#0f766e;margin-bottom:4px}
+          h2{color:#134e4a;font-size:16px;margin-top:22px;margin-bottom:8px}
+          table{width:100%;border-collapse:collapse;margin-top:8px}
+          th,td{border:1px solid #cbd5e1;padding:9px 10px;text-align:left;font-size:13px;vertical-align:top}
+          th{background:#f0fdfa}
+          .order-card{border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:10px;background:#ffffff}
+          .meta{font-size:12px;color:#0f766e;font-weight:700;margin-bottom:6px}
+          .notes{margin-top:6px;padding:8px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:12px;color:#92400e}
+        </style>
+        </head><body>
+        <h1>📋 Doce Sabor — Cozinha (Lista Completa)</h1>
+        <p>Total de pedidos no filtro: <strong>${list.length}</strong></p>
+        <h2>📊 Montante Total para Produzir</h2>
+        <table><thead><tr><th>Item</th><th>Quantidade Total</th></tr></thead><tbody>
+        ${entries.length ? entries.map(([n, q]) => `<tr><td>${n}</td><td><strong>${q}</strong></td></tr>`).join('') : '<tr><td colspan="2">Nenhum item encontrado neste filtro.</td></tr>'}
+        </tbody></table>
+        <h2>🧾 Pedidos Filtrados</h2>
+        ${list.length ? list.map(o => `
+          <div class="order-card">
+            <div class="meta">${formatDateBR(o.date)} às ${o.time} • ${o.customer} • ${o.type} • ${o.kitchenStatus}</div>
+            <div><strong>${o.kitName}</strong></div>
+            <div style="white-space:pre-line;margin-top:4px">${o.items}</div>
+            ${o.notes ? `<div class="notes"><strong>Obs.:</strong> ${o.notes}</div>` : ''}
+          </div>
+        `).join('') : '<p>Nenhum pedido encontrado neste filtro.</p>'}
+        <script>window.onload=function(){window.print();}<\/script>
+        </body></html>
+      `);
+      w.document.close();
+    }
+
+    function printKitchenSalgados() {
+      const list = getFilteredKitchenOrders();
+      const salgadoRegex = /(coxinha|salgad|presunto|queijo|carne|hamburguinho|hotdog|risole|bolinho|kibe|esfirra|pastel|empada)/i;
+      const rows = list.map(o => {
+        const parts = String(o.items || '').split(/[+,\n;]+/).map(p => p.trim()).filter(Boolean);
+        const salgadosDoPedido = parts.filter(part => {
+          const m = part.match(/^(\d+(?:[.,]\d+)?)\s*(?:x\s*)?(.+)$/i);
+          const name = (m ? m[2] : part).trim();
+          return salgadoRegex.test(name);
+        });
+        return {
+          date: o.date,
+          time: o.time,
+          customer: o.customer,
+          kitName: o.kitName,
+          salgados: salgadosDoPedido
+        };
+      }).filter(r => r.salgados.length > 0);
+
+      const w = window.open('', '_blank', 'width=840,height=660');
+      if (!w) { showToast('Permita pop-ups para imprimir os salgados.'); return; }
+      w.document.write(`
+        <html><head><title>Fritura — Só Salgados por Kit</title>
+        <style>
+          body{font-family:Inter,Arial,sans-serif;padding:24px;color:#0f172a}
+          h1{color:#0f766e;margin-bottom:4px}
+          .card{border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#ffffff}
+          .meta{font-size:13px;color:#0f766e;font-weight:800;margin-bottom:4px}
+          .kit{font-size:13px;font-weight:700;color:#0f172a;margin-bottom:6px}
+          ul{margin:0;padding-left:18px;font-size:13px;color:#334155}
+          li{margin-bottom:2px}
+        </style>
+        </head><body>
+        <h1>🍤 Doce Sabor — Fritura (Só Salgados por Kit)</h1>
+        <p>Total de kits com salgados no filtro: <strong>${rows.length}</strong></p>
+        ${rows.length ? rows.map(r => `
+          <div class="card">
+            <div class="meta">📅 ${formatDateBR(r.date)} • ⏰ ${r.time || '--:--'} • ${r.customer}</div>
+            <div class="kit">${r.kitName}</div>
+            <ul>${r.salgados.map(s => `<li>${s}</li>`).join('')}</ul>
+          </div>
+        `).join('') : '<p>Nenhum salgado encontrado neste filtro.</p>'}
+        <script>window.onload=function(){window.print();}<\/script>
+        </body></html>
+      `);
+      w.document.close();
+    }
+
+    function markOrderDelivered(id) {
+      const o = orders.find(x => x.id === id);
+      if (!o) return;
+      o.deliveryStatus = 'Entregue';
+      saveOrders();
+      renderDelivery();
+      showToast('Entrega concluída!');
+    }
+
+    function requestUndoDelivery(id) {
+      pendingUndoOrderId = id;
+      const m = document.getElementById('undo-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeUndoModal() {
+      pendingUndoOrderId = null;
+      const m = document.getElementById('undo-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function confirmUndoDelivery() {
+      if (pendingUndoOrderId) {
+        const o = orders.find(x => x.id === pendingUndoOrderId);
+        if (o) o.deliveryStatus = 'Aguardando Saída';
+        saveOrders();
+        renderDelivery();
+        showToast('Entrega desfeita e GPS reativado.');
+      }
+      closeUndoModal();
+    }
+
+    function renderDelivery() {
+      const fDate = document.getElementById('d-filter-date').value;
+      const fAddr = (document.getElementById('d-filter-address').value || '').trim().toLowerCase();
+      const list = orders.filter(o => {
+        if (o.type !== 'Entrega') return false;
+        if (fDate && o.date !== fDate) return false;
+        if (fAddr && !(`${o.address} ${o.neighborhood} ${o.complement || ''} ${o.reference}`).toLowerCase().includes(fAddr)) return false;
+        return true;
+      }).sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+
+      const el = document.getElementById('delivery-list');
+      if (!list.length) {
+        el.innerHTML = '<div class="col-span-full bg-white rounded-3xl border border-aqua-200 p-8 text-center text-xs text-slate-400">Nenhuma entrega encontrada para este filtro.</div>';
+        return;
+      }
+
+      el.innerHTML = list.map(o => {
+        const isDelivered = o.deliveryStatus === 'Entregue';
+        const pr = getOrderPrices(o);
+        const fullAddress = `${o.address}${o.neighborhood ? ', ' + o.neighborhood : ''}`;
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+        const wazeUrl = `https://waze.com/ul?q=${encodeURIComponent(fullAddress)}&navigate=yes`;
+        return `
+        <div class="bg-white rounded-3xl border ${isDelivered ? 'border-emerald-300 bg-emerald-50/20' : 'border-aqua-200'} shadow-sm p-5 space-y-3 print-area">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">${o.customer} • ${o.phone}</h3>
+              <div class="text-xs font-semibold text-aqua-700 mt-0.5">${formatDateBR(o.date)}</div>
+            </div>
+            ${isDelivered ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 border border-emerald-300 text-emerald-800">✅ Entregue</span>` : ''}
+          </div>
+          <div class="p-3 rounded-2xl bg-aqua-50/60 border border-aqua-200 text-xs text-slate-800 space-y-1">
+            <div><strong>Endereço:</strong> ${o.address}</div>
+            <div><strong>Bairro:</strong> ${o.neighborhood}${o.complement ? ` • <strong>Compl.:</strong> ${o.complement}` : ''}${o.reference ? ` • <strong>Ref.:</strong> ${o.reference}` : ''}</div>
+            <div><strong>Pedido:</strong> ${o.kitName}</div>
+            <div class="pt-1.5 mt-1 border-t border-aqua-200/70 grid grid-cols-1 gap-1 text-[11px] font-bold">
+              <div class="text-emerald-800">💵 Dinheiro / Pix: ${formatMoney(pr.cash)}</div>
+              <div class="text-indigo-800">💳 Cartão (Débito / Crédito): ${formatMoney(pr.card)}</div>
+              ${Number(o.deliveryFee) > 0 ? `<div class="text-aqua-900">🛵 Taxa de Entrega: ${formatMoney(o.deliveryFee)}</div>` : ''}
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-aqua-100">
+            <span class="px-2.5 py-1 rounded-xl bg-aqua-100 text-aqua-900 text-xs font-extrabold">⏰ Entrega às ${o.time}</span>
+            <div class="no-print flex items-center gap-1.5">
+              ${isDelivered ? `
+                <button disabled class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-400 text-[11px] font-bold cursor-not-allowed">📍 Maps</button>
+                <button disabled class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-400 text-[11px] font-bold cursor-not-allowed">🧭 Waze</button>
+                <button onclick="requestUndoDelivery('${o.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-bold">↩ Desfazer</button>
+              ` : `
+                <a href="${mapsUrl}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-[11px] font-bold">📍 Maps</a>
+                <a href="${wazeUrl}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-[11px] font-bold">🧭 Waze</a>
+                <button onclick="markOrderDelivered('${o.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-bold">✅ Entregue</button>
+              `}
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function switchTab(tab) {
+      ['pedidos', 'cozinha', 'entregador', 'gerenciar'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab-' + t);
+        btn.className = t === tab
+          ? 'px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-aqua-500 text-white shadow-sm'
+          : 'px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition text-aqua-800 hover:bg-aqua-100';
+      });
+      renderAll();
+    }
+
+    function renderAll() {
+      renderPresets();
+      renderSummary();
+      renderKitchen();
+      renderDelivery();
+    }
+
+    // Inicialização
+    loadFees();
+    updateFeeLabels();
+    loadOrders();
+    loadPresets();
+    loadCatalog();
+    loadNeighborhoods();
+    renderPresets();
+    renderCatalog();
+    renderNeighborhoods();
+    document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
+    document.getElementById('f-time').value = '14:00';
+    toggleAddressFields();
+    renderCalendar();
+    renderTimeSlots();
+    switchTab('pedidos');
   </script>
 </body>
 </html>
