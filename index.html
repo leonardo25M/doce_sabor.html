@@ -663,9 +663,13 @@
     const START_DELIVERY_TEMPLATE = 'Olá, {cliente}! Estou iniciando a entrega do seu pedido ({kit}) para {endereco}. Nos próximos minutos a entrega será realizada!';
     const DEFAULT_CATALOG = [
       'Coxinha', 'Bolinha de carne', 'Bolinha de queijo', 'Bolinha de presunto e queijo',
-      'Mini pizza de queijo', 'Mini pizza de calabresa com queijo', 'Lanchinho de frango',
-      'Lanchinho de hot dog', 'Lanchinho de hambúrguer', 'Assadinho de frango',
-      'Assadinho de salsicha com cheddar', 'Brigadeiro tradicional', 'Brigadeiro de Ninho'
+      'Risole de presunto e queijo', 'Risole de carne', 'Kibe', 'Enroladinho de salsicha',
+      'Pastel de carne', 'Pastel de queijo', 'Empada de frango', 'Esfirra de carne',
+      'Mini pizza de queijo', 'Mini pizza de calabresa com queijo', 'Mini pizza portuguesa',
+      'Lanchinho de frango', 'Lanchinho de hot dog', 'Lanchinho de hambúrguer', 'Lanchinho de presunto e queijo',
+      'Assadinho de frango', 'Assadinho de salsicha com cheddar', 'Assadinho de calabresa',
+      'Brigadeiro tradicional', 'Brigadeiro de Ninho', 'Beijinho', 'Cajuzinho',
+      'Olho de sogra', 'Bicho de pé', 'Brigadeiro gourmet', 'Copinho de chocolate'
     ];
     const DEFAULT_CAKE_FLAVORS = [
       'Beijinho (Massa branca ou de Chocolate)',
@@ -677,8 +681,20 @@
     ];
     const DEFAULT_PRESETS = [
       { id: 'pre_10_1', name: 'Kit 10 — Salgados Fritos', price: 240.00, items: '1 Bolo 1kg\n20 Brigadeiro tradicional\n20 Brigadeiro de Ninho\n20 Coxinha\n20 Bolinha de carne\n20 Bolinha de queijo\n20 Bolinha de presunto e queijo' },
+      { id: 'pre_10_2', name: 'Kit 10 — Bolo e Doces', price: 165.00, items: '1 Bolo 1kg\n30 Brigadeiro tradicional\n30 Brigadeiro de Ninho' },
+      { id: 'pre_10_3', name: 'Kit 10 — Assados e Fritos', price: 255.00, items: '1 Bolo 1kg\n25 Brigadeiro tradicional\n25 Brigadeiro de Ninho\n20 Coxinha\n20 Bolinha de queijo\n20 Assadinho de frango\n20 Enroladinho de salsicha' },
+      { id: 'pre_15_1', name: 'Kit 15 — Salgados Fritos', price: 335.00, items: '1 Bolo 1,5kg\n30 Brigadeiro tradicional\n30 Brigadeiro de Ninho\n40 Coxinha\n30 Bolinha de carne\n30 Bolinha de queijo\n30 Bolinha de presunto e queijo' },
       { id: 'pre_20_1', name: 'Kit 20 — Salgados Fritos', price: 430.00, items: '1 Bolo 2kg\n30 Brigadeiro tradicional\n30 Brigadeiro de Ninho\n50 Coxinha\n50 Bolinha de carne\n50 Bolinha de queijo\n50 Bolinha de presunto e queijo' },
-      { id: 'pre_30_1', name: 'Kit 30 — Salgados Fritos', price: 600.00, items: '1 Bolo 3kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n75 Coxinha\n75 Bolinha de carne\n75 Bolinha de queijo\n75 Bolinha de presunto e queijo' }
+      { id: 'pre_20_2', name: 'Kit 20 — Lanchinhos e Mini Pizzas', price: 410.00, items: '1 Bolo 2kg\n30 Brigadeiro tradicional\n30 Brigadeiro de Ninho\n40 Lanchinho de frango\n40 Lanchinho de hot dog\n40 Mini pizza de queijo\n40 Mini pizza de calabresa com queijo' },
+      { id: 'pre_30_1', name: 'Kit 30 — Salgados Fritos', price: 600.00, items: '1 Bolo 3kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n75 Coxinha\n75 Bolinha de carne\n75 Bolinha de queijo\n75 Bolinha de presunto e queijo' },
+      { id: 'pre_30_2', name: 'Kit 30 — Assados e Lanchinhos', price: 585.00, items: '1 Bolo 3kg\n50 Brigadeiro tradicional\n50 Brigadeiro de Ninho\n60 Assadinho de frango\n60 Assadinho de salsicha com cheddar\n60 Lanchinho de frango\n60 Lanchinho de hambúrguer' },
+      { id: 'pre_40_1', name: 'Kit 40 — Salgados Fritos', price: 760.00, items: '1 Bolo 4kg\n60 Brigadeiro tradicional\n60 Brigadeiro de Ninho\n100 Coxinha\n100 Bolinha de carne\n100 Bolinha de queijo\n100 Bolinha de presunto e queijo' },
+      { id: 'pre_50_1', name: 'Kit 50 — Salgados Fritos', price: 920.00, items: '1 Bolo 5kg\n80 Brigadeiro tradicional\n80 Brigadeiro de Ninho\n125 Coxinha\n125 Bolinha de carne\n125 Bolinha de queijo\n125 Bolinha de presunto e queijo' },
+      { id: 'pre_50_2', name: 'Kit 50 — Bolo, Doces e Infantis', price: 890.00, items: '1 Bolo 5kg\n100 Brigadeiro tradicional\n100 Brigadeiro de Ninho\n100 Coxinha\n100 Bolinha de queijo\n100 Mini pizza de queijo\n100 Lanchinho de hot dog' },
+      { id: 'pre_80_1', name: 'Kit 80 — Salgados Fritos', price: 1420.00, items: '2 Bolos 4kg\n120 Brigadeiro tradicional\n120 Brigadeiro de Ninho\n200 Coxinha\n200 Bolinha de carne\n200 Bolinha de queijo\n200 Bolinha de presunto e queijo' },
+      { id: 'pre_100_1', name: 'Kit 100 — Salgados Fritos', price: 1750.00, items: '2 Bolos 5kg\n150 Brigadeiro tradicional\n150 Brigadeiro de Ninho\n250 Coxinha\n250 Bolinha de carne\n250 Bolinha de queijo\n250 Bolinha de presunto e queijo' },
+      { id: 'pre_sal_100', name: 'Kits de Salgados — Cento Frito (100 un.)', price: 130.00, items: '25 Coxinha\n25 Bolinha de carne\n25 Bolinha de queijo\n25 Bolinha de presunto e queijo' },
+      { id: 'pre_lan_50', name: 'Lanchinhos — 50 Unidades', price: 95.00, items: '20 Lanchinho de frango\n15 Lanchinho de hot dog\n15 Lanchinho de hambúrguer' }
     ];
     const SAMPLE_ORDERS = [
       {
