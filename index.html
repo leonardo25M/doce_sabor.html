@@ -708,12 +708,6 @@
       const names = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
       return `${names[Math.max(0, Math.min(11, (parseInt(m, 10) || 1) - 1))]}/${y}`;
     };
-    const getPrevMonthKey = ym => {
-      if (!ym || !ym.includes('-')) return '';
-      let [y, m] = ym.split('-').map(n => parseInt(n, 10));
-      if (--m < 1) { m = 12; y--; }
-      return `${y}-${pad2(m)}`;
-    };
     const calcWithFee = (base, pct) => Math.round((Number(base) || 0) * (1 + (Number(pct) || 0) / 100) * 100) / 100;
     const getOrderPrices = o => {
       const cash = Number(o.price) || 0;
@@ -1159,6 +1153,125 @@
     document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
     document.getElementById('f-time').value = '14:00';
     toggleAddressFields(); renderCalendar(); renderTimeSlots(); checkAutoBackupDue(); switchTab('pedidos');
+  </script>
+
+  <!-- Sincronização em Tempo Real na Nuvem (Firebase Firestore) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const statusEl = document.getElementById('cloud-status');
+    const setStatus = (text, cls) => {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.className = `hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-bold ${cls}`;
+    };
+
+    try {
+      const appId = typeof __app_id !== 'undefined' ? __app_id : 'doce-sabor-app';
+      const defaultFirebaseConfig = {
+        apiKey: "AIzaSyD7L4v81nvZ1oHLFxcJtFlVNgiQImRfhNA",
+        authDomain: "doce-sabor-9b7d6.firebaseapp.com",
+        projectId: "doce-sabor-9b7d6",
+        storageBucket: "doce-sabor-9b7d6.firebasestorage.app",
+        messagingSenderId: "561448174421",
+        appId: "1:561448174421:web:5a03ffde94ff48256be5dc"
+      };
+      const firebaseConfig = typeof __firebase_config !== 'undefined'
+        ? JSON.parse(__firebase_config)
+        : defaultFirebaseConfig;
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+        await signInWithCustomToken(auth, __initial_auth_token);
+      } else {
+        await signInAnonymously(auth);
+      }
+
+      if (!auth.currentUser) throw new Error('Falha na autenticação');
+
+      window._cloudSaveDoc = async (colName, docId, payload) => {
+        if (!auth.currentUser) return;
+        try {
+          const ref = doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+          await setDoc(ref, { ...payload, updatedAt: Date.now() });
+        } catch (err) {
+          console.error('Erro ao salvar na nuvem:', err);
+        }
+      };
+
+      const bindSync = (colName, docId, onData) => {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+        onSnapshot(ref, (snap) => {
+          if (!snap.exists()) return;
+          onData(snap.data());
+        }, (err) => {
+          console.error('Erro de sincronização:', err);
+          setStatus('● Offline', 'bg-red-50 border-red-200 text-red-700');
+        });
+      };
+
+      bindSync('data', 'orders', (d) => {
+        if (Array.isArray(d.list)) {
+          orders = d.list;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); } catch (e) {}
+          renderCalendar(); renderTimeSlots(); renderAll();
+        }
+      });
+      bindSync('data', 'presets', (d) => {
+        if (Array.isArray(d.list)) {
+          presets = d.list;
+          try { localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(presets)); } catch (e) {}
+          renderPresets();
+        }
+      });
+      bindSync('data', 'catalog', (d) => {
+        if (Array.isArray(d.list)) {
+          catalog = d.list;
+          try { localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(catalog)); } catch (e) {}
+          renderCatalog();
+        }
+      });
+      bindSync('data', 'neighborhoods', (d) => {
+        if (Array.isArray(d.list)) {
+          neighborhoods = d.list;
+          try { localStorage.setItem(NEIGHBORHOODS_STORAGE_KEY, JSON.stringify(neighborhoods)); } catch (e) {}
+          renderNeighborhoods();
+        }
+      });
+      bindSync('settings', 'fees', (d) => {
+        if (typeof d.card === 'number') {
+          fees = { card: d.card };
+          try { localStorage.setItem(FEES_STORAGE_KEY, JSON.stringify(fees)); } catch (e) {}
+          updateFeeLabels(); updateCardPricePreview(); renderAll();
+        }
+      });
+      bindSync('settings', 'whatsapp', (d) => {
+        if (typeof d.template === 'string') {
+          whatsappTemplate = d.template;
+          try { localStorage.setItem(WHATSAPP_TEMPLATE_KEY, whatsappTemplate); } catch (e) {}
+          const el = document.getElementById('cfg-whatsapp-msg'); if (el) el.value = whatsappTemplate;
+          renderDelivery();
+        }
+      });
+      bindSync('settings', 'start_delivery_whatsapp', (d) => {
+        if (typeof d.template === 'string') {
+          startDeliveryTemplate = d.template;
+          try { localStorage.setItem(START_DELIVERY_TEMPLATE_KEY, startDeliveryTemplate); } catch (e) {}
+          const el = document.getElementById('cfg-start-delivery-msg'); if (el) el.value = startDeliveryTemplate;
+          renderDelivery();
+        }
+      });
+
+      setStatus('● Nuvem Ativa', 'bg-emerald-50 border-emerald-200 text-emerald-700');
+    } catch (e) {
+      console.error('Firebase init error:', e);
+      setStatus('● Modo Local', 'bg-amber-50 border-amber-200 text-amber-800');
+    }
   </script>
 </body>
 </html>
