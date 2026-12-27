@@ -122,6 +122,15 @@
 
         <!-- Prévia do Kit Selecionado -->
         <div id="preset-preview" class="p-3.5 rounded-2xl bg-aqua-50/40 border border-aqua-200/80 text-xs text-slate-700"></div>
+
+        <!-- Atalho Rápido de Sabor do Bolo para Kits Pré-Montados -->
+        <div class="pt-3 border-t border-aqua-100 flex flex-col sm:flex-row sm:items-center gap-2">
+          <label for="preset-cake-flavor-select" class="text-[11px] font-bold uppercase text-aqua-800 whitespace-nowrap">🍰 Sabor do Bolo (Atalho):</label>
+          <select id="preset-cake-flavor-select" onchange="onCakeFlavorSelect(this.value)"
+            class="flex-1 h-9 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs font-semibold text-aqua-900 focus:outline-none focus:border-aqua-500">
+            <option value="">Escolha o sabor do bolo (opcional)...</option>
+          </select>
+        </div>
       </div>
 
       <!-- Formulário de Novo Agendamento -->
@@ -1901,15 +1910,29 @@
     }
 
     function renderCakeFlavorSelect() {
-      const sel = document.getElementById('cake-flavor-select');
-      if (!sel) return;
-      const current = sel.value;
-      sel.innerHTML = '<option value="">Escolha o sabor do bolo (opcional)...</option>' +
+      const selects = [
+        document.getElementById('preset-cake-flavor-select'),
+        document.getElementById('cake-flavor-select')
+      ].filter(Boolean);
+      if (!selects.length) return;
+      const current = selects.map(s => s.value).find(Boolean) || '';
+      const optionsHtml = '<option value="">Escolha o sabor do bolo (opcional)...</option>' +
         DEFAULT_CAKE_FLAVORS.map(f => `<option value="${f.replace(/"/g, '&quot;')}">${f}</option>`).join('');
-      if (current) sel.value = current;
+      selects.forEach(sel => {
+        sel.innerHTML = optionsHtml;
+        if (current) sel.value = current;
+      });
     }
 
     function onCakeFlavorSelect(val) {
+      const selects = [
+        document.getElementById('preset-cake-flavor-select'),
+        document.getElementById('cake-flavor-select')
+      ].filter(Boolean);
+      selects.forEach(sel => {
+        if (sel.value !== val) sel.value = val;
+      });
+
       const notesEl = document.getElementById('f-notes');
       if (!notesEl || !val) return;
       const line = `Sabor do bolo: ${val}`;
