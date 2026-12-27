@@ -74,6 +74,10 @@
           class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
           4. Gerenciar Itens & Taxas
         </button>
+        <button id="tab-estatisticas" onclick="switchTab('estatisticas')"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+          5. Estatísticas & Relatórios
+        </button>
       </nav>
     </div>
   </header>
@@ -122,15 +126,6 @@
 
         <!-- Prévia do Kit Selecionado -->
         <div id="preset-preview" class="p-3.5 rounded-2xl bg-aqua-50/40 border border-aqua-200/80 text-xs text-slate-700"></div>
-
-        <!-- Atalho Rápido de Sabor do Bolo para Kits Pré-Montados -->
-        <div class="pt-3 border-t border-aqua-100 flex flex-col sm:flex-row sm:items-center gap-2">
-          <label for="preset-cake-flavor-select" class="text-[11px] font-bold uppercase text-aqua-800 whitespace-nowrap">🍰 Sabor do Bolo (Atalho):</label>
-          <select id="preset-cake-flavor-select" onchange="onCakeFlavorSelect(this.value)"
-            class="flex-1 h-9 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs font-semibold text-aqua-900 focus:outline-none focus:border-aqua-500">
-            <option value="">Escolha o sabor do bolo (opcional)...</option>
-          </select>
-        </div>
       </div>
 
       <!-- Formulário de Novo Agendamento -->
@@ -453,6 +448,24 @@
             </button>
           </div>
         </div>
+
+        <div class="border-t border-aqua-100 pt-4 space-y-2">
+          <h3 class="text-sm font-extrabold text-aqua-900">🚀 Mensagem Automática — Iniciar Entrega</h3>
+          <p class="text-xs text-slate-500">Edite o texto que vai pronto ao clicar no botão <strong>Iniciar Entrega</strong> no painel do Entregador.</p>
+          <textarea id="cfg-start-delivery-msg" rows="3"
+            class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-sm text-slate-800 focus:outline-none focus:border-aqua-500"
+            placeholder="Digite a mensagem de início de entrega..."></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="saveStartDeliveryTemplate()"
+              class="h-10 px-5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
+              💾 Salvar Iniciar Entrega
+            </button>
+            <button type="button" onclick="resetStartDeliveryTemplate()"
+              class="h-10 px-4 rounded-xl bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold transition whitespace-nowrap">
+              ↺ Restaurar Padrão
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- Catálogo de Itens Individuais -->
@@ -508,6 +521,97 @@
         <div id="catalog-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
       </div>
     </section>
+
+    <!-- ÁREA 5: ESTATÍSTICAS & RELATÓRIOS -->
+    <section id="view-estatisticas" class="hidden space-y-5">
+      <div class="no-print bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-aqua-100 pb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-aqua-900">📈 Estatísticas, Relatório Completo & Backup</h2>
+            <p class="text-xs text-slate-500">Acompanhe kits vendidos, dia mais forte, faturamento, saída de salgados e exporte backups.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="printStatisticsReport()"
+              class="h-10 px-4 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition">
+              🖨️ Imprimir Relatório
+            </button>
+            <button type="button" onclick="requestResetStatsOrders()"
+              class="h-10 px-4 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold transition">
+              🗑️ Zerar Informações
+            </button>
+            <button type="button" onclick="exportBackupJson('manual')"
+              class="h-10 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">
+              💾 Baixar Backup (.json)
+            </button>
+            <label class="h-10 px-4 rounded-xl bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold flex items-center cursor-pointer transition">
+              📂 Restaurar Backup
+              <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Backup Automático Local + Orientação Google Drive -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 p-3.5 rounded-2xl bg-aqua-50/60 border border-aqua-200 items-end">
+          <div class="lg:col-span-4 space-y-1">
+            <label for="cfg-auto-backup" class="text-[11px] font-bold uppercase text-aqua-800">⏱️ Backup Automático (Download)</label>
+            <select id="cfg-auto-backup" onchange="saveAutoBackupSettings()"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-bold text-aqua-900 focus:outline-none focus:border-aqua-500">
+              <option value="off">Desativado</option>
+              <option value="daily">1 vez por dia</option>
+              <option value="weekly">1 vez por semana</option>
+            </select>
+          </div>
+          <div class="lg:col-span-8 text-xs text-slate-600 space-y-0.5">
+            <div><strong class="text-aqua-900">Último backup:</strong> <span id="last-backup-label">Nunca realizado</span></div>
+            <div class="text-[11px] text-slate-500">
+              <strong>Google Drive:</strong> o navegador não grava direto no Drive sem servidor/OAuth próprio. Com o backup automático ativo, o arquivo <code>.json</code> baixa no período escolhido para você mover ao Drive (ou sincronizar via pasta do Google Drive for Desktop).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards de Resumo -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 print-area">
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
+          <div class="text-[11px] font-bold uppercase text-aqua-700">📦 Total de Kits / Pedidos</div>
+          <div id="stat-total-orders" class="text-2xl font-extrabold text-aqua-900 mt-1">0</div>
+          <div id="stat-orders-breakdown" class="text-[11px] text-slate-500 mt-1">0 entregas • 0 retiradas</div>
+        </div>
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
+          <div class="text-[11px] font-bold uppercase text-aqua-700">🏆 Dia Mais Forte</div>
+          <div id="stat-strongest-day" class="text-xl font-extrabold text-aqua-900 mt-1">—</div>
+          <div id="stat-strongest-day-sub" class="text-[11px] text-slate-500 mt-1">Sem pedidos ainda</div>
+        </div>
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
+          <div class="text-[11px] font-bold uppercase text-emerald-700">💵 Valor Total (Dinheiro / Pix)</div>
+          <div id="stat-total-cash" class="text-2xl font-extrabold text-emerald-800 mt-1">R$ 0,00</div>
+          <div id="stat-total-fees" class="text-[11px] text-slate-500 mt-1">Taxas entrega: R$ 0,00</div>
+        </div>
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
+          <div class="text-[11px] font-bold uppercase text-indigo-700">💳 Valor Total (Cartão)</div>
+          <div id="stat-total-card" class="text-2xl font-extrabold text-indigo-800 mt-1">R$ 0,00</div>
+          <div id="stat-total-salgados" class="text-[11px] text-slate-500 mt-1">Salgados/itens: 0</div>
+        </div>
+      </div>
+
+      <!-- Detalhamento por Kit + Saída de Salgados -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 print-area">
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-aqua-900">🎂 Valor e Quantidade por Kit</h3>
+          <div id="stat-kits-table" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-aqua-900">🍤 Quanto Salgado / Item Saiu</h3>
+          <div id="stat-salgados-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Relatório Completo de Agendamentos -->
+      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3 print-area">
+        <h3 class="text-sm font-extrabold text-aqua-900">🧾 Relatório Completo de Agendamentos</h3>
+        <div id="stat-full-report" class="space-y-2 text-xs"></div>
+      </div>
+    </section>
   </main>
 
   <!-- Modal: Adicionar Kit Pré-Montado -->
@@ -561,6 +665,19 @@
     </div>
   </div>
 
+  <!-- Modal: Confirmar Zerar Informações -->
+  <div id="reset-stats-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl border border-red-200 shadow-2xl p-5 space-y-4 text-center">
+      <div class="text-3xl">🗑️</div>
+      <h3 class="text-base font-extrabold text-slate-900">Zerar Informações?</h3>
+      <p class="text-xs text-slate-500">Tem certeza que quer zerar informações? Isso vai apagar todos os agendamentos e estatísticas atuais.</p>
+      <div class="flex justify-center gap-2 pt-2">
+        <button type="button" onclick="closeResetStatsModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">Cancelar</button>
+        <button type="button" onclick="confirmResetStatsOrders()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">Sim, Zerar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-2xl bg-aqua-900 text-white text-xs font-bold shadow-xl"></div>
 
@@ -571,7 +688,10 @@
     const FEES_STORAGE_KEY = 'doce_sabor_fees_v1';
     const NEIGHBORHOODS_STORAGE_KEY = 'doce_sabor_neighborhoods_v1';
     const WHATSAPP_TEMPLATE_KEY = 'doce_sabor_whatsapp_tpl_v1';
+    const START_DELIVERY_TEMPLATE_KEY = 'doce_sabor_start_delivery_tpl_v1';
+    const BACKUP_CFG_KEY = 'doce_sabor_auto_backup_v1';
     const DEFAULT_WHATSAPP_TEMPLATE = 'Olá, {cliente}! Sou o entregador da Doce Sabor. Estou saindo com o seu pedido ({kit}) para {endereco}, previsto para às {horario}. Valor: {dinheiro} (Dinheiro/Pix) ou {cartao} (Cartão).';
+    const START_DELIVERY_TEMPLATE = 'Olá, {cliente}! Estou iniciando a entrega do seu pedido ({kit}) para {endereco}. Nos próximos minutos a entrega será realizada!';
     const DEFAULT_CATALOG = [
       'Coxinha',
       'Bolinha de carne',
@@ -823,6 +943,8 @@
     let neighborhoods = [];
     let fees = { card: 4.99 };
     let whatsappTemplate = DEFAULT_WHATSAPP_TEMPLATE;
+    let startDeliveryTemplate = START_DELIVERY_TEMPLATE;
+    let backupConfig = { frequency: 'off', lastBackupAt: 0 };
     let selectedItemsMap = {};
     let selectedCakes = [];
     let calViewYear = new Date().getFullYear();
@@ -909,6 +1031,52 @@
       if (el) el.value = whatsappTemplate;
       renderDelivery();
       showToast('Mensagem padrão restaurada!');
+    }
+
+    function loadStartDeliveryTemplate() {
+      try {
+        const raw = localStorage.getItem(START_DELIVERY_TEMPLATE_KEY);
+        if (raw && raw.trim()) startDeliveryTemplate = raw;
+      } catch (e) {}
+      const el = document.getElementById('cfg-start-delivery-msg');
+      if (el) el.value = startDeliveryTemplate;
+    }
+
+    function saveStartDeliveryTemplate() {
+      const el = document.getElementById('cfg-start-delivery-msg');
+      const val = (el ? el.value : '').trim();
+      startDeliveryTemplate = val || START_DELIVERY_TEMPLATE;
+      if (el) el.value = startDeliveryTemplate;
+      try { localStorage.setItem(START_DELIVERY_TEMPLATE_KEY, startDeliveryTemplate); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'start_delivery_whatsapp', { template: startDeliveryTemplate });
+      renderDelivery();
+      showToast('Mensagem de Iniciar Entrega salva!');
+    }
+
+    function resetStartDeliveryTemplate() {
+      startDeliveryTemplate = START_DELIVERY_TEMPLATE;
+      try { localStorage.setItem(START_DELIVERY_TEMPLATE_KEY, startDeliveryTemplate); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'start_delivery_whatsapp', { template: startDeliveryTemplate });
+      const el = document.getElementById('cfg-start-delivery-msg');
+      if (el) el.value = startDeliveryTemplate;
+      renderDelivery();
+      showToast('Mensagem de Iniciar Entrega restaurada!');
+    }
+
+    function buildStartDeliveryWhatsappUrl(o) {
+      const digits = String(o.phone || '').replace(/\D/g, '');
+      const phoneWithCC = digits.length > 0 && digits.length <= 11 ? '55' + digits : digits;
+      const pr = getOrderPrices(o);
+      const fullAddress = `${o.address}${o.neighborhood ? ', ' + o.neighborhood : ''}${o.complement ? ' (' + o.complement + ')' : ''}`;
+      const msg = (startDeliveryTemplate || START_DELIVERY_TEMPLATE)
+        .replace(/\{cliente\}/g, o.customer || '')
+        .replace(/\{kit\}/g, o.kitName || '')
+        .replace(/\{endereco\}/g, fullAddress || '')
+        .replace(/\{horario\}/g, o.time || '')
+        .replace(/\{dinheiro\}/g, formatMoney(pr.cash))
+        .replace(/\{cartao\}/g, formatMoney(pr.card))
+        .replace(/\{taxa\}/g, formatMoney(o.deliveryFee || 0));
+      return `https://wa.me/${phoneWithCC}?text=${encodeURIComponent(msg)}`;
     }
 
     function buildWhatsappUrl(o) {
@@ -1002,11 +1170,128 @@
       if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'neighborhoods', { list: neighborhoods });
     }
 
-    function loadPresets() {
+    function loadBackupConfig() {
       try {
-        const raw = localStorage.getItem(PRESETS_STORAGE_KEY);
-        presets = raw ? JSON.parse(raw) : [...DEFAULT_PRESETS];
-      } catch (e) { presets = [...DEFAULT_PRESETS]; }
+        const raw = localStorage.getItem(BACKUP_CFG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            backupConfig.frequency = ['off', 'daily', 'weekly'].includes(parsed.frequency) ? parsed.frequency : 'off';
+            backupConfig.lastBackupAt = Number(parsed.lastBackupAt) || 0;
+          }
+        }
+      } catch (e) {}
+      updateBackupUI();
+    }
+
+    function saveAutoBackupSettings() {
+      const sel = document.getElementById('cfg-auto-backup');
+      backupConfig.frequency = sel ? sel.value : 'off';
+      try { localStorage.setItem(BACKUP_CFG_KEY, JSON.stringify(backupConfig)); } catch (e) {}
+      updateBackupUI();
+      checkAutoBackupDue();
+      showToast('Configuração de backup automático salva!');
+    }
+
+    function updateBackupUI() {
+      const sel = document.getElementById('cfg-auto-backup');
+      if (sel) sel.value = backupConfig.frequency;
+      const lbl = document.getElementById('last-backup-label');
+      if (lbl) {
+        lbl.textContent = backupConfig.lastBackupAt
+          ? new Date(backupConfig.lastBackupAt).toLocaleString('pt-BR')
+          : 'Nunca realizado';
+      }
+    }
+
+    function buildBackupPayload() {
+      return {
+        app: 'Doce Sabor',
+        exportedAt: new Date().toISOString(),
+        orders,
+        presets,
+        catalog,
+        neighborhoods,
+        fees,
+        whatsappTemplate,
+        startDeliveryTemplate
+      };
+    }
+
+    function exportBackupJson(mode = 'manual') {
+      const payload = buildBackupPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const stamp = new Date().toISOString().slice(0, 10);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `doce-sabor-backup-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+
+      backupConfig.lastBackupAt = Date.now();
+      try { localStorage.setItem(BACKUP_CFG_KEY, JSON.stringify(backupConfig)); } catch (e) {}
+      updateBackupUI();
+      showToast(mode === 'auto' ? 'Backup automático baixado!' : 'Backup (.json) exportado!');
+    }
+
+    function checkAutoBackupDue() {
+      if (backupConfig.frequency === 'off') return;
+      const intervalMs = backupConfig.frequency === 'daily'
+        ? 24 * 60 * 60 * 1000
+        : 7 * 24 * 60 * 60 * 1000;
+      if (!backupConfig.lastBackupAt || (Date.now() - backupConfig.lastBackupAt) >= intervalMs) {
+        exportBackupJson('auto');
+      }
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || '{}'));
+          if (!Array.isArray(data.orders)) {
+            showToast('Arquivo de backup inválido.');
+            return;
+          }
+          orders = data.orders;
+          if (Array.isArray(data.presets)) presets = data.presets;
+          if (Array.isArray(data.catalog)) catalog = data.catalog;
+          if (Array.isArray(data.neighborhoods)) neighborhoods = data.neighborhoods;
+          if (data.fees && typeof data.fees.card === 'number') fees = { card: data.fees.card };
+          if (typeof data.whatsappTemplate === 'string') whatsappTemplate = data.whatsappTemplate;
+          if (typeof data.startDeliveryTemplate === 'string') startDeliveryTemplate = data.startDeliveryTemplate;
+
+          saveOrders();
+          savePresets();
+          saveCatalog();
+          saveNeighborhoods();
+          try {
+            localStorage.setItem(FEES_STORAGE_KEY, JSON.stringify(fees));
+            localStorage.setItem(WHATSAPP_TEMPLATE_KEY, whatsappTemplate);
+            localStorage.setItem(START_DELIVERY_TEMPLATE_KEY, startDeliveryTemplate);
+          } catch (e) {}
+
+          updateFeeLabels();
+          loadWhatsappTemplate();
+          loadStartDeliveryTemplate();
+          renderPresets();
+          renderCatalog();
+          renderNeighborhoods();
+          renderCalendar();
+          renderTimeSlots();
+          renderAll();
+          showToast('Backup restaurado com sucesso!');
+        } catch (err) {
+          showToast('Erro ao ler o arquivo de backup.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
     }
 
     function savePresets() {
@@ -1850,6 +2135,7 @@
         const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
         const wazeUrl = `https://waze.com/ul?q=${encodeURIComponent(fullAddress)}&navigate=yes`;
         const waUrl = buildWhatsappUrl(o);
+        const startDeliveryWaUrl = buildStartDeliveryWhatsappUrl(o);
         return `
         <div class="bg-white rounded-3xl border ${isDelivered ? 'border-emerald-300 bg-emerald-50/20' : 'border-aqua-200'} shadow-sm p-5 space-y-3 print-area">
           <div class="flex items-start justify-between gap-2">
@@ -1871,17 +2157,27 @@
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-aqua-100">
             <span class="px-2.5 py-1 rounded-xl bg-aqua-100 text-aqua-900 text-xs font-extrabold">⏰ Entrega às ${o.time}</span>
-            <div class="no-print flex flex-wrap items-center gap-1.5">
+            <div class="no-print flex flex-col items-end gap-1.5 w-full sm:w-auto">
               ${isDelivered ? `
-                <button disabled class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-400 text-[11px] font-bold cursor-not-allowed">💬 WhatsApp</button>
-                <button disabled class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-400 text-[11px] font-bold cursor-not-allowed">📍 Maps</button>
-                <button disabled class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-400 text-[11px] font-bold cursor-not-allowed">🧭 Waze</button>
-                <button onclick="requestUndoDelivery('${o.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-bold">↩ Desfazer</button>
+                <div class="flex flex-wrap justify-end gap-1.5">
+                  <button disabled class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-400 text-[11px] font-bold cursor-not-allowed">🚀 Iniciar Entrega</button>
+                  <button disabled class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-400 text-[11px] font-bold cursor-not-allowed">💬 WhatsApp</button>
+                </div>
+                <div class="flex flex-wrap justify-end gap-1.5">
+                  <button disabled class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-400 text-[11px] font-bold cursor-not-allowed">📍 Maps</button>
+                  <button disabled class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-400 text-[11px] font-bold cursor-not-allowed">🧭 Waze</button>
+                  <button onclick="requestUndoDelivery('${o.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-bold">↩ Desfazer</button>
+                </div>
               ` : `
-                <a href="${waUrl}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-bold">💬 WhatsApp</a>
-                <a href="${mapsUrl}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-[11px] font-bold">📍 Maps</a>
-                <a href="${wazeUrl}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-[11px] font-bold">🧭 Waze</a>
-                <button onclick="markOrderDelivered('${o.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-bold">✅ Entregue</button>
+                <div class="flex flex-wrap justify-end gap-1.5">
+                  <a href="${startDeliveryWaUrl}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-[11px] font-bold">🚀 Iniciar Entrega</a>
+                  <a href="${waUrl}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-bold">💬 WhatsApp</a>
+                </div>
+                <div class="flex flex-wrap justify-end gap-1.5">
+                  <a href="${mapsUrl}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-[11px] font-bold">📍 Maps</a>
+                  <a href="${wazeUrl}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-[11px] font-bold">🧭 Waze</a>
+                  <button onclick="markOrderDelivered('${o.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-bold">✅ Entregue</button>
+                </div>
               `}
             </div>
           </div>
@@ -1893,10 +2189,156 @@
       renderSummary();
       renderKitchen();
       renderDelivery();
+      renderStatistics();
+    }
+
+    function renderStatistics() {
+      const totalOrders = orders.length;
+      const deliveries = orders.filter(o => o.type === 'Entrega').length;
+      const pickups = totalOrders - deliveries;
+
+      let totalCash = 0;
+      let totalCard = 0;
+      let totalDeliveryFees = 0;
+      const byDay = {};
+      const byKit = {};
+
+      orders.forEach(o => {
+        const pr = getOrderPrices(o);
+        const fee = o.type === 'Entrega' ? (Number(o.deliveryFee) || 0) : 0;
+        totalCash += pr.cash;
+        totalCard += pr.card;
+        totalDeliveryFees += fee;
+
+        const dayKey = o.date || 'Sem data';
+        if (!byDay[dayKey]) byDay[dayKey] = { count: 0, cash: 0 };
+        byDay[dayKey].count += 1;
+        byDay[dayKey].cash += pr.cash;
+
+        const kitKey = (o.kitName || 'Kit Sem Nome').trim();
+        if (!byKit[kitKey]) byKit[kitKey] = { count: 0, cash: 0, card: 0 };
+        byKit[kitKey].count += 1;
+        byKit[kitKey].cash += pr.cash;
+        byKit[kitKey].card += pr.card;
+      });
+
+      const dayEntries = Object.entries(byDay).sort((a, b) => (b[1].count - a[1].count) || (b[1].cash - a[1].cash));
+      const strongest = dayEntries[0];
+
+      const totals = parseItemsTotals(orders, false);
+      const salgadoRegex = /(coxinha|salgad|presunto|queijo|carne|hamburguinho|hotdog|risole|bolinho|kibe|esfirra|pastel|empada)/i;
+      const salgadoEntries = Object.entries(totals).filter(([name]) => salgadoRegex.test(name));
+      const totalSalgadosQty = salgadoEntries.reduce((acc, [, q]) => acc + q, 0);
+
+      const elTotalOrders = document.getElementById('stat-total-orders');
+      if (elTotalOrders) elTotalOrders.textContent = String(totalOrders);
+      const elBreakdown = document.getElementById('stat-orders-breakdown');
+      if (elBreakdown) elBreakdown.textContent = `${deliveries} entregas • ${pickups} retiradas`;
+
+      const elDay = document.getElementById('stat-strongest-day');
+      const elDaySub = document.getElementById('stat-strongest-day-sub');
+      if (strongest) {
+        if (elDay) elDay.textContent = formatDateBR(strongest[0]);
+        if (elDaySub) elDaySub.textContent = `${strongest[1].count} pedido(s) • ${formatMoney(strongest[1].cash)}`;
+      } else {
+        if (elDay) elDay.textContent = '—';
+        if (elDaySub) elDaySub.textContent = 'Sem pedidos ainda';
+      }
+
+      const elCash = document.getElementById('stat-total-cash');
+      if (elCash) elCash.textContent = formatMoney(totalCash);
+      const elFees = document.getElementById('stat-total-fees');
+      if (elFees) elFees.textContent = `Taxas entrega: ${formatMoney(totalDeliveryFees)}`;
+
+      const elCard = document.getElementById('stat-total-card');
+      if (elCard) elCard.textContent = formatMoney(totalCard);
+      const elSalCount = document.getElementById('stat-total-salgados');
+      if (elSalCount) elSalCount.textContent = `Salgados/itens: ${totalSalgadosQty}`;
+
+      const kitsEl = document.getElementById('stat-kits-table');
+      if (kitsEl) {
+        const kitEntries = Object.entries(byKit).sort((a, b) => b[1].count - a[1].count);
+        kitsEl.innerHTML = kitEntries.length
+          ? kitEntries.map(([name, info]) => `
+            <div class="p-3 rounded-2xl bg-aqua-50/50 border border-aqua-200 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-extrabold text-aqua-900 truncate">${name}</div>
+                <div class="text-[11px] text-slate-500">${info.count} pedido(s)</div>
+              </div>
+              <div class="text-right shrink-0 font-bold">
+                <div class="text-emerald-800">${formatMoney(info.cash)}</div>
+                <div class="text-[10px] text-indigo-700">Cartão: ${formatMoney(info.card)}</div>
+              </div>
+            </div>`).join('')
+          : '<div class="text-slate-400">Nenhum kit registrado ainda.</div>';
+      }
+
+      const salEl = document.getElementById('stat-salgados-list');
+      if (salEl) {
+        const sortedSal = salgadoEntries.sort((a, b) => b[1] - a[1]);
+        salEl.innerHTML = sortedSal.length
+          ? sortedSal.map(([name, qty]) => `
+            <div class="px-3 py-2 rounded-xl bg-amber-50/60 border border-amber-200 flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-800 truncate">${name}</span>
+              <span class="font-extrabold text-amber-900">${qty}</span>
+            </div>`).join('')
+          : '<div class="col-span-full text-slate-400">Nenhum salgado contabilizado ainda.</div>';
+      }
+
+      const repEl = document.getElementById('stat-full-report');
+      if (repEl) {
+        repEl.innerHTML = orders.length
+          ? orders.map(o => {
+            const pr = getOrderPrices(o);
+            return `
+              <div class="p-3 rounded-2xl border border-aqua-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="font-extrabold text-aqua-900">${formatDateBR(o.date)} às ${o.time || '--:--'} • ${o.customer} (${o.type})</div>
+                  <div class="text-slate-700">${o.kitName}</div>
+                  <div class="text-[11px] text-slate-500 whitespace-pre-line">${o.items}</div>
+                </div>
+                <div class="text-left sm:text-right shrink-0 font-bold">
+                  <div class="text-emerald-800">Dinheiro/Pix: ${formatMoney(pr.cash)}</div>
+                  <div class="text-indigo-800">Cartão: ${formatMoney(pr.card)}</div>
+                  <div class="text-[10px] text-slate-500">Cozinha: ${o.kitchenStatus} • Entrega: ${o.deliveryStatus}</div>
+                </div>
+              </div>`;
+          }).join('')
+          : '<div class="text-slate-400">Nenhum agendamento no relatório.</div>';
+      }
+    }
+
+    function printStatisticsReport() {
+      renderStatistics();
+      window.print();
+    }
+
+    function requestResetStatsOrders() {
+      const m = document.getElementById('reset-stats-modal');
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetStatsModal() {
+      const m = document.getElementById('reset-stats-modal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmResetStatsOrders() {
+      orders = [];
+      saveOrders();
+      renderCalendar();
+      renderTimeSlots();
+      renderAll();
+      closeResetStatsModal();
+      showToast('Informações zeradas com sucesso!');
     }
 
     function switchTab(tab) {
-      ['pedidos', 'cozinha', 'entregador', 'gerenciar'].forEach(t => {
+      ['pedidos', 'cozinha', 'entregador', 'gerenciar', 'estatisticas'].forEach(t => {
         const view = document.getElementById('view-' + t);
         const btn = document.getElementById('tab-' + t);
         if (view) view.classList.toggle('hidden', t !== tab);
@@ -1910,29 +2352,15 @@
     }
 
     function renderCakeFlavorSelect() {
-      const selects = [
-        document.getElementById('preset-cake-flavor-select'),
-        document.getElementById('cake-flavor-select')
-      ].filter(Boolean);
-      if (!selects.length) return;
-      const current = selects.map(s => s.value).find(Boolean) || '';
-      const optionsHtml = '<option value="">Escolha o sabor do bolo (opcional)...</option>' +
+      const sel = document.getElementById('cake-flavor-select');
+      if (!sel) return;
+      const current = sel.value;
+      sel.innerHTML = '<option value="">Escolha o sabor do bolo (opcional)...</option>' +
         DEFAULT_CAKE_FLAVORS.map(f => `<option value="${f.replace(/"/g, '&quot;')}">${f}</option>`).join('');
-      selects.forEach(sel => {
-        sel.innerHTML = optionsHtml;
-        if (current) sel.value = current;
-      });
+      if (current) sel.value = current;
     }
 
     function onCakeFlavorSelect(val) {
-      const selects = [
-        document.getElementById('preset-cake-flavor-select'),
-        document.getElementById('cake-flavor-select')
-      ].filter(Boolean);
-      selects.forEach(sel => {
-        if (sel.value !== val) sel.value = val;
-      });
-
       const notesEl = document.getElementById('f-notes');
       if (!notesEl || !val) return;
       const line = `Sabor do bolo: ${val}`;
@@ -1948,6 +2376,8 @@
     loadFees();
     updateFeeLabels();
     loadWhatsappTemplate();
+    loadStartDeliveryTemplate();
+    loadBackupConfig();
     loadOrders();
     loadPresets();
     loadCatalog();
@@ -1961,6 +2391,7 @@
     toggleAddressFields();
     renderCalendar();
     renderTimeSlots();
+    checkAutoBackupDue();
     switchTab('pedidos');
   </script>
 
@@ -2086,6 +2517,15 @@
           }
         });
 
+        bindSync('settings', 'start_delivery_whatsapp', (d) => {
+          if (typeof d.template === 'string') {
+            startDeliveryTemplate = d.template;
+            try { localStorage.setItem(START_DELIVERY_TEMPLATE_KEY, startDeliveryTemplate); } catch (e) {}
+            const el = document.getElementById('cfg-start-delivery-msg');
+            if (el) el.value = startDeliveryTemplate;
+            renderDelivery();
+          }
+        });
         setStatus('● Nuvem Ativa', 'bg-emerald-50 border-emerald-200 text-emerald-700');
       }
     } catch (e) {
