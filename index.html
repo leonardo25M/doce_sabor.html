@@ -33,20 +33,26 @@
   </script>
   <style>
     body { background-color: #f4fefe; color: #0f172a; font-family: 'Inter', sans-serif; transition: background-color 0.2s ease, color 0.2s ease; }
-    body.dark-mode { background-color: #090d0d; color: #e6fffb; }
-    body.dark-mode header { background-color: #0b3a36 !important; border-color: #134e4a !important; }
-    body.dark-mode .bg-white { background-color: #111818 !important; color: #e6fffb !important; }
-    body.dark-mode .border-aqua-200, body.dark-mode .border-aqua-100 { border-color: #1f4e4a !important; }
-    body.dark-mode .text-aqua-900, body.dark-mode .text-slate-900 { color: #ccfbf1 !important; }
-    body.dark-mode .text-aqua-800, body.dark-mode .text-aqua-700, body.dark-mode .text-slate-800, body.dark-mode .text-slate-700 { color: #99f6e4 !important; }
-    body.dark-mode .text-slate-600, body.dark-mode .text-slate-500 { color: #7aa8a3 !important; }
-    body.dark-mode .bg-aqua-50, body.dark-mode .bg-aqua-50\/40, body.dark-mode .bg-aqua-50\/50, body.dark-mode .bg-aqua-50\/60 { background-color: #0d2422 !important; }
-    body.dark-mode .bg-aqua-100, body.dark-mode .bg-aqua-100\/70 { background-color: #134e4a !important; color: #ccfbf1 !important; }
-    body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background-color: #0b1212 !important; color: #e6fffb !important; border-color: #1f4e4a !important; }
-    body.dark-mode .bg-emerald-50 { background-color: #062b22 !important; border-color: #0f766e !important; color: #a7f3d0 !important; }
-    body.dark-mode .bg-indigo-50 { background-color: #141b36 !important; border-color: #3730a3 !important; color: #c7d2fe !important; }
-    body.dark-mode .bg-amber-50 { background-color: #2b1d06 !important; border-color: #92400e !important; color: #fde68a !important; }
-    body.dark-mode .bg-red-50 { background-color: #2b0c12 !important; border-color: #991b1b !important; color: #fecaca !important; }
+    body.dark-mode { background-color: #09090b; color: #f4f4f5; }
+    body.dark-mode header { background-color: #111113 !important; border-color: #27272a !important; }
+    body.dark-mode header > div:last-child { background-color: #09090b !important; border-color: #27272a !important; }
+    body.dark-mode .bg-white { background-color: #18181b !important; color: #f4f4f5 !important; }
+    body.dark-mode .border-aqua-200, body.dark-mode .border-aqua-100 { border-color: #27272a !important; }
+    body.dark-mode .text-aqua-900, body.dark-mode .text-slate-900 { color: #ffffff !important; }
+    body.dark-mode .text-aqua-800, body.dark-mode .text-aqua-700, body.dark-mode .text-slate-800, body.dark-mode .text-slate-700 { color: #e4e4e7 !important; }
+    body.dark-mode .text-slate-600, body.dark-mode .text-slate-500, body.dark-mode .text-slate-400 { color: #a1a1aa !important; }
+    body.dark-mode .bg-aqua-50, body.dark-mode .bg-aqua-50\/40, body.dark-mode .bg-aqua-50\/50, body.dark-mode .bg-aqua-50\/60, body.dark-mode .bg-aqua-50\/70 { background-color: #202024 !important; border-color: #3f3f46 !important; }
+    body.dark-mode .bg-aqua-100, body.dark-mode .bg-aqua-100\/70 { background-color: #27272a !important; color: #ffffff !important; border-color: #3f3f46 !important; }
+    body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background-color: #09090b !important; color: #ffffff !important; border-color: #3f3f46 !important; }
+    body.dark-mode input::placeholder, body.dark-mode textarea::placeholder { color: #71717a !important; }
+    body.dark-mode .bg-emerald-50 { background-color: #11261e !important; border-color: #1f513d !important; color: #d1fae5 !important; }
+    body.dark-mode .bg-indigo-50 { background-color: #181a2e !important; border-color: #313663 !important; color: #e0e7ff !important; }
+    body.dark-mode .bg-amber-50, body.dark-mode .bg-amber-50\/40, body.dark-mode .bg-amber-50\/60 { background-color: #261d0f !important; border-color: #5c4318 !important; color: #fef3c7 !important; }
+    body.dark-mode .bg-red-50, body.dark-mode .bg-red-50\/40, body.dark-mode .bg-red-50\/50, body.dark-mode .bg-red-50\/60 { background-color: #2a1215 !important; border-color: #5e2329 !important; color: #fee2e2 !important; }
+    body.dark-mode .bg-sky-50 { background-color: #10202b !important; border-color: #234963 !important; color: #e0f2fe !important; }
+    body.dark-mode #theme-toggle-btn, body.dark-mode #auth-logout-btn { background-color: #27272a !important; border-color: #3f3f46 !important; color: #ffffff !important; }
+    body.dark-mode #header-nav button:not(.bg-aqua-500) { background-color: #18181b !important; color: #d4d4d8 !important; border: 1px solid #27272a; }
+    body.dark-mode #header-nav button.bg-aqua-500 { background-color: #ffffff !important; color: #09090b !important; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @media print {
@@ -75,10 +81,31 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button id="theme-toggle-btn" type="button" onclick="toggleSafeTheme()" title="Alternar modo claro/escuro"
-          class="no-print h-9 px-3.5 rounded-full bg-[#134e4a] hover:bg-[#115e59] border border-aqua-400/40 text-white text-xs font-bold whitespace-nowrap shrink-0 transition">
-          🌙 Escuro
-        </button>
+        <!-- Menu Suspenso de Configurações -->
+        <div class="relative no-print">
+          <button id="settings-menu-btn" type="button" onclick="toggleSettingsMenu()" title="Abrir configurações"
+            class="h-9 px-3.5 rounded-full bg-[#134e4a] hover:bg-[#115e59] border border-aqua-400/40 text-white text-xs font-bold whitespace-nowrap shrink-0 transition flex items-center gap-1.5">
+            Configurações <span class="text-[10px]">▾</span>
+          </button>
+          <div id="settings-dropdown" class="hidden absolute right-0 mt-2 w-60 rounded-2xl bg-white border border-aqua-200 shadow-2xl py-2 z-50 text-slate-800">
+            <button type="button" onclick="openSettingsSection('sec-taxas')" class="w-full px-4 py-2.5 text-left text-xs font-bold hover:bg-aqua-50 flex items-center gap-2.5 transition">
+              <span>💳</span> <span>Taxas &amp; Bairros</span>
+            </button>
+            <button type="button" onclick="openSettingsSection('sec-horarios')" class="w-full px-4 py-2.5 text-left text-xs font-bold hover:bg-aqua-50 flex items-center gap-2.5 transition">
+              <span>⏰</span> <span>Horários de Agendamento</span>
+            </button>
+            <button type="button" onclick="openSettingsSection('sec-whatsapp')" class="w-full px-4 py-2.5 text-left text-xs font-bold hover:bg-aqua-50 flex items-center gap-2.5 transition">
+              <span>💬</span> <span>Mensagens WhatsApp</span>
+            </button>
+            <button type="button" onclick="openSettingsSection('sec-backup')" class="w-full px-4 py-2.5 text-left text-xs font-bold hover:bg-aqua-50 flex items-center gap-2.5 transition">
+              <span>💾</span> <span>Backup &amp; Limpar Tudo</span>
+            </button>
+            <div class="my-1.5 border-t border-aqua-100"></div>
+            <button id="theme-toggle-btn" type="button" onclick="toggleSafeTheme()" class="w-full px-4 py-2.5 text-left text-xs font-bold hover:bg-aqua-50 flex items-center gap-2.5 transition">
+              <span>🌙</span> <span id="theme-toggle-label">Tema Escuro</span>
+            </button>
+          </div>
+        </div>
         <button id="auth-logout-btn" type="button" onclick="window._cloudSignOut && window._cloudSignOut()" title="Sair da conta"
           class="no-print hidden h-9 px-3.5 rounded-full bg-[#134e4a] hover:bg-red-600 border border-aqua-400/40 hover:border-red-400 text-white text-xs font-bold whitespace-nowrap shrink-0 transition">
           Sair
@@ -87,19 +114,18 @@
     </div>
     <div class="bg-[#093632] border-t border-aqua-500/20">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex justify-center overflow-x-auto no-scrollbar">
-        <nav id="header-nav" class="hidden items-center gap-2">
-          <button id="tab-pedidos" onclick="switchTab('pedidos')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition">1. Kits & Agendamentos</button>
-          <button id="tab-cozinha" onclick="switchTab('cozinha')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition">2. Cozinha</button>
-          <button id="tab-entregador" onclick="switchTab('entregador')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition">3. Entregador</button>
-          <button id="tab-gerenciar" onclick="switchTab('gerenciar')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition">4. Gerenciar Itens & Taxas</button>
-          <button id="tab-estatisticas" onclick="switchTab('estatisticas')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition">5. Estatísticas & Relatórios</button>
+        <nav id="header-nav" class="flex items-center gap-2">
+          <button id="tab-pedidos" onclick="switchTab('pedidos')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition">Agendamentos</button>
+          <button id="tab-cozinha" onclick="switchTab('cozinha')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition">Cozinha</button>
+          <button id="tab-entregador" onclick="switchTab('entregador')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition">Entregador</button>
+          <button id="tab-estatisticas" onclick="switchTab('estatisticas')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition">Estatísticas &amp; Relatórios</button>
         </nav>
       </div>
     </div>
   </header>
 
-  <!-- Tela de Login (Obrigatória antes de acessar o painel) -->
-  <section id="auth-gate" class="flex-1 max-w-md w-full mx-auto px-3 sm:px-6 py-10 flex items-center justify-center">
+  <!-- Tela de Login (Opcional - Apenas se quiser sincronizar na nuvem) -->
+  <section id="auth-gate" class="hidden flex-1 max-w-md w-full mx-auto px-3 sm:px-6 py-10 flex items-center justify-center">
     <form id="auth-login-form" onsubmit="window._cloudSignIn && window._cloudSignIn(event)"
       class="w-full bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
       <div class="space-y-1">
@@ -125,7 +151,7 @@
   </section>
 
   <!-- Conteúdo Principal -->
-  <main id="app-main" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
 
     <!-- ÁREA 1: KITS & AGENDAMENTOS -->
     <section id="view-pedidos" class="space-y-6">
@@ -313,7 +339,7 @@
     <!-- ÁREA 4: GERENCIAR ITENS & TAXAS -->
     <section id="view-gerenciar" class="hidden space-y-5">
       <!-- Linha superior: Taxa de Cartão + Bairros lado a lado em telas maiores -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div id="sec-taxas" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div class="lg:col-span-5 bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
           <div class="border-b border-aqua-100 pb-3 flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-2xl bg-aqua-100 text-aqua-800 flex items-center justify-center text-base shrink-0">💳</div>
@@ -358,37 +384,59 @@
         </div>
       </div>
 
+      <!-- Editor de Horários de Agendamento -->
+      <div id="sec-horarios" class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="border-b border-aqua-100 pb-3 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-2xl bg-aqua-100 text-aqua-800 flex items-center justify-center text-base shrink-0">⏰</div>
+            <div>
+              <h2 class="text-base font-extrabold text-aqua-900 leading-tight">Horários de Agendamento</h2>
+              <p class="text-[11px] text-slate-500">Adicione ou remova horários — atualiza automaticamente na aba Agendamentos.</p>
+            </div>
+          </div>
+          <button type="button" onclick="resetDefaultTimeSlots()" class="h-9 px-3.5 rounded-xl bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold transition">↺ Restaurar Padrão</button>
+        </div>
+        <form onsubmit="addTimeSlotSetting(event)" class="flex flex-wrap items-end gap-2.5">
+          <div class="space-y-1">
+            <label for="cfg-new-time" class="text-xs font-bold uppercase text-aqua-800">Novo Horário *</label>
+            <input id="cfg-new-time" type="time" required class="h-10 px-3 rounded-xl border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
+          </div>
+          <button type="submit" class="h-10 px-4 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition">➕ Adicionar Horário</button>
+        </form>
+        <div id="cfg-time-slots-list" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 pt-1"></div>
+      </div>
+
       <!-- Mensagens Automáticas do WhatsApp em 2 colunas -->
-      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
+      <div id="sec-whatsapp" class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
         <div class="border-b border-aqua-100 pb-3 flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-base shrink-0">💬</div>
+          <div class="w-9 h-9 rounded-2xl bg-aqua-100 text-aqua-800 flex items-center justify-center text-base shrink-0">💬</div>
           <div>
-            <h2 class="text-base font-extrabold text-aqua-900 leading-tight">Mensagens Automáticas do WhatsApp (Entregador)</h2>
-            <p class="text-[11px] text-slate-500">Use <code class="px-1 py-0.5 rounded bg-aqua-50 border border-aqua-200 text-[10px]">{cliente}</code>, <code class="px-1 py-0.5 rounded bg-aqua-50 border border-aqua-200 text-[10px]">{kit}</code>, <code class="px-1 py-0.5 rounded bg-aqua-50 border border-aqua-200 text-[10px]">{endereco}</code>, <code class="px-1 py-0.5 rounded bg-aqua-50 border border-aqua-200 text-[10px]">{horario}</code>, <code class="px-1 py-0.5 rounded bg-aqua-50 border border-aqua-200 text-[10px]">{dinheiro}</code> e <code class="px-1 py-0.5 rounded bg-aqua-50 border border-aqua-200 text-[10px]">{cartao}</code>.</p>
+            <h2 class="text-base font-extrabold text-aqua-900 leading-tight">Mensagens Automáticas do WhatsApp</h2>
+            <p class="text-[11px] text-slate-500">Use as variáveis: {cliente}, {kit}, {endereco}, {horario}, {dinheiro}, {cartao} e {taxa}.</p>
           </div>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200 space-y-2.5 flex flex-col">
-            <label for="cfg-whatsapp-msg" class="text-xs font-extrabold text-aqua-900">📨 Mensagem Padrão (WhatsApp)</label>
-            <textarea id="cfg-whatsapp-msg" rows="3" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-xs sm:text-sm focus:outline-none focus:border-aqua-500 flex-1"></textarea>
-            <div class="flex flex-wrap gap-2 pt-1">
-              <button type="button" onclick="saveWhatsappTemplate()" class="h-9 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition">💾 Salvar Mensagem</button>
-              <button type="button" onclick="resetWhatsappTemplate()" class="h-9 px-4 rounded-xl bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold transition">↺ Restaurar Padrão</button>
+          <div class="space-y-2 p-4 rounded-2xl bg-aqua-50/50 border border-aqua-200">
+            <label for="cfg-whatsapp-msg" class="text-xs font-bold uppercase text-aqua-800">Mensagem Padrão (WhatsApp)</label>
+            <textarea id="cfg-whatsapp-msg" rows="4" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-xs focus:outline-none focus:border-aqua-500"></textarea>
+            <div class="flex gap-2">
+              <button type="button" onclick="saveWhatsappTemplate()" class="px-4 py-2 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold">💾 Salvar</button>
+              <button type="button" onclick="resetWhatsappTemplate()" class="px-4 py-2 rounded-xl bg-white border border-aqua-200 text-aqua-900 text-xs font-bold">↺ Restaurar</button>
             </div>
           </div>
-          <div class="p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200 space-y-2.5 flex flex-col">
-            <label for="cfg-start-delivery-msg" class="text-xs font-extrabold text-aqua-900">🚀 Mensagem — Iniciar Entrega</label>
-            <textarea id="cfg-start-delivery-msg" rows="3" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-xs sm:text-sm focus:outline-none focus:border-aqua-500 flex-1"></textarea>
-            <div class="flex flex-wrap gap-2 pt-1">
-              <button type="button" onclick="saveStartDeliveryTemplate()" class="h-9 px-4 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold transition">💾 Salvar Iniciar Entrega</button>
-              <button type="button" onclick="resetStartDeliveryTemplate()" class="h-9 px-4 rounded-xl bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold transition">↺ Restaurar Padrão</button>
+          <div class="space-y-2 p-4 rounded-2xl bg-aqua-50/50 border border-aqua-200">
+            <label for="cfg-start-delivery-msg" class="text-xs font-bold uppercase text-aqua-800">Mensagem Iniciar Entrega</label>
+            <textarea id="cfg-start-delivery-msg" rows="4" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-xs focus:outline-none focus:border-aqua-500"></textarea>
+            <div class="flex gap-2">
+              <button type="button" onclick="saveStartDeliveryTemplate()" class="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold">💾 Salvar</button>
+              <button type="button" onclick="resetStartDeliveryTemplate()" class="px-4 py-2 rounded-xl bg-white border border-aqua-200 text-aqua-900 text-xs font-bold">↺ Restaurar</button>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Backup & Zona de Perigo -->
-      <div class="bg-white rounded-3xl border border-red-200 shadow-sm p-5 sm:p-6 space-y-4">
+      <div id="sec-backup" class="bg-white rounded-3xl border border-red-200 shadow-sm p-5 sm:p-6 space-y-4">
         <div class="border-b border-red-100 pb-3 flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-2xl bg-red-100 text-red-700 flex items-center justify-center text-base shrink-0">⚠️</div>
           <div>
@@ -676,6 +724,8 @@
 
     const DEFAULT_WHATSAPP_TEMPLATE = 'Olá, {cliente}! Sou o entregador da Doce Sabor. Estou saindo com o seu pedido ({kit}) para {endereco}, previsto para às {horario}. Valor: {dinheiro} (Dinheiro/Pix) ou {cartao} (Cartão).';
     const START_DELIVERY_TEMPLATE = 'Olá, {cliente}! Estou iniciando a entrega do seu pedido ({kit}) para {endereco}. Nos próximos minutos a entrega será realizada!';
+    const TIME_SLOTS_STORAGE_KEY = 'doce_sabor_time_slots_v1';
+    const DEFAULT_TIME_SLOTS = ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
     const DEFAULT_CATALOG = [
       'Coxinha', 'Bolinha de carne', 'Bolinha de queijo', 'Bolinha de presunto e queijo',
       'Risole de presunto e queijo', 'Risole de carne', 'Kibe', 'Enroladinho de salsicha',
@@ -721,7 +771,7 @@
         kitchenStatus: 'Pendente', deliveryStatus: 'Aguardando Saída'
       }
     ];
-    const TIME_SLOTS = ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
+    let TIME_SLOTS = [...DEFAULT_TIME_SLOTS];
 
     let orders = [], presets = [], catalog = [], neighborhoods = [];
     let fees = { card: 4.99 };
@@ -736,7 +786,88 @@
       const isDark = theme === 'dark';
       document.body.classList.toggle('dark-mode', isDark);
       const btn = document.getElementById('theme-toggle-btn');
-      if (btn) btn.textContent = isDark ? '☀️ Claro' : '🌙 Escuro';
+      const lbl = document.getElementById('theme-toggle-label');
+      if (lbl) lbl.textContent = isDark ? 'Tema Claro' : 'Tema Escuro';
+      else if (btn) btn.textContent = isDark ? '☀️ Tema Claro' : '🌙 Tema Escuro';
+      if (btn && lbl) {
+        const iconSpan = btn.querySelector('span:first-child');
+        if (iconSpan) iconSpan.textContent = isDark ? '☀️' : '🌙';
+      }
+    }
+    function toggleSettingsMenu() {
+      const dd = document.getElementById('settings-dropdown');
+      if (dd) dd.classList.toggle('hidden');
+    }
+    function closeSettingsMenu() {
+      const dd = document.getElementById('settings-dropdown');
+      if (dd) dd.classList.add('hidden');
+    }
+    function openSettingsSection(sectionId) {
+      closeSettingsMenu();
+      switchTab('gerenciar');
+      if (sectionId) {
+        setTimeout(() => {
+          const el = document.getElementById(sectionId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
+    }
+    document.addEventListener('click', (e) => {
+      const btn = document.getElementById('settings-menu-btn');
+      const dd = document.getElementById('settings-dropdown');
+      if (dd && !dd.classList.contains('hidden') && !dd.contains(e.target) && !(btn && btn.contains(e.target))) {
+        closeSettingsMenu();
+      }
+    });
+    function loadTimeSlots() {
+      try {
+        const r = JSON.parse(localStorage.getItem(TIME_SLOTS_STORAGE_KEY) || 'null');
+        if (Array.isArray(r) && r.length) TIME_SLOTS = r.sort();
+      } catch (e) {}
+    }
+    function saveTimeSlots() {
+      TIME_SLOTS = Array.from(new Set(TIME_SLOTS)).sort();
+      try { localStorage.setItem(TIME_SLOTS_STORAGE_KEY, JSON.stringify(TIME_SLOTS)); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'time_slots', { list: TIME_SLOTS });
+    }
+    function addTimeSlotSetting(e) {
+      e.preventDefault();
+      const inp = document.getElementById('cfg-new-time');
+      const t = (inp?.value || '').trim();
+      if (!t) return;
+      if (!TIME_SLOTS.includes(t)) {
+        TIME_SLOTS.push(t);
+        saveTimeSlots();
+      }
+      if (inp) inp.value = '';
+      renderTimeSlotsSettings();
+      renderTimeSlots();
+      showToast(`Horário ${t} adicionado!`);
+    }
+    function removeTimeSlotSetting(t) {
+      TIME_SLOTS = TIME_SLOTS.filter(x => x !== t);
+      saveTimeSlots();
+      renderTimeSlotsSettings();
+      renderTimeSlots();
+      showToast(`Horário ${t} removido!`);
+    }
+    function resetDefaultTimeSlots() {
+      TIME_SLOTS = [...DEFAULT_TIME_SLOTS];
+      saveTimeSlots();
+      renderTimeSlotsSettings();
+      renderTimeSlots();
+      showToast('Horários padrão restaurados!');
+    }
+    function renderTimeSlotsSettings() {
+      const el = document.getElementById('cfg-time-slots-list');
+      if (!el) return;
+      el.innerHTML = TIME_SLOTS.length
+        ? TIME_SLOTS.map(t => `
+            <div class="flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-aqua-50/60 border border-aqua-200 text-xs font-extrabold text-aqua-900">
+              <span>${t}</span>
+              <button type="button" onclick="removeTimeSlotSetting('${t}')" class="text-slate-400 hover:text-red-500 font-bold leading-none">&times;</button>
+            </div>`).join('')
+        : '<div class="col-span-full text-xs text-slate-400">Nenhum horário cadastrado.</div>';
     }
     function toggleSafeTheme() {
       const next = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
@@ -862,15 +993,6 @@
       const txt = backupConfig.lastBackupAt ? new Date(backupConfig.lastBackupAt).toLocaleString('pt-BR') : 'Nunca realizado';
       const l = document.getElementById('last-backup-label'); if (l) l.textContent = txt;
       const lg = document.getElementById('last-backup-label-ger'); if (lg) lg.textContent = txt;
-    }
-    function saveAutoBackupSettings() {
-      backupConfig.frequency = document.getElementById('cfg-auto-backup').value;
-      try { localStorage.setItem(BACKUP_CFG_KEY, JSON.stringify(backupConfig)); } catch (e) {}
-      updateBackupUI(); checkAutoBackupDue(); showToast('Backup automático salvo!');
-    }
-    function updateBackupUI() {
-      const s = document.getElementById('cfg-auto-backup'); if (s) s.value = backupConfig.frequency;
-      const l = document.getElementById('last-backup-label'); if (l) l.textContent = backupConfig.lastBackupAt ? new Date(backupConfig.lastBackupAt).toLocaleString('pt-BR') : 'Nunca realizado';
     }
     function exportBackupJson(mode = 'manual') {
       const blob = new Blob([JSON.stringify({ app: 'Doce Sabor', exportedAt: new Date().toISOString(), orders, presets, catalog, neighborhoods, fees, whatsappTemplate, startDeliveryTemplate }, null, 2)], { type: 'application/json' });
@@ -1126,37 +1248,97 @@
         date: document.getElementById('f-date').value, time: document.getElementById('f-time').value,
         kitchenStatus: 'Pendente', deliveryStatus: type==='Entrega'?'Aguardando Saída':'Retirada'
       });
-      saveOrders(); e.target.reset(); clearItemSelections();
+      saveOrders(); e.target.reset();
       document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
       document.getElementById('f-time').value = '14:00';
       toggleAddressFields(); renderCalendar(); renderTimeSlots(); renderAll(); showToast('Agendamento salvo!');
     }
+
+    function parseItemsTotals(list, onlySalgados = false) {
+      const salgadoRe = /(coxinha|salgad|presunto|queijo|carne|hamburguinho|hotdog|hot\s*dog|risole|bolinh|kibe|esfirra|pastel|empada|enroladinho|assadinho|mini\s*pizza|lanchinho)/i;
+      const totals = {};
+      (list || []).forEach(o => {
+        String(o.items || '').split(/[+,\n;]+/).map(s => s.trim()).filter(Boolean).forEach(line => {
+          const m = line.match(/^(\d+)\s*[xX]?\s*(.+)$/);
+          const qty = m ? parseInt(m[1], 10) : 1;
+          const name = (m ? m[2] : line).trim();
+          if (!name) return;
+          if (onlySalgados && !salgadoRe.test(name)) return;
+          const key = name.charAt(0).toUpperCase() + name.slice(1);
+          totals[key] = (totals[key] || 0) + (qty || 1);
+        });
+      });
+      return totals;
+    }
+
     function deleteOrder(id) {
       const o = orders.find(x => x.id === id);
-      openDeleteConfirmModal('Excluir Agendamento?', `Excluir pedido de ${o ? o.customer : 'cliente'}?`, () => { orders = orders.filter(x => x.id !== id); saveOrders(); renderCalendar(); renderTimeSlots(); renderAll(); showToast('Excluído!'); });
+      if (!o) return;
+      openDeleteConfirmModal('Excluir Agendamento?', `Deseja excluir o pedido de "${o.customer}"?`, () => {
+        orders = orders.filter(x => x.id !== id);
+        saveOrders(); renderCalendar(); renderTimeSlots(); renderAll(); showToast('Agendamento excluído!');
+      });
     }
 
     function renderSummary() {
-      document.getElementById('total-orders-count').textContent = orders.length;
-      const el = document.getElementById('orders-summary-list');
-      el.innerHTML = orders.length ? orders.map(o => { const pr = getOrderPrices(o); return `<div class="p-3.5 rounded-2xl bg-aqua-50/40 border border-aqua-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div class="space-y-1"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-extrabold text-aqua-900">${o.customer}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-aqua-200/70 text-aqua-900">${o.type}</span><span class="text-[11px] font-bold text-aqua-700">${formatDateBR(o.date)} às ${o.time}</span></div><div class="text-xs text-slate-700"><strong>${o.kitName}</strong></div><div class="flex flex-wrap gap-2 text-[11px] font-bold"><span class="px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800">💵 ${formatMoney(pr.cash)}</span><span class="px-2 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800">💳 ${formatMoney(pr.card)}</span></div></div><div class="flex items-center gap-2"><span class="px-2.5 py-1 rounded-full bg-white border border-aqua-200 text-[10px] font-bold">${o.kitchenStatus}</span><button onclick="deleteOrder('${o.id}')" class="no-print px-2.5 py-1 rounded-lg bg-red-50 text-red-600 text-[10px] font-bold">Excluir</button></div></div>`; }).join('') : '<div class="text-xs text-slate-400 text-center py-6">Nenhum agendamento.</div>';
+      const countEl = document.getElementById('total-orders-count');
+      if (countEl) countEl.textContent = orders.length;
+      const listEl = document.getElementById('orders-summary-list');
+      if (!listEl) return;
+      if (!orders.length) {
+        listEl.innerHTML = '<div class="text-xs text-slate-400 text-center py-6">Nenhum agendamento cadastrado ainda.</div>';
+        return;
+      }
+      listEl.innerHTML = orders.map(o => {
+        const pr = getOrderPrices(o);
+        const isCanceled = o.kitchenStatus === 'Cancelado';
+        return `
+          <div class="p-3.5 rounded-2xl border ${isCanceled ? 'bg-red-50/40 border-red-200' : 'bg-aqua-50/40 border-aqua-200'} flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-extrabold ${isCanceled ? 'text-red-700 line-through' : 'text-aqua-900'} truncate">${o.customer} • <span class="font-semibold text-xs text-slate-500">${o.phone || ''}</span></div>
+              <div class="text-xs text-slate-600">${formatDateBR(o.date)} às ${o.time} • <strong>${o.type}</strong> • <span class="font-bold ${isCanceled ? 'text-red-600' : 'text-aqua-700'}">${o.kitchenStatus}</span></div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">${formatMoney(pr.cash)}</span>
+              <button type="button" onclick="deleteOrder('${o.id}')" class="no-print px-2.5 py-1 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold">🗑️</button>
+            </div>
+          </div>`;
+      }).join('');
     }
 
-    function parseItemsTotals(list, onlySalgados = false) {
-      const totals = {};
-      const salgadoRe = /(coxinha|salgad|presunto|queijo|carne|hamburguinho|hotdog|risole|bolinho|kibe|esfirra|pastel|empada)/i;
-      list.forEach(o => String(o.items||'').split(/[+,\n;]+/).forEach(part => {
-        const clean = part.trim(); if (!clean) return;
-        const m = clean.match(/^(\d+(?:[.,]\d+)?)\s*(?:x\s*)?(.+)$/i);
-        const qty = m ? parseFloat(m[1].replace(',','.')) : 1;
-        const name = (m ? m[2] : clean).trim();
-        if (onlySalgados && !salgadoRe.test(name)) return;
-        const key = name.charAt(0).toUpperCase() + name.slice(1);
-        totals[key] = (totals[key]||0) + qty;
-      }));
-      return totals;
+    function setKitchenStatus(id, st) {
+      const o = orders.find(x => x.id === id);
+      if (!o || o.kitchenStatus === st) return;
+      if (st === 'Cancelado') {
+        openDeleteConfirmModal(
+          'Cancelar este kit?',
+          `Tem certeza que deseja cancelar o kit de "${o.customer}"? Ele será bloqueado para o entregador e sairá das estatísticas e relatórios.`,
+          () => {
+            o.kitchenStatus = 'Cancelado';
+            saveOrders();
+            renderAll();
+            showToast('Kit cancelado!');
+          }
+        );
+        return;
+      }
+      if (o.kitchenStatus === 'Cancelado') {
+        openDeleteConfirmModal(
+          'Reativar este kit?',
+          `Este kit de "${o.customer}" está cancelado. Deseja reativar e mudar para "${st}"? Ele voltará para a produção, entregador e estatísticas.`,
+          () => {
+            o.kitchenStatus = st;
+            saveOrders();
+            renderAll();
+            showToast(`Kit reativado como ${st}!`);
+          }
+        );
+        return;
+      }
+      o.kitchenStatus = st;
+      saveOrders();
+      renderAll();
     }
-    function setKitchenStatus(id, st) { const o = orders.find(x => x.id === id); if (o) { o.kitchenStatus = st; saveOrders(); renderAll(); } }
     function openKitchenEditModal(id) {
       const o = orders.find(x => x.id === id); if (!o) return;
       document.getElementById('ke-order-id').value = o.id;
@@ -1178,28 +1360,6 @@
       o.time = document.getElementById('ke-time').value;
       o.kitName = document.getElementById('ke-kit-name').value.trim() || 'Kit';
       o.items = document.getElementById('ke-items').value.trim();
-      saveOrders(); renderCalendar(); renderTimeSlots(); renderAll(); closeKitchenEditModal();
-      showToast('Kit da cozinha atualizado!');
-    }
-    function renderKitchen() {
-      const fDate = document.getElementById('k-filter-date').value, fSt = document.getElementById('k-filter-status').value;
-      const list = orders.filter(o => (!fDate || o.date === fDate) && (fSt === 'Todos' || o.kitchenStatus === fSt));
-      const totals = parseItemsTotals(list);
-      document.getElementById('kitchen-totals').innerHTML = Object.entries(totals).map(([n,q]) => `<div class="px-3 py-2 rounded-xl bg-aqua-50 border border-aqua-200 flex justify-between text-xs"><span class="truncate">${n}</span><strong>${q}</strong></div>`).join('') || '<div class="col-span-full text-xs text-slate-400">Sem itens.</div>';
-      document.getElementById('kitchen-list').innerHTML = list.map(o => `<div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3"><div class="flex justify-between items-start gap-2"><div><h3 class="text-sm font-extrabold text-aqua-900">${o.customer}</h3><div class="text-xs font-bold text-aqua-700">${formatDateBR(o.date)} às ${o.time}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="openKitchenEditModal('${o.id}')" class="no-print px-2.5 py-1 rounded-full text-[10px] font-bold bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 transition">✏️ Editar</button><span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-aqua-100">${o.kitchenStatus}</span></div></div><div class="p-3 rounded-2xl bg-aqua-50/60 border border-aqua-200 text-xs whitespace-pre-line"><strong>${o.kitName}</strong>\n${o.items}</div><div class="flex gap-1.5"><button onclick="setKitchenStatus('${o.id}','Pendente')" class="flex-1 py-1.5 rounded-xl text-[11px] font-bold border">Pendente</button><button onclick="setKitchenStatus('${o.id}','Em Produção')" class="flex-1 py-1.5 rounded-xl text-[11px] font-bold border">Produção</button><button onclick="setKitchenStatus('${o.id}','Pronto')" class="flex-1 py-1.5 rounded-xl text-[11px] font-bold border">Pronto</button></div></div>`).join('');
-    }
-    function closeKitchenEditModal() {
-      const m = document.getElementById('kitchen-edit-modal'); m.classList.add('hidden'); m.classList.remove('flex');
-    }
-    function saveKitchenEdit(e) {
-      e.preventDefault();
-      const id = document.getElementById('ke-order-id').value;
-      const o = orders.find(x => x.id === id); if (!o) return;
-      o.date = document.getElementById('ke-date').value;
-      o.time = document.getElementById('ke-time').value;
-      o.kitName = document.getElementById('ke-kit-name').value.trim() || 'Kit';
-      o.items = document.getElementById('ke-items').value.trim();
-      o.notes = document.getElementById('ke-notes').value.trim();
       saveOrders(); renderCalendar(); renderTimeSlots(); renderAll(); closeKitchenEditModal();
       showToast('Kit da cozinha atualizado!');
     }
@@ -1370,14 +1530,15 @@
 
     function renderStatistics() {
       const sel = document.getElementById('stat-month-filter');
-      const months = Array.from(new Set(orders.map(o => (o.date||'').slice(0,7)).filter(k => /^\d{4}-\d{2}$/.test(k)))).sort().reverse();
+      const activeOrders = orders.filter(o => o.kitchenStatus !== 'Cancelado');
+      const months = Array.from(new Set(activeOrders.map(o => (o.date||'').slice(0,7)).filter(k => /^\d{4}-\d{2}$/.test(k)))).sort().reverse();
       const cur = sel.value || 'all';
       sel.innerHTML = '<option value="all">Todos os meses</option>' + months.map(m => `<option value="${m}">${formatMonthLabel(m)}</option>`).join('');
       sel.value = (cur==='all'||months.includes(cur)) ? cur : 'all';
-      const list = sel.value==='all' ? orders : orders.filter(o => (o.date||'').startsWith(sel.value));
+      const list = sel.value==='all' ? activeOrders : activeOrders.filter(o => (o.date||'').startsWith(sel.value));
       let cash=0, card=0, feesSum=0;
       const byDay={}, byKit={}, byMonth={}, byNb={};
-      orders.forEach(o => { const pr=getOrderPrices(o), mk=(o.date||'').slice(0,7)||'sem'; (byMonth[mk]=byMonth[mk]||{count:0,cash:0,card:0,fees:0}).count++; byMonth[mk].cash+=pr.cash; byMonth[mk].card+=pr.card; byMonth[mk].fees+=(o.type==='Entrega'?Number(o.deliveryFee)||0:0); });
+      activeOrders.forEach(o => { const pr=getOrderPrices(o), mk=(o.date||'').slice(0,7)||'sem'; (byMonth[mk]=byMonth[mk]||{count:0,cash:0,card:0,fees:0}).count++; byMonth[mk].cash+=pr.cash; byMonth[mk].card+=pr.card; byMonth[mk].fees+=(o.type==='Entrega'?Number(o.deliveryFee)||0:0); });
       list.forEach(o => {
         const pr=getOrderPrices(o), fee=o.type==='Entrega'?Number(o.deliveryFee)||0:0;
         cash+=pr.cash; card+=pr.card; feesSum+=fee;
@@ -1430,16 +1591,19 @@
     function switchTab(tab) {
       ['pedidos','cozinha','entregador','gerenciar','estatisticas'].forEach(t => {
         document.getElementById('view-'+t).classList.toggle('hidden', t!==tab);
-        document.getElementById('tab-'+t).className = t===tab
-          ? 'px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition bg-aqua-500 text-aqua-950 shadow-sm'
-          : 'px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition bg-[#124540] text-aqua-100 hover:bg-[#1a5c55]';
+        const tabBtn = document.getElementById('tab-'+t);
+        if (tabBtn) {
+          tabBtn.className = t===tab
+            ? 'px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition bg-aqua-500 text-aqua-950 shadow-sm'
+            : 'px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition bg-[#124540] text-aqua-100 hover:bg-[#1a5c55]';
+        }
       });
       renderAll();
     }
 
-    loadSafeTheme(); loadFees(); updateFeeLabels(); loadWhatsappTemplate(); loadStartDeliveryTemplate(); loadBackupConfig();
+    loadSafeTheme(); loadFees(); updateFeeLabels(); loadWhatsappTemplate(); loadStartDeliveryTemplate(); loadBackupConfig(); loadTimeSlots();
     loadOrders(); loadPresets(); loadCatalog(); loadNeighborhoods();
-    renderPresets(); renderCatalog(); renderCakeFlavorSelect(); renderNeighborhoods();
+    renderPresets(); renderCatalog(); renderCakeFlavorSelect(); renderNeighborhoods(); renderTimeSlotsSettings();
     document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
     document.getElementById('f-time').value = '14:00';
     toggleAddressFields(); renderCalendar(); renderTimeSlots(); checkAutoBackupDue(); switchTab('pedidos');
@@ -1546,11 +1710,11 @@
 
         if (!user || user.isAnonymous) {
           window._cloudSaveDoc = null;
-          if (authGateEl) authGateEl.classList.remove('hidden');
-          if (appMainEl) appMainEl.classList.add('hidden');
-          if (headerNavEl) { headerNavEl.classList.add('hidden'); headerNavEl.classList.remove('flex'); }
+          if (authGateEl) authGateEl.classList.add('hidden');
+          if (appMainEl) appMainEl.classList.remove('hidden');
+          if (headerNavEl) { headerNavEl.classList.remove('hidden'); headerNavEl.classList.add('flex'); }
           if (logoutBtnEl) logoutBtnEl.classList.add('hidden');
-          setStatus('● Login Necessário', 'bg-amber-50 border-amber-200 text-amber-800');
+          setStatus('● Modo Local', 'bg-amber-50 border-amber-200 text-amber-800');
           return;
         }
 
