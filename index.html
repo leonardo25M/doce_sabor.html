@@ -34,7 +34,7 @@
   <style>
     body { background-color: #f4fefe; color: #0f172a; font-family: 'Inter', sans-serif; transition: background-color 0.2s ease, color 0.2s ease; }
     body.dark-mode { background-color: #090d0d; color: #e6fffb; }
-    body.dark-mode header { background-color: rgba(12, 18, 18, 0.96) !important; border-color: #134e4a !important; }
+    body.dark-mode header { background-color: #0b3a36 !important; border-color: #134e4a !important; }
     body.dark-mode .bg-white { background-color: #111818 !important; color: #e6fffb !important; }
     body.dark-mode .border-aqua-200, body.dark-mode .border-aqua-100 { border-color: #1f4e4a !important; }
     body.dark-mode .text-aqua-900, body.dark-mode .text-slate-900 { color: #ccfbf1 !important; }
@@ -59,42 +59,46 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Cabeçalho -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-aqua-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+  <header class="sticky top-0 z-40 bg-[#0d4a44] border-b border-[#0a3833] shadow-sm text-white">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-aqua-400 to-aqua-600 text-white font-extrabold flex items-center justify-center shadow-sm shrink-0">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-aqua-300 to-aqua-500 text-aqua-900 font-extrabold flex items-center justify-center shadow-sm shrink-0">
           DS
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-base sm:text-lg font-extrabold text-aqua-900 leading-tight">Doce Sabor</h1>
-            <span id="cloud-status" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-aqua-200 bg-aqua-50 text-aqua-800 text-[10px] font-bold">● Conectando...</span>
+            <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">Doce Sabor</h1>
+            <span id="cloud-status" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-aqua-400/50 bg-aqua-900/60 text-aqua-100 text-[10px] font-bold">● Conectando...</span>
           </div>
-          <p class="text-[11px] text-aqua-700">Painel de Agendamentos • Cozinha • Entregas</p>
+          <p class="text-[11px] text-aqua-200">Painel de Agendamentos • Cozinha • Entregas</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <nav id="header-nav" class="hidden items-center gap-1.5 bg-aqua-50 p-1 rounded-2xl border border-aqua-200">
-          <button id="tab-pedidos" onclick="switchTab('pedidos')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">1. Kits & Agendamentos</button>
-          <button id="tab-cozinha" onclick="switchTab('cozinha')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">2. Cozinha</button>
-          <button id="tab-entregador" onclick="switchTab('entregador')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">3. Entregador</button>
-          <button id="tab-gerenciar" onclick="switchTab('gerenciar')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">4. Gerenciar Itens & Taxas</button>
-          <button id="tab-estatisticas" onclick="switchTab('estatisticas')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">5. Estatísticas & Relatórios</button>
-        </nav>
+      <div class="flex items-center gap-2 shrink-0">
         <button id="theme-toggle-btn" type="button" onclick="toggleSafeTheme()" title="Alternar modo claro/escuro"
-          class="no-print h-9 px-3 rounded-xl bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold whitespace-nowrap shrink-0 transition">
+          class="no-print h-9 px-3.5 rounded-full bg-[#134e4a] hover:bg-[#115e59] border border-aqua-400/40 text-white text-xs font-bold whitespace-nowrap shrink-0 transition">
           🌙 Escuro
         </button>
         <button id="auth-logout-btn" type="button" onclick="window._cloudSignOut && window._cloudSignOut()" title="Sair da conta"
-          class="no-print hidden h-9 px-3 rounded-xl bg-aqua-50 hover:bg-red-50 border border-aqua-200 hover:border-red-200 text-aqua-900 hover:text-red-600 text-xs font-bold whitespace-nowrap shrink-0 transition">
+          class="no-print hidden h-9 px-3.5 rounded-full bg-[#134e4a] hover:bg-red-600 border border-aqua-400/40 hover:border-red-400 text-white text-xs font-bold whitespace-nowrap shrink-0 transition">
           Sair
         </button>
       </div>
     </div>
+    <div class="bg-[#093632] border-t border-aqua-500/20">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex justify-center overflow-x-auto no-scrollbar">
+        <nav id="header-nav" class="hidden items-center gap-2">
+          <button id="tab-pedidos" onclick="switchTab('pedidos')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition">1. Kits & Agendamentos</button>
+          <button id="tab-cozinha" onclick="switchTab('cozinha')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition">2. Cozinha</button>
+          <button id="tab-entregador" onclick="switchTab('entregador')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition">3. Entregador</button>
+          <button id="tab-gerenciar" onclick="switchTab('gerenciar')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition">4. Gerenciar Itens & Taxas</button>
+          <button id="tab-estatisticas" onclick="switchTab('estatisticas')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition">5. Estatísticas & Relatórios</button>
+        </nav>
+      </div>
+    </div>
   </header>
 
-  <!-- Tela de Login (Firebase Auth - E-mail e Senha) -->
+  <!-- Tela de Login (Opcional - Apenas se quiser sincronizar na nuvem) -->
   <section id="auth-gate" class="flex-1 max-w-md w-full mx-auto px-3 sm:px-6 py-10 flex items-center justify-center">
     <form id="auth-login-form" onsubmit="window._cloudSignIn && window._cloudSignIn(event)"
       class="w-full bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
@@ -125,61 +129,11 @@
 
     <!-- ÁREA 1: KITS & AGENDAMENTOS -->
     <section id="view-pedidos" class="space-y-6">
-      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm sm:text-base font-extrabold text-aqua-900">⚡ Atalhos — Kits Pré-Montados</h2>
-            <p class="text-xs text-slate-500">Escolha primeiro a quantidade de pessoas e depois o tipo do kit para preencher o pedido automaticamente.</p>
-          </div>
-          <button type="button" onclick="openPresetModal()"
-            class="px-3.5 py-2 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
-            ➕ Adicionar Kit
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-3.5 rounded-2xl bg-aqua-50/50 border border-aqua-200 items-end">
-          <div class="md:col-span-4 space-y-1">
-            <label for="preset-group-select" class="text-[11px] font-bold uppercase text-aqua-800">1. Para quantas pessoas?</label>
-            <select id="preset-group-select" onchange="onPresetGroupChange()"
-              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs sm:text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500"></select>
-          </div>
-          <div class="md:col-span-5 space-y-1">
-            <label for="preset-option-select" class="text-[11px] font-bold uppercase text-aqua-800">2. Qual opção de kit?</label>
-            <select id="preset-option-select" onchange="renderPresetPreview()"
-              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs sm:text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500"></select>
-          </div>
-          <div class="md:col-span-3 flex gap-2">
-            <button type="button" onclick="applySelectedPreset()"
-              class="flex-1 h-10 px-3 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
-              Usar este Kit
-            </button>
-            <button type="button" onclick="openEditSelectedPresetModal()" title="Editar kit selecionado"
-              class="h-10 px-3 rounded-xl bg-white hover:bg-aqua-50 border border-aqua-200 text-aqua-900 text-sm font-bold transition">
-              ✏️
-            </button>
-            <button type="button" onclick="deleteSelectedPreset()" title="Remover este kit selecionado"
-              class="h-10 px-3 rounded-xl bg-white hover:bg-red-50 border border-aqua-200 hover:border-red-200 text-slate-400 hover:text-red-500 text-sm font-bold transition">
-              &times;
-            </button>
-          </div>
-        </div>
-
-        <div class="flex flex-col sm:flex-row sm:items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-aqua-50/40 border border-aqua-200">
-          <label for="cake-flavor-top-select" class="text-[11px] font-bold uppercase text-aqua-800 whitespace-nowrap">🍰 Sabor do Bolo (Atalho):</label>
-          <select id="cake-flavor-top-select" onchange="onCakeFlavorSelect(this.value)"
-            class="flex-1 h-9 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-semibold text-aqua-900 focus:outline-none focus:border-aqua-500">
-            <option value="">Escolha o sabor do bolo (opcional)...</option>
-          </select>
-        </div>
-
-        <div id="preset-preview" class="p-3.5 rounded-2xl bg-aqua-50/40 border border-aqua-200/80 text-xs text-slate-700"></div>
-      </div>
-
       <form id="order-form" onsubmit="handleCreateOrder(event)"
         class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-6 space-y-5">
         <div class="border-b border-aqua-100 pb-3">
           <h2 class="text-base sm:text-lg font-extrabold text-aqua-900">📝 Novo Agendamento (WhatsApp)</h2>
-          <p class="text-xs text-slate-500">Preencha os dados do cliente, marque os itens do kit e escolha a data e o horário.</p>
+          <p class="text-xs text-slate-500">Preencha os dados do cliente, cole o resumo do kit e escolha a data e o horário.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -235,12 +189,17 @@
             <input id="f-delivery-fee" type="number" step="0.01" min="0" placeholder="0,00"
               class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
           </div>
+          <div class="space-y-1 sm:col-span-3">
+            <label for="f-delivery-notes" class="text-xs font-bold uppercase text-aqua-800">📝 Observação para o Entregador (opcional)</label>
+            <input id="f-delivery-notes" type="text" placeholder="Ex.: Interfone não funciona, deixar na portaria, ligar ao chegar..."
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          </div>
         </div>
 
-        <div class="space-y-1">
-          <label class="text-xs font-bold uppercase text-aqua-800">Nome do Kit *</label>
-          <input id="f-kit-name" type="text" required placeholder="Ex.: Kit Festa M / Kit Personalizado"
-            class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+        <div class="space-y-2 p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200">
+          <label for="f-items" class="text-xs font-bold uppercase text-aqua-900">📋 Resumo do que vai no Kit (cole aqui o texto do kit — soma automático na Cozinha) *</label>
+          <textarea id="f-items" rows="5" required placeholder="Cole aqui a lista do kit (um item por linha). Exemplo:&#10;50 Coxinha&#10;25 Bolinha de queijo&#10;1 Bolo 2kg" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500"></textarea>
+          <p class="text-[11px] text-slate-500">Dica: coloque a quantidade antes do nome do item (ex.: <strong>50 Coxinha</strong> ou <strong>2x Bolo 1kg</strong>) para a Cozinha somar corretamente.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-aqua-50/50 border border-aqua-200">
@@ -254,56 +213,6 @@
             <input id="f-price-card" type="number" step="0.01" min="0" placeholder="Calculado automaticamente"
               class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-slate-800 focus:outline-none focus:border-aqua-500" />
           </div>
-        </div>
-
-        <div class="space-y-2.5 p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <label class="text-xs font-bold uppercase text-aqua-900">✅ Marque o que vai no Kit e a Quantidade</label>
-            <div class="flex items-center gap-3">
-              <input id="catalog-search" type="text" placeholder="Buscar item..." oninput="renderCatalog()"
-                class="h-8 px-2.5 rounded-xl bg-white border border-aqua-200 text-xs focus:outline-none focus:border-aqua-500" />
-              <button type="button" onclick="clearItemSelections()"
-                class="text-[11px] font-bold text-slate-500 hover:text-red-500 transition">Limpar marcados</button>
-            </div>
-          </div>
-
-          <div class="p-3 rounded-2xl bg-white border border-aqua-200 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-aqua-900">🎂 Bolos (escolha o kg e a quantidade)</span>
-              <span class="text-[10px] font-semibold text-slate-500">Você pode adicionar mais de um bolo</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="cake-kg-select" class="h-9 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs font-bold text-aqua-900 focus:outline-none focus:border-aqua-500">
-                <option value="1kg">Bolo 1kg</option><option value="2kg">Bolo 2kg</option><option value="3kg">Bolo 3kg</option>
-                <option value="4kg">Bolo 4kg</option><option value="5kg">Bolo 5kg</option><option value="6kg">Bolo 6kg</option>
-                <option value="7kg">Bolo 7kg</option><option value="8kg">Bolo 8kg</option><option value="9kg">Bolo 9kg</option><option value="10kg">Bolo 10kg</option>
-              </select>
-              <div class="flex items-center gap-1">
-                <button type="button" onclick="stepCakeDraftQty(-1)" class="w-8 h-9 rounded-xl bg-aqua-50 border border-aqua-200 text-xs font-bold text-aqua-800">−</button>
-                <input id="cake-qty-input" type="number" min="1" value="1" class="w-12 h-9 text-center rounded-xl bg-white border border-aqua-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-aqua-500" />
-                <button type="button" onclick="stepCakeDraftQty(1)" class="w-8 h-9 rounded-xl bg-aqua-50 border border-aqua-200 text-xs font-bold text-aqua-800">+</button>
-              </div>
-              <button type="button" onclick="addCakeSelection()" class="h-9 px-3.5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">+ Adicionar Bolo</button>
-            </div>
-            <div class="pt-2 border-t border-aqua-100 flex flex-col sm:flex-row sm:items-center gap-2">
-              <label for="cake-flavor-select" class="text-[11px] font-bold uppercase text-aqua-800 whitespace-nowrap">🍰 Sabor do Bolo:</label>
-              <select id="cake-flavor-select" onchange="onCakeFlavorSelect(this.value)" class="flex-1 h-9 px-3 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs font-semibold text-aqua-900 focus:outline-none focus:border-aqua-500">
-                <option value="">Escolha o sabor do bolo (opcional)...</option>
-              </select>
-            </div>
-            <div id="selected-cakes-list" class="flex flex-wrap gap-1.5"></div>
-          </div>
-
-          <div id="catalog-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-64 overflow-y-auto pr-1"></div>
-          <div class="space-y-1 pt-2">
-            <label class="text-xs font-bold uppercase text-aqua-800">Resumo do que vai no Kit (automático ou editável) *</label>
-            <textarea id="f-items" rows="4" required placeholder="Ex.:&#10;50 Coxinha&#10;1 Bolo 2kg&#10;50 Docinhos" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500"></textarea>
-          </div>
-        </div>
-
-        <div class="space-y-1">
-          <label class="text-xs font-bold uppercase text-aqua-800">Observações para a Cozinha (tema, sabor, escrita...)</label>
-          <textarea id="f-notes" rows="2" placeholder="Ex.: Bolo decorado em verde água e branco..." class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500"></textarea>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -358,7 +267,7 @@
           <div class="space-y-1">
             <label class="text-[10px] font-bold uppercase text-aqua-800">Status</label>
             <select id="k-filter-status" onchange="renderKitchen()" class="h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-semibold">
-              <option value="Todos">Todos</option><option value="Pendente">Pendente</option><option value="Em Produção">Em Produção</option><option value="Pronto">Pronto</option>
+              <option value="Todos">Todos</option><option value="Pendente">Pendente</option><option value="Em Produção">Em Produção</option><option value="Pronto">Pronto</option><option value="Cancelado">Cancelado</option>
             </select>
           </div>
           <button type="button" onclick="document.getElementById('k-filter-date').value=''; document.getElementById('k-filter-status').value='Todos'; renderKitchen();" class="h-10 px-3 rounded-xl bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-xs font-bold text-aqua-900">Limpar Filtro</button>
@@ -403,72 +312,112 @@
 
     <!-- ÁREA 4: GERENCIAR ITENS & TAXAS -->
     <section id="view-gerenciar" class="hidden space-y-5">
+      <!-- Linha superior: Taxa de Cartão + Bairros lado a lado em telas maiores -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="border-b border-aqua-100 pb-3 flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-2xl bg-aqua-100 text-aqua-800 flex items-center justify-center text-base shrink-0">💳</div>
+            <div>
+              <h2 class="text-base font-extrabold text-aqua-900 leading-tight">Taxa Única de Cartão</h2>
+              <p class="text-[11px] text-slate-500">Débito e Crédito calculados sobre Dinheiro / Pix.</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <label for="cfg-card-fee" class="text-xs font-bold uppercase text-aqua-800">Taxa Cartão (%)</label>
+              <input id="cfg-card-fee" type="number" step="0.01" min="0" placeholder="Ex.: 4.99" class="w-full h-11 px-3.5 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
+            </div>
+            <button type="button" onclick="saveFeeSettings()" class="w-full h-10 px-5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition">
+              💾 Salvar Taxa de Cartão
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="border-b border-aqua-100 pb-3 flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-2xl bg-aqua-100 text-aqua-800 flex items-center justify-center text-base shrink-0">🛵</div>
+            <div>
+              <h2 class="text-base font-extrabold text-aqua-900 leading-tight">Taxas de Entrega por Bairro</h2>
+              <p class="text-[11px] text-slate-500">Preenche a taxa automaticamente ao selecionar o bairro.</p>
+            </div>
+          </div>
+          <form onsubmit="addNeighborhoodFee(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+            <div class="sm:col-span-6 space-y-1">
+              <label for="nb-new-name" class="text-xs font-bold uppercase text-aqua-800">Bairro *</label>
+              <input id="nb-new-name" type="text" required placeholder="Ex.: Centro" class="w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+            </div>
+            <div class="sm:col-span-3 space-y-1">
+              <label for="nb-new-fee" class="text-xs font-bold uppercase text-aqua-800">Taxa (R$) *</label>
+              <input id="nb-new-fee" type="number" step="0.01" min="0" required placeholder="0,00" class="w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm font-bold focus:outline-none focus:border-aqua-500" />
+            </div>
+            <div class="sm:col-span-3">
+              <button type="submit" class="w-full h-10 px-3 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition">➕ Adicionar</button>
+            </div>
+          </form>
+          <div id="neighborhoods-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 max-h-48 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Mensagens Automáticas do WhatsApp em 2 colunas -->
       <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
-        <div class="border-b border-aqua-100 pb-3">
-          <h2 class="text-lg font-extrabold text-aqua-900">💳 Taxa Única de Cartão (Débito e Crédito)</h2>
-          <p class="text-xs text-slate-500">Calcula automaticamente o valor no cartão a partir do valor em Dinheiro / Pix.</p>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
-          <div class="space-y-1">
-            <label class="text-xs font-bold uppercase text-aqua-800">Taxa Cartão — Débito / Crédito (%)</label>
-            <input id="cfg-card-fee" type="number" step="0.01" min="0" placeholder="Ex.: 4.99" class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900" />
-          </div>
-          <button type="button" onclick="saveFeeSettings()" class="h-10 px-5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition">💾 Salvar Taxa</button>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
-        <div class="border-b border-aqua-100 pb-3">
-          <h2 class="text-lg font-extrabold text-aqua-900">💬 Mensagens Automáticas do WhatsApp (Entregador)</h2>
-        </div>
-        <textarea id="cfg-whatsapp-msg" rows="3" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-sm"></textarea>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="saveWhatsappTemplate()" class="h-10 px-4 rounded-xl bg-emerald-500 text-white text-xs font-bold">💾 Salvar Mensagem</button>
-          <button type="button" onclick="resetWhatsappTemplate()" class="h-10 px-4 rounded-xl bg-aqua-50 border border-aqua-200 text-aqua-900 text-xs font-bold">↺ Restaurar Padrão</button>
-        </div>
-        <div class="border-t border-aqua-100 pt-4 space-y-2">
-          <h3 class="text-sm font-extrabold text-aqua-900">🚀 Mensagem Automática — Iniciar Entrega</h3>
-          <textarea id="cfg-start-delivery-msg" rows="2" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-sm"></textarea>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="saveStartDeliveryTemplate()" class="h-10 px-4 rounded-xl bg-teal-500 text-white text-xs font-bold">💾 Salvar Iniciar Entrega</button>
-            <button type="button" onclick="resetStartDeliveryTemplate()" class="h-10 px-4 rounded-xl bg-aqua-50 border border-aqua-200 text-aqua-900 text-xs font-bold">↺ Restaurar Padrão</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-5">
-        <div class="border-b border-aqua-100 pb-3">
-          <h2 class="text-lg font-extrabold text-aqua-900">🛵 Taxas de Entrega por Bairro</h2>
-        </div>
-        <form onsubmit="addNeighborhoodFee(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-          <div class="sm:col-span-6 space-y-1">
-            <label class="text-xs font-bold uppercase text-aqua-800">Bairro *</label>
-            <input id="nb-new-name" type="text" required placeholder="Ex.: Centro" class="w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
-          </div>
-          <div class="sm:col-span-3 space-y-1">
-            <label class="text-xs font-bold uppercase text-aqua-800">Taxa (R$) *</label>
-            <input id="nb-new-fee" type="number" step="0.01" min="0" required placeholder="0,00" class="w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm font-bold" />
-          </div>
-          <div class="sm:col-span-3">
-            <button type="submit" class="w-full h-10 px-4 rounded-xl bg-aqua-500 text-white text-xs font-bold">➕ Adicionar Bairro</button>
-          </div>
-        </form>
-        <div id="neighborhoods-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-      </div>
-
-      <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-aqua-100 pb-3">
+        <div class="border-b border-aqua-100 pb-3 flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-base shrink-0">💬</div>
           <div>
-            <h2 class="text-lg font-extrabold text-aqua-900">📦 Itens Individuais do Kit</h2>
-            <p class="text-xs text-slate-500">Adicione ou remova os itens que aparecem nas caixas de seleção e no montante da Cozinha.</p>
+            <h2 class="text-base font-extrabold text-aqua-900 leading-tight">Mensagens Automáticas do WhatsApp (Entregador)</h2>
+            <p class="text-[11px] text-slate-500">Use <code class="px-1 py-0.5 rounded bg-aqua-50 border border-aqua-200 text-[10px]">{cliente}</code>, <code class="px-1 py-0.5 rounded bg-aqua-50 border border-aqua-200 text-[10px]">{kit}</code>, <code class="px-1 py-0.5 rounded bg-aqua-50 border border-aqua-200 text-[10px]">{endereco}</code>, <code class="px-1 py-0.5 rounded bg-aqua-50 border border-aqua-200 text-[10px]">{horario}</code>, <code class="px-1 py-0.5 rounded bg-aqua-50 border border-aqua-200 text-[10px]">{dinheiro}</code> e <code class="px-1 py-0.5 rounded bg-aqua-50 border border-aqua-200 text-[10px]">{cartao}</code>.</p>
           </div>
-          <button type="button" onclick="restoreDefaultCatalog()" class="px-3.5 py-2 rounded-xl bg-aqua-50 border border-aqua-200 text-xs font-bold text-aqua-900">↺ Restaurar Padrão</button>
         </div>
-        <form onsubmit="addCatalogItem(event)" class="flex flex-col sm:flex-row gap-2.5">
-          <input id="cat-new-name" type="text" required placeholder="Ex.: Brigadeiro..." class="flex-1 h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
-          <button type="submit" class="h-10 px-5 rounded-xl bg-aqua-500 text-white text-xs font-bold">➕ Cadastrar Item</button>
-        </form>
-        <div id="catalog-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200 space-y-2.5 flex flex-col">
+            <label for="cfg-whatsapp-msg" class="text-xs font-extrabold text-aqua-900">📨 Mensagem Padrão (WhatsApp)</label>
+            <textarea id="cfg-whatsapp-msg" rows="3" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-xs sm:text-sm focus:outline-none focus:border-aqua-500 flex-1"></textarea>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="saveWhatsappTemplate()" class="h-9 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition">💾 Salvar Mensagem</button>
+              <button type="button" onclick="resetWhatsappTemplate()" class="h-9 px-4 rounded-xl bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold transition">↺ Restaurar Padrão</button>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200 space-y-2.5 flex flex-col">
+            <label for="cfg-start-delivery-msg" class="text-xs font-extrabold text-aqua-900">🚀 Mensagem — Iniciar Entrega</label>
+            <textarea id="cfg-start-delivery-msg" rows="3" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-xs sm:text-sm focus:outline-none focus:border-aqua-500 flex-1"></textarea>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="saveStartDeliveryTemplate()" class="h-9 px-4 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold transition">💾 Salvar Iniciar Entrega</button>
+              <button type="button" onclick="resetStartDeliveryTemplate()" class="h-9 px-4 rounded-xl bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold transition">↺ Restaurar Padrão</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Backup & Zona de Perigo -->
+      <div class="bg-white rounded-3xl border border-red-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="border-b border-red-100 pb-3 flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl bg-red-100 text-red-700 flex items-center justify-center text-base shrink-0">⚠️</div>
+          <div>
+            <h2 class="text-base font-extrabold text-red-700 leading-tight">Backup & Limpar Todos os Dados do Site</h2>
+            <p class="text-[11px] text-slate-500">Baixe um backup manual, configure o backup automático semanal ou apague todos os dados salvos.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 p-4 rounded-2xl bg-aqua-50/60 border border-aqua-200 items-end">
+          <div class="lg:col-span-4 space-y-1">
+            <label for="cfg-auto-backup-ger" class="text-[11px] font-bold uppercase text-aqua-800">⏱️ Backup Automático</label>
+            <select id="cfg-auto-backup-ger" onchange="saveAutoBackupSettings(this.value)" class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-bold text-aqua-900">
+              <option value="off">Desativado</option>
+              <option value="daily">1 vez por dia</option>
+              <option value="weekly" selected>1 vez por semana</option>
+            </select>
+          </div>
+          <div class="lg:col-span-4 text-xs text-slate-600 pb-2.5">
+            <strong class="text-aqua-900">Último backup:</strong> <span id="last-backup-label-ger">Nunca realizado</span>
+          </div>
+          <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-2">
+            <button type="button" onclick="exportBackupJson('manual')" class="flex-1 lg:flex-none h-10 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
+              💾 Baixar Backup
+            </button>
+            <button type="button" onclick="requestWipeAllSiteData()" class="flex-1 lg:flex-none h-10 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
+              🗑️ Apagar Tudo
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -620,6 +569,45 @@
     </div>
   </div>
 
+  <!-- Modal: Editar Kit na Cozinha -->
+  <div id="kitchen-edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl border border-aqua-200 shadow-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-aqua-900">✏️ Editar Kit (Cozinha)</h3>
+        <button type="button" onclick="closeKitchenEditModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="saveKitchenEdit(event)" class="space-y-3">
+        <input id="ke-order-id" type="hidden" value="" />
+        <div>
+          <label class="text-xs font-bold uppercase text-aqua-800">Cliente</label>
+          <input id="ke-customer" type="text" readonly class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 bg-aqua-50/50 text-sm font-bold text-aqua-900" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-xs font-bold uppercase text-aqua-800">Data *</label>
+            <input id="ke-date" type="date" required class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="text-xs font-bold uppercase text-aqua-800">Horário *</label>
+            <input id="ke-time" type="time" required class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm font-semibold" />
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-aqua-800">Nome do Kit</label>
+          <input id="ke-kit-name" type="text" placeholder="Ex.: Kit 10 — Salgados Fritos" class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
+        </div>
+        <div>
+          <label class="text-xs font-bold uppercase text-aqua-800">Itens do Kit *</label>
+          <textarea id="ke-items" rows="5" required placeholder="Um item por linha (ex.: 20 Coxinha)" class="mt-1 w-full p-3 rounded-xl border border-aqua-200 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeKitchenEditModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold">Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Modal: Desfazer Entrega -->
   <div id="undo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
     <div class="w-full max-w-sm bg-white rounded-3xl border border-aqua-200 shadow-2xl p-5 space-y-4 text-center">
@@ -712,7 +700,7 @@
     let fees = { card: 4.99 };
     let whatsappTemplate = DEFAULT_WHATSAPP_TEMPLATE;
     let startDeliveryTemplate = START_DELIVERY_TEMPLATE;
-    let backupConfig = { frequency: 'off', lastBackupAt: 0 };
+    let backupConfig = { frequency: 'weekly', lastBackupAt: 0 };
     let selectedItemsMap = {}, selectedCakes = [];
     let calViewYear = new Date().getFullYear(), calViewMonth = new Date().getMonth();
     let pendingUndoOrderId = null, pendingDeleteAction = null, toastTimer = null;
@@ -833,8 +821,20 @@
     function saveNeighborhoods() { try { localStorage.setItem(NEIGHBORHOODS_STORAGE_KEY, JSON.stringify(neighborhoods)); } catch (e) {} if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'neighborhoods', { list: neighborhoods }); }
 
     function loadBackupConfig() {
-      try { const r = JSON.parse(localStorage.getItem(BACKUP_CFG_KEY) || 'null'); if (r) { backupConfig.frequency = r.frequency || 'off'; backupConfig.lastBackupAt = Number(r.lastBackupAt) || 0; } } catch (e) {}
+      try { const r = JSON.parse(localStorage.getItem(BACKUP_CFG_KEY) || 'null'); if (r) { backupConfig.frequency = r.frequency || 'weekly'; backupConfig.lastBackupAt = Number(r.lastBackupAt) || 0; } } catch (e) {}
       updateBackupUI();
+    }
+    function saveAutoBackupSettings(val) {
+      backupConfig.frequency = val || document.getElementById('cfg-auto-backup')?.value || document.getElementById('cfg-auto-backup-ger')?.value || 'weekly';
+      try { localStorage.setItem(BACKUP_CFG_KEY, JSON.stringify(backupConfig)); } catch (e) {}
+      updateBackupUI(); checkAutoBackupDue(); showToast('Backup automático salvo!');
+    }
+    function updateBackupUI() {
+      const s = document.getElementById('cfg-auto-backup'); if (s) s.value = backupConfig.frequency;
+      const sg = document.getElementById('cfg-auto-backup-ger'); if (sg) sg.value = backupConfig.frequency;
+      const txt = backupConfig.lastBackupAt ? new Date(backupConfig.lastBackupAt).toLocaleString('pt-BR') : 'Nunca realizado';
+      const l = document.getElementById('last-backup-label'); if (l) l.textContent = txt;
+      const lg = document.getElementById('last-backup-label-ger'); if (lg) lg.textContent = txt;
     }
     function saveAutoBackupSettings() {
       backupConfig.frequency = document.getElementById('cfg-auto-backup').value;
@@ -987,6 +987,36 @@
       const p = presets.find(x => x.id === id);
       openDeleteConfirmModal('Remover Kit Pré-Montado?', `Remover "${p ? p.name : 'este kit'}"?`, () => { presets = presets.filter(x => x.id !== id); savePresets(); renderPresets(); showToast('Kit removido!'); });
     }
+    function requestWipeAllSiteData() {
+      openDeleteConfirmModal(
+        'Apagar Tudo do Site?',
+        'Isso vai apagar todos os agendamentos, bairros, kits, catálogo e configurações salvas. Essa ação não pode ser desfeita!',
+        () => {
+          orders = []; presets = []; catalog = []; neighborhoods = [];
+          fees = { card: 4.99 };
+          whatsappTemplate = DEFAULT_WHATSAPP_TEMPLATE;
+          startDeliveryTemplate = START_DELIVERY_TEMPLATE;
+          backupConfig = { frequency: 'off', lastBackupAt: 0 };
+          [STORAGE_KEY, PRESETS_STORAGE_KEY, CATALOG_STORAGE_KEY, FEES_STORAGE_KEY, NEIGHBORHOODS_STORAGE_KEY, WHATSAPP_TEMPLATE_KEY, START_DELIVERY_TEMPLATE_KEY, BACKUP_CFG_KEY].forEach(k => {
+            try { localStorage.removeItem(k); } catch (e) {}
+          });
+          if (window._cloudSaveDoc) {
+            window._cloudSaveDoc('data', 'orders', { list: [] });
+            window._cloudSaveDoc('data', 'presets', { list: [] });
+            window._cloudSaveDoc('data', 'catalog', { list: [] });
+            window._cloudSaveDoc('data', 'neighborhoods', { list: [] });
+            window._cloudSaveDoc('settings', 'fees', fees);
+            window._cloudSaveDoc('settings', 'whatsapp', { template: whatsappTemplate });
+            window._cloudSaveDoc('settings', 'start_delivery_whatsapp', { template: startDeliveryTemplate });
+          }
+          clearItemSelections(); updateFeeLabels(); updateCardPricePreview(); updateBackupUI();
+          const waEl = document.getElementById('cfg-whatsapp-msg'); if (waEl) waEl.value = whatsappTemplate;
+          const sdEl = document.getElementById('cfg-start-delivery-msg'); if (sdEl) sdEl.value = startDeliveryTemplate;
+          renderPresets(); renderCatalog(); renderNeighborhoods(); renderCalendar(); renderTimeSlots(); renderAll();
+          showToast('Todos os dados do site foram apagados!');
+        }
+      );
+    }
     function openEditSelectedPresetModal() {
       const p = presets.find(x => x.id === document.getElementById('preset-option-select').value); if (!p) return;
       const parts = String(p.name||'').split('—');
@@ -1063,7 +1093,8 @@
         type, address: type==='Entrega'?document.getElementById('f-address').value.trim():'', neighborhood: type==='Entrega'?document.getElementById('f-neighborhood').value.trim():'',
         complement: type==='Entrega'?document.getElementById('f-complement').value.trim():'', reference: type==='Entrega'?document.getElementById('f-reference').value.trim():'',
         deliveryFee: type==='Entrega'?(Math.max(0,parseFloat(document.getElementById('f-delivery-fee').value)||0)):0,
-        kitName: document.getElementById('f-kit-name').value.trim(), items: document.getElementById('f-items').value.trim(), notes: document.getElementById('f-notes').value.trim(),
+        kitName: (document.getElementById('f-kit-name')?.value || 'Kit').trim(), items: document.getElementById('f-items').value.trim(),
+        notes: (document.getElementById('f-delivery-notes')?.value || '').trim(),
         price: base, priceCard: isNaN(rawCard)?calcWithFee(base, fees.card):rawCard,
         date: document.getElementById('f-date').value, time: document.getElementById('f-time').value,
         kitchenStatus: 'Pendente', deliveryStatus: type==='Entrega'?'Aguardando Saída':'Retirada'
@@ -1099,12 +1130,61 @@
       return totals;
     }
     function setKitchenStatus(id, st) { const o = orders.find(x => x.id === id); if (o) { o.kitchenStatus = st; saveOrders(); renderAll(); } }
+    function openKitchenEditModal(id) {
+      const o = orders.find(x => x.id === id); if (!o) return;
+      document.getElementById('ke-order-id').value = o.id;
+      document.getElementById('ke-customer').value = o.customer || '';
+      document.getElementById('ke-date').value = o.date || '';
+      document.getElementById('ke-time').value = o.time || '';
+      document.getElementById('ke-kit-name').value = o.kitName || '';
+      document.getElementById('ke-items').value = o.items || '';
+      const m = document.getElementById('kitchen-edit-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeKitchenEditModal() {
+      const m = document.getElementById('kitchen-edit-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function saveKitchenEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById('ke-order-id').value;
+      const o = orders.find(x => x.id === id); if (!o) return;
+      o.date = document.getElementById('ke-date').value;
+      o.time = document.getElementById('ke-time').value;
+      o.kitName = document.getElementById('ke-kit-name').value.trim() || 'Kit';
+      o.items = document.getElementById('ke-items').value.trim();
+      saveOrders(); renderCalendar(); renderTimeSlots(); renderAll(); closeKitchenEditModal();
+      showToast('Kit da cozinha atualizado!');
+    }
     function renderKitchen() {
       const fDate = document.getElementById('k-filter-date').value, fSt = document.getElementById('k-filter-status').value;
       const list = orders.filter(o => (!fDate || o.date === fDate) && (fSt === 'Todos' || o.kitchenStatus === fSt));
       const totals = parseItemsTotals(list);
       document.getElementById('kitchen-totals').innerHTML = Object.entries(totals).map(([n,q]) => `<div class="px-3 py-2 rounded-xl bg-aqua-50 border border-aqua-200 flex justify-between text-xs"><span class="truncate">${n}</span><strong>${q}</strong></div>`).join('') || '<div class="col-span-full text-xs text-slate-400">Sem itens.</div>';
-      document.getElementById('kitchen-list').innerHTML = list.map(o => `<div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3"><div class="flex justify-between"><div><h3 class="text-sm font-extrabold text-aqua-900">${o.customer}</h3><div class="text-xs font-bold text-aqua-700">${formatDateBR(o.date)} às ${o.time}</div></div><span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-aqua-100">${o.kitchenStatus}</span></div><div class="p-3 rounded-2xl bg-aqua-50/60 border border-aqua-200 text-xs whitespace-pre-line"><strong>${o.kitName}</strong>\n${o.items}${o.notes?'\nObs.: '+o.notes:''}</div><div class="flex gap-1.5"><button onclick="setKitchenStatus('${o.id}','Pendente')" class="flex-1 py-1.5 rounded-xl text-[11px] font-bold border">Pendente</button><button onclick="setKitchenStatus('${o.id}','Em Produção')" class="flex-1 py-1.5 rounded-xl text-[11px] font-bold border">Produção</button><button onclick="setKitchenStatus('${o.id}','Pronto')" class="flex-1 py-1.5 rounded-xl text-[11px] font-bold border">Pronto</button></div></div>`).join('');
+      document.getElementById('kitchen-list').innerHTML = list.map(o => `<div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3"><div class="flex justify-between items-start gap-2"><div><h3 class="text-sm font-extrabold text-aqua-900">${o.customer}</h3><div class="text-xs font-bold text-aqua-700">${formatDateBR(o.date)} às ${o.time}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="openKitchenEditModal('${o.id}')" class="no-print px-2.5 py-1 rounded-full text-[10px] font-bold bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 transition">✏️ Editar</button><span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-aqua-100">${o.kitchenStatus}</span></div></div><div class="p-3 rounded-2xl bg-aqua-50/60 border border-aqua-200 text-xs whitespace-pre-line"><strong>${o.kitName}</strong>\n${o.items}</div><div class="flex gap-1.5"><button onclick="setKitchenStatus('${o.id}','Pendente')" class="flex-1 py-1.5 rounded-xl text-[11px] font-bold border">Pendente</button><button onclick="setKitchenStatus('${o.id}','Em Produção')" class="flex-1 py-1.5 rounded-xl text-[11px] font-bold border">Produção</button><button onclick="setKitchenStatus('${o.id}','Pronto')" class="flex-1 py-1.5 rounded-xl text-[11px] font-bold border">Pronto</button></div></div>`).join('');
+    }
+    function closeKitchenEditModal() {
+      const m = document.getElementById('kitchen-edit-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function saveKitchenEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById('ke-order-id').value;
+      const o = orders.find(x => x.id === id); if (!o) return;
+      o.date = document.getElementById('ke-date').value;
+      o.time = document.getElementById('ke-time').value;
+      o.kitName = document.getElementById('ke-kit-name').value.trim() || 'Kit';
+      o.items = document.getElementById('ke-items').value.trim();
+      o.notes = document.getElementById('ke-notes').value.trim();
+      saveOrders(); renderCalendar(); renderTimeSlots(); renderAll(); closeKitchenEditModal();
+      showToast('Kit da cozinha atualizado!');
+    }
+    function renderKitchen() {
+      const fDate = document.getElementById('k-filter-date').value, fSt = document.getElementById('k-filter-status').value;
+      const list = orders.filter(o => (!fDate || o.date === fDate) && (fSt === 'Todos' || o.kitchenStatus === fSt));
+      const totals = parseItemsTotals(list.filter(o => o.kitchenStatus !== 'Cancelado'));
+      document.getElementById('kitchen-totals').innerHTML = Object.entries(totals).map(([n,q]) => `<div class="px-3 py-2 rounded-xl bg-aqua-50 border border-aqua-200 flex justify-between text-xs"><span class="truncate">${n}</span><strong>${q}</strong></div>`).join('') || '<div class="col-span-full text-xs text-slate-400">Sem itens.</div>';
+      document.getElementById('kitchen-list').innerHTML = list.map(o => {
+        const isCanceled = o.kitchenStatus === 'Cancelado';
+        return `<div class="bg-white rounded-3xl border ${isCanceled ? 'border-red-300' : 'border-aqua-200'} shadow-sm p-5 space-y-3"><div class="flex justify-between items-start gap-2"><div><h3 class="text-sm font-extrabold ${isCanceled ? 'text-red-700 line-through' : 'text-aqua-900'}">${o.customer}</h3><div class="text-xs font-bold ${isCanceled ? 'text-red-500' : 'text-aqua-700'}">${formatDateBR(o.date)} às ${o.time}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="openKitchenEditModal('${o.id}')" class="no-print px-2.5 py-1 rounded-full text-[10px] font-bold bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 transition">✏️ Editar</button><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${isCanceled ? 'bg-red-100 text-red-700' : 'bg-aqua-100'}">${o.kitchenStatus}</span></div></div><div class="p-3 rounded-2xl ${isCanceled ? 'bg-red-50/50 border-red-200' : 'bg-aqua-50/60 border-aqua-200'} border text-xs whitespace-pre-line"><strong>${o.kitName}</strong>\n${o.items}</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"><button onclick="setKitchenStatus('${o.id}','Pendente')" class="py-1.5 rounded-xl text-[11px] font-bold border ${o.kitchenStatus==='Pendente'?'bg-aqua-100 border-aqua-400 text-aqua-900':'bg-white border-aqua-200'}">Pendente</button><button onclick="setKitchenStatus('${o.id}','Em Produção')" class="py-1.5 rounded-xl text-[11px] font-bold border ${o.kitchenStatus==='Em Produção'?'bg-amber-100 border-amber-400 text-amber-900':'bg-white border-aqua-200'}">Produção</button><button onclick="setKitchenStatus('${o.id}','Pronto')" class="py-1.5 rounded-xl text-[11px] font-bold border ${o.kitchenStatus==='Pronto'?'bg-emerald-100 border-emerald-400 text-emerald-900':'bg-white border-aqua-200'}">Pronto</button><button onclick="setKitchenStatus('${o.id}','Cancelado')" class="py-1.5 rounded-xl text-[11px] font-bold border ${isCanceled?'bg-red-600 border-red-600 text-white':'bg-red-50 hover:bg-red-100 border-red-200 text-red-700'}">Cancelado</button></div></div>`;
+      }).join('');
     }
     function printKitchenFull() { window.print(); }
     function printKitchenSalgados() { window.print(); }
@@ -1120,9 +1200,58 @@
       const fSt = document.getElementById('d-filter-status').value;
       const list = orders.filter(o => o.type==='Entrega' && (!fDate||o.date===fDate) && (fSt==='Todos'||o.deliveryStatus===fSt) && (!fAddr||`${o.address} ${o.neighborhood}`.toLowerCase().includes(fAddr)));
       document.getElementById('delivery-list').innerHTML = list.map(o => {
-        const isDel = o.deliveryStatus === 'Entregue'; const pr = getOrderPrices(o);
+        const isDel = o.deliveryStatus === 'Entregue';
+        const isCanceled = o.kitchenStatus === 'Cancelado';
+        const pr = getOrderPrices(o);
         const addr = `${o.address}${o.neighborhood?', '+o.neighborhood:''}`;
-        return `<div class="bg-white rounded-3xl border ${isDel?'border-emerald-300':'border-aqua-200'} shadow-sm p-5 space-y-3"><div class="flex justify-between"><div><h3 class="text-sm font-extrabold">${o.customer} • ${o.phone}</h3><div class="text-xs text-aqua-700">${formatDateBR(o.date)}</div></div>${isDel?'<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">✅ Entregue</span>':''}</div><div class="p-3 rounded-2xl bg-aqua-50/60 border border-aqua-200 text-xs space-y-1"><div><strong>Endereço:</strong> ${addr}</div><div><strong>Pedido:</strong> ${o.kitName}</div><div class="font-bold text-emerald-800">💵 ${formatMoney(pr.cash)} • <span class="text-indigo-800">💳 ${formatMoney(pr.card)}</span></div></div><div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-aqua-100"><span class="px-2.5 py-1 rounded-xl bg-aqua-100 text-xs font-extrabold">⏰ ${o.time}</span><div class="flex flex-col items-end gap-1.5">${isDel?`<button onclick="requestUndoDelivery('${o.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">↩ Desfazer</button>`:`<div class="flex gap-1.5"><a href="${buildStartDeliveryWhatsappUrl(o)}" onclick="return handleWhatsappClick(event,'${o.id}','start')" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-teal-500 text-white text-[11px] font-bold">🚀 Iniciar Entrega</a><a href="${buildWhatsappUrl(o)}" onclick="return handleWhatsappClick(event,'${o.id}','normal')" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">💬 WhatsApp</a></div><div class="flex gap-1.5"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 text-[11px] font-bold">📍 Maps</a><a href="https://waze.com/ul?q=${encodeURIComponent(addr)}&navigate=yes" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-[11px] font-bold">🧭 Waze</a><button onclick="markOrderDelivered('${o.id}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 text-white text-[11px] font-bold">✅ Entregue</button></div>`}</div></div></div>`;
+        return `
+        <div class="bg-white rounded-3xl border ${isCanceled?'border-red-300 opacity-85':(isDel?'border-emerald-300':'border-aqua-200')} shadow-sm overflow-hidden flex flex-col">
+          <div class="p-4 pb-3 flex items-start justify-between gap-2 border-b ${isCanceled?'border-red-100':'border-aqua-100'}">
+            <div class="min-w-0">
+              <h3 class="text-sm font-extrabold ${isCanceled?'text-red-700 line-through':'text-aqua-900'} truncate">${o.customer}</h3>
+              <div class="text-[11px] font-semibold text-slate-500 mt-0.5">${o.phone}</div>
+            </div>
+            <div class="text-right shrink-0 space-y-1">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full ${isCanceled?'bg-red-100 text-red-700':'bg-aqua-100 text-aqua-900'} text-[11px] font-extrabold">${isCanceled?'🚫 Cancelado':`⏰ ${o.time}`}</span>
+              <div class="text-[10px] font-bold ${isCanceled?'text-red-500':'text-aqua-700'}">${formatDateBR(o.date)}</div>
+            </div>
+          </div>
+
+          <div class="p-4 space-y-3 flex-1">
+            <div class="space-y-1.5 text-xs text-slate-700">
+              <div class="flex items-start gap-1.5"><span class="shrink-0">📍</span><span><strong>${addr}</strong>${o.complement?` • ${o.complement}`:''}${o.reference?` <span class="text-slate-500">(${o.reference})</span>`:''}</span></div>
+              ${o.notes ? `<div class="mt-1.5 p-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-semibold flex items-start gap-1.5"><span class="shrink-0">⚠️</span><span><strong>Obs.:</strong> ${o.notes}</span></div>` : ''}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div class="px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold text-center">💵 ${formatMoney(pr.cash)}</div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-[11px] font-bold text-center">💳 ${formatMoney(pr.card)}</div>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 pt-2 border-t ${isCanceled?'border-red-100 bg-red-50/70':'border-aqua-100 bg-aqua-50/40'}">
+            ${isCanceled
+              ? `<div class="py-2.5 px-3 rounded-xl bg-red-100 border border-red-200 text-red-800 text-xs font-extrabold text-center">
+                  🚫 Pedido Cancelado na Cozinha — Entrega Bloqueada
+                </div>`
+              : (isDel
+              ? `<div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold">✅ Entregue</span>
+                  <button onclick="requestUndoDelivery('${o.id}')" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">↩ Desfazer</button>
+                </div>`
+              : `<div class="space-y-2">
+                  <div class="grid grid-cols-2 gap-2">
+                    <a href="${buildStartDeliveryWhatsappUrl(o)}" onclick="return handleWhatsappClick(event,'${o.id}','start')" target="_blank" class="py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold text-center transition">🚀 Iniciar Entrega</a>
+                    <a href="${buildWhatsappUrl(o)}" onclick="return handleWhatsappClick(event,'${o.id}','normal')" target="_blank" class="py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold text-center transition">💬 WhatsApp</a>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2">
+                    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}" target="_blank" class="py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-[11px] font-bold text-center transition">📍 Maps</a>
+                    <a href="https://waze.com/ul?q=${encodeURIComponent(addr)}&navigate=yes" target="_blank" class="py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-[11px] font-bold text-center transition">🧭 Waze</a>
+                    <button onclick="markOrderDelivered('${o.id}')" class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-bold text-center transition">✅ Entregue</button>
+                  </div>
+                </div>`)}
+          </div>
+        </div>`;
       }).join('') || '<div class="col-span-full bg-white rounded-3xl border border-aqua-200 p-8 text-center text-xs text-slate-400">Nenhuma entrega.</div>';
     }
 
@@ -1188,7 +1317,9 @@
     function switchTab(tab) {
       ['pedidos','cozinha','entregador','gerenciar','estatisticas'].forEach(t => {
         document.getElementById('view-'+t).classList.toggle('hidden', t!==tab);
-        document.getElementById('tab-'+t).className = t===tab ? 'px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-aqua-500 text-white shadow-sm' : 'px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition text-aqua-800 hover:bg-aqua-100';
+        document.getElementById('tab-'+t).className = t===tab
+          ? 'px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition bg-aqua-500 text-aqua-950 shadow-sm'
+          : 'px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition bg-[#124540] text-aqua-100 hover:bg-[#1a5c55]';
       });
       renderAll();
     }
@@ -1302,9 +1433,9 @@
 
         if (!user || user.isAnonymous) {
           window._cloudSaveDoc = null;
+          if (authGateEl) authGateEl.classList.remove('hidden');
           if (appMainEl) appMainEl.classList.add('hidden');
           if (headerNavEl) { headerNavEl.classList.add('hidden'); headerNavEl.classList.remove('flex'); }
-          if (authGateEl) authGateEl.classList.remove('hidden');
           if (logoutBtnEl) logoutBtnEl.classList.add('hidden');
           setStatus('● Login Necessário', 'bg-amber-50 border-amber-200 text-amber-800');
           return;
