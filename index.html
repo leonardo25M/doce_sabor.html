@@ -607,47 +607,56 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 print-area">
-        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
-          <div class="text-[11px] font-bold uppercase text-aqua-700">🎯 Ticket Médio (Dinheiro/Pix)</div>
-          <div id="stat-avg-ticket" class="text-xl font-extrabold text-aqua-900 mt-1">R$ 0,00</div>
-          <div id="stat-month-compare" class="text-[11px] text-slate-500 mt-1">Selecione um mês para comparar</div>
-        </div>
-        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
-          <div class="text-[11px] font-bold uppercase text-aqua-700">👩‍🍳 Status da Cozinha</div>
-          <div id="stat-kitchen-breakdown" class="text-xs font-bold text-slate-800 mt-1.5">0 pendentes • 0 produção • 0 prontos</div>
-        </div>
-        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
-          <div class="text-[11px] font-bold uppercase text-aqua-700">🛵 Status das Entregas</div>
-          <div id="stat-delivery-breakdown" class="text-xs font-bold text-slate-800 mt-1.5">0 entregues • 0 aguardando</div>
+      <div class="grid grid-cols-1 gap-4 print-area">
+        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase text-aqua-700">🎯 Ticket Médio (Dinheiro/Pix)</div>
+            <div id="stat-month-compare" class="text-xs text-slate-500 mt-0.5">Selecione um mês para comparar</div>
+          </div>
+          <div id="stat-avg-ticket" class="text-2xl font-extrabold text-aqua-900">R$ 0,00</div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 print-area">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 print-area items-start">
         <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
-          <h3 class="text-sm font-extrabold text-aqua-900">🎂 Valor e Quantidade por Kit</h3>
-          <div id="stat-kits-table" class="space-y-2 text-xs"></div>
+          <div class="border-b border-aqua-100 pb-2.5 flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-aqua-900">🎂 Valor e Quantidade por Kit</h3>
+            <span class="text-[10px] font-bold uppercase text-slate-400">Resumo</span>
+          </div>
+          <div id="stat-kits-table" class="space-y-2.5 text-xs"></div>
         </div>
         <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
-          <h3 class="text-sm font-extrabold text-aqua-900">🍤 Quanto Salgado / Item Saiu</h3>
-          <div id="stat-salgados-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+          <div class="border-b border-aqua-100 pb-2.5 flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-aqua-900">🍤 Quanto Salgado / Item Saiu</h3>
+            <span class="text-[10px] font-bold uppercase text-slate-400">Produção</span>
+          </div>
+          <div id="stat-salgados-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 print-area">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 print-area items-start">
         <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
-          <h3 class="text-sm font-extrabold text-aqua-900">🗓️ Resumo por Mês</h3>
-          <div id="stat-months-table" class="space-y-2 text-xs"></div>
+          <div class="border-b border-aqua-100 pb-2.5 flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-aqua-900">🗓️ Resumo por Mês</h3>
+            <span class="text-[10px] font-bold uppercase text-slate-400">Histórico</span>
+          </div>
+          <div id="stat-months-table" class="space-y-2.5 text-xs"></div>
         </div>
         <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
-          <h3 class="text-sm font-extrabold text-aqua-900">📍 Bairros Mais Atendidos</h3>
-          <div id="stat-neighborhoods-table" class="space-y-2 text-xs"></div>
+          <div class="border-b border-aqua-100 pb-2.5 flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-aqua-900">📍 Bairros Mais Atendidos</h3>
+            <span class="text-[10px] font-bold uppercase text-slate-400">Entregas</span>
+          </div>
+          <div id="stat-neighborhoods-table" class="space-y-2.5 text-xs"></div>
         </div>
       </div>
 
       <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3 print-area">
-        <h3 class="text-sm font-extrabold text-aqua-900">🧾 Relatório Completo de Agendamentos</h3>
-        <div id="stat-full-report" class="space-y-2 text-xs"></div>
+        <div class="border-b border-aqua-100 pb-2.5 flex items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-aqua-900">🧾 Relatório Completo de Agendamentos</h3>
+          <span class="text-[10px] font-bold uppercase text-slate-400">Detalhado</span>
+        </div>
+        <div id="stat-full-report" class="space-y-2.5 text-xs"></div>
       </div>
     </section>
   </main>
@@ -1714,7 +1723,7 @@
           ? `<div class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 z-10 flex justify-center px-3"><span class="w-full text-center py-2 px-4 rounded-xl bg-emerald-600 text-white text-sm font-extrabold uppercase tracking-wider shadow-lg border-2 border-white">✅ KIT ENTREGUE</span></div>`
           : '';
         const cancelBtn = isDelivered && !isCanceled
-          ? `<button type="button" disabled class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider border bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed">🔒 Cancelado (Bloqueado — Entregue)</button>`
+          ? ''
           : `<button type="button" onclick="setKitchenStatus('${o.id}','Cancelado')" class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider border transition ${isCanceled ? 'bg-red-600 hover:bg-red-700 border-red-600 text-white shadow-sm' : 'bg-red-50 hover:bg-red-100 border-red-200 text-red-700'}">${isCanceled ? '↩️ Cancelado (Clique para voltar o kit)' : '⛔ Cancelado'}</button>`;
         const timesInline = (o.fryTime || o.leaveTime)
           ? `<div class="grid grid-cols-2 gap-2 pt-0.5 ${isDelivered && !isCanceled ? 'opacity-60' : ''}">
@@ -1722,7 +1731,7 @@
               ${o.leaveTime ? `<div class="px-2.5 py-2 rounded-xl bg-sky-50/70 border border-sky-200 text-xs font-bold text-sky-900">🛵 Sair: <span class="font-extrabold text-sky-950">${o.leaveTime}</span></div>` : ''}
             </div>`
           : '';
-        return `<div class="relative rounded-3xl border ${cardStyle} shadow-sm p-5 space-y-3 overflow-hidden">${deliveredBanner}<div class="flex justify-between items-start gap-2"><div><h3 class="text-sm font-extrabold ${isCanceled ? 'text-red-700 line-through' : isDelivered ? 'text-emerald-900' : 'text-aqua-900'}">${o.customer}</h3><div class="text-xs font-bold ${isCanceled ? 'text-red-500' : isDelivered ? 'text-emerald-700' : 'text-aqua-700'}">${formatDateBR(o.date)} às ${o.time}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="openKitchenEditModal('${o.id}')" class="no-print px-2.5 py-1 rounded-full text-[10px] font-bold bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 transition">✏️ Editar</button><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${isCanceled ? 'bg-red-100 text-red-700' : isDelivered ? 'bg-emerald-600 text-white' : 'bg-aqua-100'}">${isDelivered && !isCanceled ? 'Produto Entregue' : o.kitchenStatus}</span></div></div><div class="p-3 rounded-2xl ${boxStyle} border text-xs whitespace-pre-line ${isDelivered && !isCanceled ? 'opacity-60' : ''}"><strong>${o.kitName}</strong>\n${o.items}</div>${timesInline}<div class="no-print pt-1">${cancelBtn}</div></div>`;
+        return `<div class="relative rounded-3xl border ${cardStyle} shadow-sm p-5 space-y-3 overflow-hidden">${deliveredBanner}<div class="flex justify-between items-start gap-2"><div><h3 class="text-sm font-extrabold ${isCanceled ? 'text-red-700 line-through' : isDelivered ? 'text-emerald-900' : 'text-aqua-900'}">${o.customer}</h3><div class="text-xs font-bold ${isCanceled ? 'text-red-500' : isDelivered ? 'text-emerald-700' : 'text-aqua-700'}">${formatDateBR(o.date)} às ${o.time}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="openKitchenEditModal('${o.id}')" class="no-print px-2.5 py-1 rounded-full text-[10px] font-bold bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 transition">✏️ Editar</button><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${isCanceled ? 'bg-red-100 text-red-700' : isDelivered ? 'bg-emerald-600 text-white' : 'bg-aqua-100'}">${isDelivered && !isCanceled ? 'Produto Entregue' : o.kitchenStatus}</span></div></div><div class="p-3 rounded-2xl ${boxStyle} border text-xs whitespace-pre-line ${isDelivered && !isCanceled ? 'opacity-60' : ''}"><strong>${o.kitName}</strong>\n${o.items}</div>${timesInline}${cancelBtn ? `<div class="no-print pt-1">${cancelBtn}</div>` : ''}</div>`;
       }).join('') : `<div class="col-span-full text-xs text-slate-400 text-center py-8 bg-white rounded-3xl border border-aqua-200">${kitchenViewTab === 'entregues' ? 'Nenhum kit entregue neste filtro.' : 'Nenhum kit pendente neste filtro.'}</div>`;
     }
     function toggleKitchenTotals() {
