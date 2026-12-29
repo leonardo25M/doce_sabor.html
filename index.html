@@ -187,8 +187,8 @@
 
         <div id="address-fields" class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-2xl bg-aqua-50/50 border border-aqua-200">
           <div class="space-y-1 sm:col-span-2">
-            <label class="text-xs font-bold uppercase text-aqua-800">Endereço Completo *</label>
-            <input id="f-address" type="text" placeholder="Rua, número..."
+            <label class="text-xs font-bold uppercase text-aqua-800">Endereço Completo * (Rua, Número e CEP opcional)</label>
+            <input id="f-address" type="text" placeholder="Rua, número e CEP (opcional)..."
               class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
           </div>
           <div class="space-y-1">
@@ -202,6 +202,28 @@
               </select>
             </div>
           </div>
+          <div class="space-y-2 sm:col-span-3 pt-1 border-t border-aqua-200/70">
+            <label for="f-location-link" class="text-xs font-bold uppercase text-aqua-800">📍 Localização do WhatsApp (opcional)</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="f-location-link" type="text" placeholder="Cole o link do Maps / WhatsApp ou coordenadas (ex.: -23.542, -46.311)" oninput="updateMapPreview(false)"
+                class="flex-1 h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+              <button type="button" onclick="updateMapPreview(true)"
+                class="h-10 px-4 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold whitespace-nowrap shrink-0 transition">
+                🗺️ Ver no Mapa
+              </button>
+            </div>
+            <div id="map-preview-box" class="hidden space-y-1.5 pt-1">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span id="map-preview-label" class="font-bold text-aqua-900 truncate"></span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <a id="map-preview-ext" href="#" target="_blank" rel="noopener" class="font-bold text-sky-700 hover:underline">Abrir no Maps ↗</a>
+                  <button type="button" onclick="closeMapPreview()" class="font-bold text-slate-500 hover:text-slate-800">Fechar &times;</button>
+                </div>
+              </div>
+              <iframe id="map-preview-iframe" title="Pré-visualização do Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                class="w-full h-56 rounded-2xl border border-aqua-200 bg-white"></iframe>
+            </div>
+          </div>
           <div class="space-y-1">
             <label class="text-xs font-bold uppercase text-aqua-800">Complemento (Ap, Bloco)</label>
             <input id="f-complement" type="text" placeholder="Ex.: Ap 42, Bloco B"
@@ -212,61 +234,10 @@
             <input id="f-reference" type="text" placeholder="Opcional"
               class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
           </div>
-          <div class="space-y-1">
-            <label class="text-xs font-bold uppercase text-aqua-800">🛵 Taxa de Entrega (R$)</label>
-            <input id="f-delivery-fee" type="number" step="0.01" min="0" placeholder="0,00"
-              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
-          </div>
           <div class="space-y-1 sm:col-span-3">
             <label for="f-delivery-notes" class="text-xs font-bold uppercase text-aqua-800">📝 Observação para o Entregador (opcional)</label>
             <input id="f-delivery-notes" type="text" placeholder="Ex.: Interfone não funciona, deixar na portaria, ligar ao chegar..."
               class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
-          </div>
-        </div>
-
-        <div class="space-y-2 p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200">
-          <label for="f-items" class="text-xs font-bold uppercase text-aqua-900">📋 Resumo do que vai no Kit (cole aqui o texto do kit — soma automático na Cozinha) *</label>
-          <textarea id="f-items" rows="5" required placeholder="Cole aqui a lista do kit (um item por linha). Exemplo:&#10;50 Coxinha&#10;25 Bolinha de queijo&#10;1 Bolo 2kg" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500"></textarea>
-          <p class="text-[11px] text-slate-500">Dica: coloque a quantidade antes do nome do item (ex.: <strong>50 Coxinha</strong> ou <strong>2x Bolo 1kg</strong>) para a Cozinha somar corretamente.</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-aqua-50/50 border border-aqua-200">
-          <div class="space-y-1">
-            <label class="text-xs font-bold uppercase text-aqua-800">💵 Valor Dinheiro / Pix (R$) *</label>
-            <input id="f-price" type="number" step="0.01" min="0" required placeholder="0,00" oninput="updateCardPricePreview()"
-              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
-          </div>
-          <div class="space-y-1">
-            <label class="text-xs font-bold uppercase text-aqua-800">💳 Valor no Cartão — Débito / Crédito (R$) <span id="lbl-card-fee" class="text-[10px] font-semibold text-slate-500"></span></label>
-            <input id="f-price-card" type="number" step="0.01" min="0" placeholder="Calculado automaticamente"
-              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-slate-800 focus:outline-none focus:border-aqua-500" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase text-aqua-900">📅 Data do Agendamento</span>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-lg bg-white border border-aqua-200 font-bold text-aqua-800 hover:bg-aqua-100">&lt;</button>
-                <span id="cal-month-label" class="text-xs font-extrabold text-aqua-900 min-w-[110px] text-center"></span>
-                <button type="button" onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-lg bg-white border border-aqua-200 font-bold text-aqua-800 hover:bg-aqua-100">&gt;</button>
-              </div>
-            </div>
-            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-aqua-700">
-              <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
-            </div>
-            <div id="calendar-grid" class="grid grid-cols-7 gap-1"></div>
-            <input id="f-date" type="hidden" required />
-          </div>
-
-          <div class="p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200 space-y-3">
-            <span class="text-xs font-bold uppercase text-aqua-900 block">⏰ Horário</span>
-            <div id="time-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
-            <div class="flex items-center gap-2 pt-2 border-t border-aqua-200/70">
-              <label class="text-xs font-semibold text-slate-600">Outro horário:</label>
-              <input id="f-time" type="time" required oninput="onManualTimeChange(this.value)" class="h-9 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900" />
-            </div>
           </div>
         </div>
 
@@ -375,6 +346,21 @@
         </div>
         <button type="button" onclick="window.print()" class="h-10 px-4 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold">🖨️ Imprimir Entregas</button>
       </div>
+
+      <!-- Seletor: Entregas Pendentes vs Entregas Feitas -->
+      <div class="no-print grid grid-cols-2 gap-3">
+        <button id="d-tab-pendentes" type="button" onclick="setDeliveryViewTab('pendentes')"
+          class="h-11 px-4 rounded-2xl border text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-aqua-500 text-white border-aqua-600 shadow-sm">
+          <span>⏳ Entregas Pendentes</span>
+          <span id="d-count-pendentes" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/20">0</span>
+        </button>
+        <button id="d-tab-entregues" type="button" onclick="setDeliveryViewTab('entregues')"
+          class="h-11 px-4 rounded-2xl border text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-emerald-800 border-emerald-200">
+          <span>✅ Entregas Feitas</span>
+          <span id="d-count-entregues" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">0</span>
+        </button>
+      </div>
+
       <div id="delivery-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
     </section>
 
@@ -405,18 +391,14 @@
           <div class="border-b border-aqua-100 pb-3 flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-2xl bg-aqua-100 text-aqua-800 flex items-center justify-center text-base shrink-0">🛵</div>
             <div>
-              <h2 class="text-base font-extrabold text-aqua-900 leading-tight">Taxas de Entrega por Bairro</h2>
-              <p class="text-[11px] text-slate-500">Preenche a taxa automaticamente ao selecionar o bairro.</p>
+              <h2 class="text-base font-extrabold text-aqua-900 leading-tight">Bairros Salvos</h2>
+              <p class="text-[11px] text-slate-500">Salve bairros frequentes para preencher o endereço mais rápido.</p>
             </div>
           </div>
           <form onsubmit="addNeighborhoodFee(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-            <div class="sm:col-span-6 space-y-1">
+            <div class="sm:col-span-9 space-y-1">
               <label for="nb-new-name" class="text-xs font-bold uppercase text-aqua-800">Bairro *</label>
               <input id="nb-new-name" type="text" required placeholder="Ex.: Centro" class="w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
-            </div>
-            <div class="sm:col-span-3 space-y-1">
-              <label for="nb-new-fee" class="text-xs font-bold uppercase text-aqua-800">Taxa (R$) *</label>
-              <input id="nb-new-fee" type="number" step="0.01" min="0" required placeholder="0,00" class="w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm font-bold focus:outline-none focus:border-aqua-500" />
             </div>
             <div class="sm:col-span-3">
               <button type="submit" class="w-full h-10 px-3 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition">➕ Adicionar</button>
@@ -430,10 +412,10 @@
       <div id="sec-horarios" class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
         <div class="border-b border-aqua-100 pb-3 flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-2xl bg-aqua-100 text-aqua-800 flex items-center justify-center text-base shrink-0">⏰</div>
+            <div class="w-9 h-9 rounded-2xl bg-aqua-100 text-aqua-800 flex items-center justify-center text-base shrink-0">💬</div>
             <div>
-              <h2 class="text-base font-extrabold text-aqua-900 leading-tight">Horários de Agendamento</h2>
-              <p class="text-[11px] text-slate-500">Adicione ou remova horários — atualiza automaticamente na aba Agendamentos.</p>
+              <h2 class="text-base font-extrabold text-aqua-900 leading-tight">Mensagens Automáticas do WhatsApp</h2>
+              <p class="text-[11px] text-slate-500">Use as variáveis: {cliente}, {kit}, {endereco}, {horario}, {dinheiro} e {cartao}.</p>
             </div>
           </div>
           <button type="button" onclick="resetDefaultTimeSlots()" class="h-9 px-3.5 rounded-xl bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold transition">↺ Restaurar Padrão</button>
@@ -598,7 +580,6 @@
         <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
           <div class="text-[11px] font-bold uppercase text-emerald-700">💵 Valor Total (Dinheiro / Pix)</div>
           <div id="stat-total-cash" class="text-2xl font-extrabold text-emerald-800 mt-1">R$ 0,00</div>
-          <div id="stat-total-fees" class="text-[11px] text-slate-500 mt-1">Taxas entrega: R$ 0,00</div>
         </div>
         <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
           <div class="text-[11px] font-bold uppercase text-indigo-700">💳 Valor Total (Cartão)</div>
@@ -613,24 +594,41 @@
             <div class="text-[11px] font-bold uppercase text-aqua-700">🎯 Ticket Médio (Dinheiro/Pix)</div>
             <div id="stat-month-compare" class="text-xs text-slate-500 mt-0.5">Selecione um mês para comparar</div>
           </div>
-          <div id="stat-avg-ticket" class="text-2xl font-extrabold text-aqua-900">R$ 0,00</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <button id="stat-paid-cash-card" type="button" onclick="togglePaymentDetails('cash')"
+            class="w-full text-left p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 space-y-1 transition cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[11px] font-bold uppercase text-emerald-800">💵 Pago em Dinheiro / Pix</div>
+              <span id="stat-paid-cash-chevron" class="text-[10px] font-extrabold text-emerald-700">Ver lista ▾</span>
+            </div>
+            <div id="stat-paid-cash-total" class="text-2xl font-extrabold text-emerald-900">R$ 0,00</div>
+            <div id="stat-paid-cash-count" class="text-[11px] font-semibold text-emerald-700">0 pedido(s) marcado(s)</div>
+          </button>
+          <button id="stat-paid-card-card" type="button" onclick="togglePaymentDetails('card')"
+            class="w-full text-left p-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100/80 border border-indigo-200 space-y-1 transition cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[11px] font-bold uppercase text-indigo-800">💳 Pago no Cartão</div>
+              <span id="stat-paid-card-chevron" class="text-[10px] font-extrabold text-indigo-700">Ver lista ▾</span>
+            </div>
+            <div id="stat-paid-card-total" class="text-2xl font-extrabold text-indigo-900">R$ 0,00</div>
+            <div id="stat-paid-card-count" class="text-[11px] font-semibold text-indigo-700">0 pedido(s) marcado(s)</div>
+          </button>
+          <button id="stat-paid-split-card" type="button" onclick="togglePaymentDetails('split')"
+            class="w-full text-left p-4 rounded-2xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 space-y-1 transition cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[11px] font-bold uppercase text-amber-800">💵 + 💳 Dinheiro e Cartão</div>
+              <span id="stat-paid-split-chevron" class="text-[10px] font-extrabold text-amber-700">Ver lista ▾</span>
+            </div>
+            <div id="stat-paid-split-total" class="text-2xl font-extrabold text-amber-900">R$ 0,00</div>
+            <div id="stat-paid-split-count" class="text-[11px] font-semibold text-amber-700">0 pedido(s) marcado(s)</div>
+          </button>
         </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 print-area items-start">
-        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
-          <div class="border-b border-aqua-100 pb-2.5 flex items-center justify-between gap-2">
-            <h3 class="text-sm font-extrabold text-aqua-900">🎂 Valor e Quantidade por Kit</h3>
-            <span class="text-[10px] font-bold uppercase text-slate-400">Resumo</span>
+        <div id="stat-paid-details-panel" class="hidden pt-2 border-t border-aqua-100 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 id="stat-paid-details-title" class="text-xs font-extrabold uppercase text-aqua-900"></h4>
+            <button type="button" onclick="togglePaymentDetails(null)" class="no-print text-[11px] font-bold text-slate-500 hover:text-slate-800">Fechar &times;</button>
           </div>
-          <div id="stat-kits-table" class="space-y-2.5 text-xs"></div>
-        </div>
-        <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 space-y-3">
-          <div class="border-b border-aqua-100 pb-2.5 flex items-center justify-between gap-2">
-            <h3 class="text-sm font-extrabold text-aqua-900">🍤 Quanto Salgado / Item Saiu</h3>
-            <span class="text-[10px] font-bold uppercase text-slate-400">Produção</span>
-          </div>
-          <div id="stat-salgados-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+          <div id="stat-paid-details-list" class="space-y-2 text-xs"></div>
         </div>
       </div>
 
@@ -810,6 +808,37 @@
     </div>
   </div>
 
+  <!-- Modal: Dividir Pagamento (Dinheiro/Pix + Cartão) -->
+  <div id="split-payment-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl border border-aqua-200 shadow-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base font-extrabold text-aqua-900">➕ Dividir Pagamento</h3>
+        <button type="button" onclick="closeSplitPaymentModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <p id="sp-order-info" class="text-xs text-slate-500"></p>
+      <form onsubmit="saveSplitPayment(event)" class="space-y-3">
+        <input id="sp-order-id" type="hidden" value="" />
+        <div class="space-y-1">
+          <label for="sp-cash" class="text-xs font-bold uppercase text-emerald-800">💵 Quanto em Dinheiro / Pix (R$)</label>
+          <input id="sp-cash" type="number" step="0.01" min="0" placeholder="0,00"
+            class="w-full h-10 px-3 rounded-xl bg-white border border-emerald-200 text-sm font-bold text-emerald-900 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="space-y-1">
+          <label for="sp-card" class="text-xs font-bold uppercase text-indigo-800">💳 Quanto no Cartão (R$)</label>
+          <input id="sp-card" type="number" step="0.01" min="0" placeholder="0,00"
+            class="w-full h-10 px-3 rounded-xl bg-white border border-indigo-200 text-sm font-bold text-indigo-900 focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" onclick="clearSplitPayment()" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-xs font-bold text-red-700">Limpar</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeSplitPaymentModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">Cancelar</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold">Salvar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-2xl bg-aqua-900 text-white text-xs font-bold shadow-xl"></div>
 
   <script>
@@ -904,6 +933,8 @@
     let selectedItemsMap = {}, selectedCakes = [];
     let kitchenTotalsExpanded = false;
     let kitchenViewTab = 'pendentes';
+    let deliveryViewTab = 'pendentes';
+    let selectedPaidDetail = null;
     let calViewYear = new Date().getFullYear(), calViewMonth = new Date().getMonth();
     let pendingUndoOrderId = null, pendingDeleteAction = null, toastTimer = null;
 
@@ -1274,26 +1305,24 @@
     function addNeighborhoodFee(e) {
       e.preventDefault();
       const name = document.getElementById('nb-new-name').value.trim();
-      const fee = Math.max(0, parseFloat(document.getElementById('nb-new-fee').value) || 0);
       if (!name) return;
       const ex = neighborhoods.find(n => n.name.toLowerCase() === name.toLowerCase());
-      if (ex) ex.fee = fee; else neighborhoods.push({ name, fee });
+      if (!ex) neighborhoods.push({ name, fee: 0 });
       saveNeighborhoods(); renderNeighborhoods(); e.target.reset(); showToast('Bairro salvo!');
     }
     function deleteNeighborhoodFee(name) { neighborhoods = neighborhoods.filter(n => n.name !== name); saveNeighborhoods(); renderNeighborhoods(); }
     function renderNeighborhoods() {
       const listEl = document.getElementById('neighborhoods-list');
-      if (listEl) listEl.innerHTML = neighborhoods.length ? neighborhoods.map(n => `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs font-semibold text-aqua-900"><span class="truncate">${n.name}</span><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-lg bg-white border border-aqua-200 font-bold">${formatMoney(n.fee)}</span><button type="button" onclick="deleteNeighborhoodFee('${n.name.replace(/'/g,"\\'")}')" class="text-slate-400 hover:text-red-500 font-bold">&times;</button></div></div>`).join('') : '<div class="col-span-full text-xs text-slate-400">Nenhum bairro cadastrado.</div>';
+      if (listEl) listEl.innerHTML = neighborhoods.length ? neighborhoods.map(n => `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs font-semibold text-aqua-900"><span class="truncate">${n.name}</span><button type="button" onclick="deleteNeighborhoodFee('${n.name.replace(/'/g,"\\'")}')" class="text-slate-400 hover:text-red-500 font-bold">&times;</button></div>`).join('') : '<div class="col-span-full text-xs text-slate-400">Nenhum bairro cadastrado.</div>';
       const sel = document.getElementById('f-neighborhood-select');
       if (sel) {
         const cur = (document.getElementById('f-neighborhood')?.value || '').trim().toLowerCase();
-        sel.innerHTML = '<option value="">Bairros...</option>' + neighborhoods.map(n => `<option value="${n.name.replace(/"/g,'&quot;')}" ${n.name.toLowerCase()===cur?'selected':''}>${n.name} (${formatMoney(n.fee)})</option>`).join('');
+        sel.innerHTML = '<option value="">Bairros...</option>' + neighborhoods.map(n => `<option value="${n.name.replace(/"/g,'&quot;')}" ${n.name.toLowerCase()===cur?'selected':''}>${n.name}</option>`).join('');
       }
     }
     function onNeighborhoodChange(v) {
       const m = neighborhoods.find(n => n.name.toLowerCase() === String(v||'').trim().toLowerCase());
       const sel = document.getElementById('f-neighborhood-select'); if (sel) sel.value = m ? m.name : '';
-      const feeEl = document.getElementById('f-delivery-fee'); if (feeEl && m) feeEl.value = Number(m.fee).toFixed(2);
     }
     function onNeighborhoodSelectChange(v) { if (!v) return; document.getElementById('f-neighborhood').value = v; onNeighborhoodChange(v); }
 
@@ -1485,6 +1514,7 @@
         id: 'ord_' + Date.now(), customer: document.getElementById('f-customer').value.trim(), phone: document.getElementById('f-phone').value.trim(),
         type, address: type==='Entrega'?document.getElementById('f-address').value.trim():'', neighborhood: type==='Entrega'?document.getElementById('f-neighborhood').value.trim():'',
         complement: type==='Entrega'?document.getElementById('f-complement').value.trim():'', reference: type==='Entrega'?document.getElementById('f-reference').value.trim():'',
+        locationLink: type==='Entrega'?(document.getElementById('f-location-link')?.value || '').trim():'',
         deliveryFee: type==='Entrega'?(Math.max(0,parseFloat(document.getElementById('f-delivery-fee').value)||0)):0,
         kitName: (document.getElementById('f-kit-name')?.value || 'Kit').trim(), items: document.getElementById('f-items').value.trim(),
         notes: (document.getElementById('f-delivery-notes')?.value || '').trim(),
@@ -1495,9 +1525,66 @@
         kitchenStatus: 'Pendente', deliveryStatus: type==='Entrega'?'Aguardando Saída':'Retirada'
       });
       saveOrders(); e.target.reset();
+      closeMapPreview();
       document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
       document.getElementById('f-time').value = '14:00';
       toggleAddressFields(); renderCalendar(); renderTimeSlots(); renderAll(); showToast('Agendamento salvo!');
+    }
+
+    function extractCoordsFromText(txt) {
+      const m = String(txt || '').match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
+      return m ? `${m[1]},${m[2]}` : '';
+    }
+    function buildNavigationUrls(o) {
+      const loc = String(o?.locationLink || '').trim();
+      const addrStr = [o?.address, o?.neighborhood].filter(Boolean).join(', ');
+      if (loc) {
+        const coords = extractCoordsFromText(loc);
+        if (/^https?:\/\//i.test(loc)) {
+          return {
+            mapsUrl: loc,
+            wazeUrl: coords ? `https://waze.com/ul?ll=${coords}&navigate=yes` : `https://waze.com/ul?q=${encodeURIComponent(addrStr || loc)}&navigate=yes`
+          };
+        }
+        const q = encodeURIComponent(coords || loc);
+        return {
+          mapsUrl: `https://www.google.com/maps/search/?api=1&query=${q}`,
+          wazeUrl: coords ? `https://waze.com/ul?ll=${coords}&navigate=yes` : `https://waze.com/ul?q=${q}&navigate=yes`
+        };
+      }
+      const mapsQuery = encodeURIComponent(addrStr);
+      return {
+        mapsUrl: `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`,
+        wazeUrl: `https://waze.com/ul?q=${mapsQuery}&navigate=yes`
+      };
+    }
+    function updateMapPreview(openIfClosed = true) {
+      const box = document.getElementById('map-preview-box');
+      const iframe = document.getElementById('map-preview-iframe');
+      const label = document.getElementById('map-preview-label');
+      const ext = document.getElementById('map-preview-ext');
+      if (!box || !iframe) return;
+      if (!openIfClosed && box.classList.contains('hidden')) return;
+      const loc = (document.getElementById('f-location-link')?.value || '').trim();
+      const addr = (document.getElementById('f-address')?.value || '').trim();
+      const nb = (document.getElementById('f-neighborhood')?.value || '').trim();
+      const coords = extractCoordsFromText(loc);
+      const query = coords || (addr ? [addr, nb].filter(Boolean).join(', ') : loc);
+      if (!query) {
+        if (openIfClosed) showToast('Digite o endereço ou cole a localização primeiro.');
+        return;
+      }
+      const nav = buildNavigationUrls({ locationLink: loc, address: addr, neighborhood: nb });
+      iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=16&output=embed`;
+      if (label) label.textContent = loc ? 'Mostrando localização do WhatsApp' : `Mostrando: ${query}`;
+      if (ext) ext.href = nav.mapsUrl;
+      box.classList.remove('hidden');
+    }
+    function closeMapPreview() {
+      const box = document.getElementById('map-preview-box');
+      const iframe = document.getElementById('map-preview-iframe');
+      if (box) box.classList.add('hidden');
+      if (iframe) iframe.src = '';
     }
 
     function parseItemsTotals(list, onlySalgados = false) {
@@ -1822,10 +1909,85 @@
         renderAll();
       }
     }
-    function requestUndoDelivery(id) {
-      pendingUndoOrderId = id;
-      const m = document.getElementById('undo-modal');
-      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    function setDeliveryViewTab(tab) {
+      deliveryViewTab = tab === 'entregues' ? 'entregues' : 'pendentes';
+      renderDelivery();
+    }
+    function setPaymentMethod(id, method) {
+      const o = orders.find(x => x.id === id);
+      if (!o || o.kitchenStatus === 'Cancelado') return;
+      o.paymentMethod = (o.paymentMethod === method) ? '' : method;
+      if (o.paymentMethod !== 'split') {
+        o.splitCash = 0;
+        o.splitCard = 0;
+      }
+      saveOrders();
+      renderDelivery();
+      renderStatistics();
+      if (o.paymentMethod === 'cash') showToast('Marcado como pago em Dinheiro / Pix!');
+      else if (o.paymentMethod === 'card') showToast('Marcado como pago no Cartão!');
+      else showToast('Marcação de pagamento removida.');
+    }
+    function openSplitPaymentModal(id) {
+      const o = orders.find(x => x.id === id);
+      if (!o || o.kitchenStatus === 'Cancelado') return;
+      const pr = getOrderPrices(o);
+      document.getElementById('sp-order-id').value = o.id;
+      document.getElementById('sp-order-info').textContent = `${o.customer || 'Cliente'} • Total: ${formatMoney(pr.cash)} (Dinheiro/Pix) ou ${formatMoney(pr.card)} (Cartão)`;
+      document.getElementById('sp-cash').value = o.paymentMethod === 'split' && o.splitCash ? Number(o.splitCash).toFixed(2) : '';
+      document.getElementById('sp-card').value = o.paymentMethod === 'split' && o.splitCard ? Number(o.splitCard).toFixed(2) : '';
+      const m = document.getElementById('split-payment-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeSplitPaymentModal() {
+      const m = document.getElementById('split-payment-modal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+    function saveSplitPayment(e) {
+      e.preventDefault();
+      const id = document.getElementById('sp-order-id').value;
+      const o = orders.find(x => x.id === id);
+      if (!o) return;
+      const cVal = Math.max(0, parseFloat(document.getElementById('sp-cash').value) || 0);
+      const kVal = Math.max(0, parseFloat(document.getElementById('sp-card').value) || 0);
+      if (cVal <= 0 && kVal <= 0) {
+        showToast('Informe pelo menos um valor.');
+        return;
+      }
+      if (cVal > 0 && kVal <= 0) {
+        o.paymentMethod = 'cash'; o.splitCash = 0; o.splitCard = 0;
+      } else if (kVal > 0 && cVal <= 0) {
+        o.paymentMethod = 'card'; o.splitCash = 0; o.splitCard = 0;
+      } else {
+        o.paymentMethod = 'split';
+        o.splitCash = cVal;
+        o.splitCard = kVal;
+      }
+      saveOrders();
+      renderDelivery();
+      renderStatistics();
+      closeSplitPaymentModal();
+      showToast('Pagamento dividido salvo!');
+    }
+    function clearSplitPayment() {
+      const id = document.getElementById('sp-order-id').value;
+      const o = orders.find(x => x.id === id);
+      if (o) {
+        o.paymentMethod = '';
+        o.splitCash = 0;
+        o.splitCard = 0;
+        saveOrders();
+        renderDelivery();
+        renderStatistics();
+      }
+      closeSplitPaymentModal();
+      showToast('Marcação de pagamento removida.');
+    }
+    function togglePaymentDetails(method) {
+      if (!method || selectedPaidDetail === method) selectedPaidDetail = null;
+      else selectedPaidDetail = method;
+      renderStatistics();
     }
     function closeUndoModal() {
       pendingUndoOrderId = null;
@@ -1846,15 +2008,37 @@
       const fAddr = (document.getElementById('d-filter-address')?.value || '').trim().toLowerCase();
       const fSt = document.getElementById('d-filter-status')?.value || 'Todos';
 
-      const list = orders
+      const baseList = orders
         .filter(o => o.type === 'Entrega')
         .filter(o => !fDate || o.date === fDate)
         .filter(o => !fAddr || `${o.address || ''} ${o.neighborhood || ''} ${o.complement || ''} ${o.reference || ''}`.toLowerCase().includes(fAddr))
         .filter(o => fSt === 'Todos' || o.deliveryStatus === fSt)
-        .sort((a, b) => `${a.date || ''} ${a.time || ''}`.localeCompare(`${b.date || ''} ${b.time || ''}`));
+        .sort((a, b) => `${a.date || '9999-99-99'} ${a.time || '99:99'}`.localeCompare(`${b.date || '9999-99-99'} ${b.time || '99:99'}`));
+
+      const pendingList = baseList.filter(o => o.deliveryStatus !== 'Entregue');
+      const deliveredList = baseList.filter(o => o.deliveryStatus === 'Entregue');
+      const list = deliveryViewTab === 'entregues' ? deliveredList : pendingList;
+
+      const cPend = document.getElementById('d-count-pendentes');
+      if (cPend) cPend.textContent = pendingList.length;
+      const cEnt = document.getElementById('d-count-entregues');
+      if (cEnt) cEnt.textContent = deliveredList.length;
+
+      const tabPend = document.getElementById('d-tab-pendentes');
+      const tabEnt = document.getElementById('d-tab-entregues');
+      if (tabPend) {
+        tabPend.className = deliveryViewTab === 'pendentes'
+          ? 'h-11 px-4 rounded-2xl border text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-aqua-500 text-white border-aqua-600 shadow-sm'
+          : 'h-11 px-4 rounded-2xl border text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-white hover:bg-aqua-50 text-aqua-900 border-aqua-200';
+      }
+      if (tabEnt) {
+        tabEnt.className = deliveryViewTab === 'entregues'
+          ? 'h-11 px-4 rounded-2xl border text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-emerald-600 text-white border-emerald-700 shadow-sm'
+          : 'h-11 px-4 rounded-2xl border text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-emerald-800 border-emerald-200';
+      }
 
       if (!list.length) {
-        listEl.innerHTML = '<div class="col-span-full text-xs text-slate-400 text-center py-8 bg-white rounded-3xl border border-aqua-200">Nenhuma entrega encontrada para este filtro.</div>';
+        listEl.innerHTML = `<div class="col-span-full text-xs text-slate-400 text-center py-8 bg-white rounded-3xl border border-aqua-200">${deliveryViewTab === 'entregues' ? 'Nenhuma entrega feita neste filtro.' : 'Nenhuma entrega pendente neste filtro.'}</div>`;
         return;
       }
 
@@ -1862,10 +2046,11 @@
         const pr = getOrderPrices(o);
         const isCanceled = o.kitchenStatus === 'Cancelado';
         const isDelivered = o.deliveryStatus === 'Entregue';
+        const paidCash = o.paymentMethod === 'cash';
+        const paidCard = o.paymentMethod === 'card';
+        const paidSplit = o.paymentMethod === 'split';
         const fullAddr = `${o.address || ''}${o.neighborhood ? ', ' + o.neighborhood : ''}${o.complement ? ' — ' + o.complement : ''}`;
-        const mapsQuery = encodeURIComponent(`${o.address || ''}, ${o.neighborhood || ''}`);
-        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
-        const wazeUrl = `https://waze.com/ul?q=${mapsQuery}&navigate=yes`;
+        const { mapsUrl, wazeUrl } = buildNavigationUrls(o);
 
         return `
           <div class="bg-white rounded-3xl border ${isCanceled ? 'border-red-300 opacity-85' : isDelivered ? 'border-emerald-300' : 'border-aqua-200'} shadow-sm p-5 flex flex-col justify-between gap-4">
@@ -1886,10 +2071,22 @@
                 ${o.leaveTime ? `<div><strong class="text-aqua-900">🛵 Horário de Sair:</strong> <span class="font-extrabold text-sky-800">${o.leaveTime}</span></div>` : ''}
                 ${o.reference ? `<div><strong class="text-aqua-900">Referência:</strong> ${o.reference}</div>` : ''}
                 ${o.notes ? `<div class="p-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-semibold">📝 Obs. Entregador: ${o.notes}</div>` : ''}
-                <div class="flex flex-wrap gap-2 pt-1 text-[11px] font-bold">
-                  <span class="px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800">💵 ${formatMoney(pr.cash)}</span>
-                  <span class="px-2 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800">💳 ${formatMoney(pr.card)}</span>
-                  ${o.deliveryFee ? `<span class="px-2 py-0.5 rounded-lg bg-white border border-aqua-200 text-aqua-800">🛵 Taxa: ${formatMoney(o.deliveryFee)}</span>` : ''}
+                <div class="space-y-1.5 pt-1">
+                  <div class="text-[10px] font-bold uppercase text-slate-500">Toque para marcar como pago:</div>
+                  <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+                    <button type="button" onclick="setPaymentMethod('${o.id}','cash')" ${isCanceled ? 'disabled' : ''}
+                      class="px-2.5 py-1.5 rounded-xl border transition ${paidCash ? 'bg-emerald-600 border-emerald-700 text-white shadow-sm ring-2 ring-emerald-200' : 'bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-800'} ${isCanceled ? 'opacity-60 cursor-not-allowed' : ''}">
+                      ${paidCash ? '✅ ' : '💵 '}Dinheiro/Pix: ${formatMoney(pr.cash)}
+                    </button>
+                    <button type="button" onclick="setPaymentMethod('${o.id}','card')" ${isCanceled ? 'disabled' : ''}
+                      class="px-2.5 py-1.5 rounded-xl border transition ${paidCard ? 'bg-indigo-600 border-indigo-700 text-white shadow-sm ring-2 ring-indigo-200' : 'bg-indigo-50 hover:bg-indigo-100 border-indigo-200 text-indigo-800'} ${isCanceled ? 'opacity-60 cursor-not-allowed' : ''}">
+                      ${paidCard ? '✅ ' : '💳 '}Cartão: ${formatMoney(pr.card)}
+                    </button>
+                    <button type="button" onclick="openSplitPaymentModal('${o.id}')" ${isCanceled ? 'disabled' : ''}
+                      class="px-2.5 py-1.5 rounded-xl border transition ${paidSplit ? 'bg-teal-600 border-teal-700 text-white shadow-sm ring-2 ring-teal-200' : 'bg-white hover:bg-aqua-100 border-aqua-300 text-aqua-900'} ${isCanceled ? 'opacity-60 cursor-not-allowed' : ''}">
+                      ${paidSplit ? `✅ Dividido: ${formatMoney(o.splitCash)} + ${formatMoney(o.splitCard)}` : '➕ Dividir'}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1935,25 +2132,86 @@
         const k=o.kitName||'Kit'; (byKit[k]=byKit[k]||{count:0,cash:0,card:0}).count++; byKit[k].cash+=pr.cash; byKit[k].card+=pr.card;
         if (o.type==='Entrega') { const nb=o.neighborhood||'Não informado'; (byNb[nb]=byNb[nb]||{count:0,fees:0}).count++; byNb[nb].fees+=fee; }
       });
-      const totals = parseItemsTotals(list);
-      const salRe = /(coxinha|salgad|presunto|queijo|carne|hamburguinho|hotdog|risole|bolinho|kibe|esfirra|pastel|empada)/i;
-      const salEntries = Object.entries(totals).filter(([n])=>salRe.test(n));
-      const cakesQty = Object.entries(totals).filter(([n])=>/^bolo\s+\d+\s*kg$/i.test(n.trim())).reduce((a,[,q])=>a+q,0);
-      document.getElementById('stat-total-orders').textContent = list.length;
-      document.getElementById('stat-orders-breakdown').textContent = `${list.filter(o=>o.type==='Entrega').length} entregas • ${list.filter(o=>o.type!=='Entrega').length} retiradas`;
-      const topDay = Object.entries(byDay).sort((a,b)=>b[1].count-a[1].count)[0];
-      document.getElementById('stat-strongest-day').textContent = topDay ? formatDateBR(topDay[0]) : '—';
-      document.getElementById('stat-strongest-day-sub').textContent = topDay ? `${topDay[1].count} pedido(s) • ${formatMoney(topDay[1].cash)}` : 'Sem pedidos';
-      document.getElementById('stat-total-cash').textContent = formatMoney(cash);
-      document.getElementById('stat-total-fees').textContent = `Taxas entrega: ${formatMoney(feesSum)}`;
-      document.getElementById('stat-total-card').textContent = formatMoney(card);
-      document.getElementById('stat-total-salgados').textContent = `Salgados/itens: ${salEntries.reduce((a,[,q])=>a+q,0)} • Bolos: ${cakesQty}`;
-      document.getElementById('stat-avg-ticket').textContent = formatMoney(list.length ? cash/list.length : 0);
-      document.getElementById('stat-kits-table').innerHTML = Object.entries(byKit).map(([n,i])=>`<div class="p-3 rounded-2xl bg-aqua-50/50 border border-aqua-200 flex justify-between"><div><strong>${n}</strong><div class="text-[11px] text-slate-500">${i.count} pedido(s)</div></div><div class="text-right font-bold text-emerald-800">${formatMoney(i.cash)}</div></div>`).join('') || '<div class="text-slate-400">Sem dados.</div>';
-      document.getElementById('stat-salgados-list').innerHTML = salEntries.map(([n,q])=>`<div class="px-3 py-2 rounded-xl bg-amber-50/60 border border-amber-200 flex justify-between"><span>${n}</span><strong>${q}</strong></div>`).join('') || '<div class="text-slate-400">Sem dados.</div>';
-      document.getElementById('stat-months-table').innerHTML = Object.entries(byMonth).map(([m,i])=>`<div class="p-3 rounded-2xl bg-aqua-50/50 border border-aqua-200 flex justify-between"><strong>${formatMonthLabel(m)}</strong><span class="font-bold text-emerald-800">${formatMoney(i.cash)}</span></div>`).join('') || '<div class="text-slate-400">Sem dados.</div>';
-      document.getElementById('stat-neighborhoods-table').innerHTML = Object.entries(byNb).map(([n,i])=>`<div class="p-3 rounded-2xl bg-aqua-50/50 border border-aqua-200 flex justify-between"><strong>${n}</strong><span>${i.count} entrega(s)</span></div>`).join('') || '<div class="text-slate-400">Sem dados.</div>';
-      document.getElementById('stat-full-report').innerHTML = list.map(o=>{const pr=getOrderPrices(o);return `<div class="p-3 rounded-2xl border border-aqua-200 flex justify-between"><div><strong>${formatDateBR(o.date)} ${o.time} • ${o.customer}</strong><div class="text-slate-500">${o.kitName}</div></div><div class="text-right font-bold text-emerald-800">${formatMoney(pr.cash)}</div></div>`;}).join('') || '<div class="text-slate-400">Sem dados.</div>';
+      const paidCashList = list.filter(o => o.paymentMethod === 'cash');
+      const paidCardList = list.filter(o => o.paymentMethod === 'card');
+      const paidSplitList = list.filter(o => o.paymentMethod === 'split');
+      const paidCashSum = paidCashList.reduce((a, o) => a + getOrderPrices(o).cash, 0);
+      const paidCardSum = paidCardList.reduce((a, o) => a + getOrderPrices(o).card, 0);
+      const paidSplitSum = paidSplitList.reduce((a, o) => a + (Number(o.splitCash) || 0) + (Number(o.splitCard) || 0), 0);
+      const elPaidCashTotal = document.getElementById('stat-paid-cash-total');
+      if (elPaidCashTotal) elPaidCashTotal.textContent = formatMoney(paidCashSum);
+      const elPaidCashCount = document.getElementById('stat-paid-cash-count');
+      if (elPaidCashCount) elPaidCashCount.textContent = `${paidCashList.length} pedido(s) marcado(s)`;
+      const elPaidCardTotal = document.getElementById('stat-paid-card-total');
+      if (elPaidCardTotal) elPaidCardTotal.textContent = formatMoney(paidCardSum);
+      const elPaidCardCount = document.getElementById('stat-paid-card-count');
+      if (elPaidCardCount) elPaidCardCount.textContent = `${paidCardList.length} pedido(s) marcado(s)`;
+      const elPaidSplitTotal = document.getElementById('stat-paid-split-total');
+      if (elPaidSplitTotal) elPaidSplitTotal.textContent = formatMoney(paidSplitSum);
+      const elPaidSplitCount = document.getElementById('stat-paid-split-count');
+      if (elPaidSplitCount) elPaidSplitCount.textContent = `${paidSplitList.length} pedido(s) marcado(s)`;
+
+      const cashCard = document.getElementById('stat-paid-cash-card');
+      const cardCard = document.getElementById('stat-paid-card-card');
+      const splitCard = document.getElementById('stat-paid-split-card');
+      const cashChev = document.getElementById('stat-paid-cash-chevron');
+      const cardChev = document.getElementById('stat-paid-card-chevron');
+      const splitChev = document.getElementById('stat-paid-split-chevron');
+      if (cashCard) cashCard.classList.toggle('ring-2', selectedPaidDetail === 'cash'), cashCard.classList.toggle('ring-emerald-500', selectedPaidDetail === 'cash');
+      if (cardCard) cardCard.classList.toggle('ring-2', selectedPaidDetail === 'card'), cardCard.classList.toggle('ring-indigo-500', selectedPaidDetail === 'card');
+      if (splitCard) splitCard.classList.toggle('ring-2', selectedPaidDetail === 'split'), splitCard.classList.toggle('ring-amber-500', selectedPaidDetail === 'split');
+      if (cashChev) cashChev.textContent = selectedPaidDetail === 'cash' ? 'Ocultar lista ▴' : 'Ver lista ▾';
+      if (cardChev) cardChev.textContent = selectedPaidDetail === 'card' ? 'Ocultar lista ▴' : 'Ver lista ▾';
+      if (splitChev) splitChev.textContent = selectedPaidDetail === 'split' ? 'Ocultar lista ▴' : 'Ver lista ▾';
+
+      const detailsPanel = document.getElementById('stat-paid-details-panel');
+      const detailsTitle = document.getElementById('stat-paid-details-title');
+      const detailsList = document.getElementById('stat-paid-details-list');
+      if (detailsPanel && detailsTitle && detailsList) {
+        if (!selectedPaidDetail) {
+          detailsPanel.classList.add('hidden');
+        } else {
+          const isCash = selectedPaidDetail === 'cash';
+          const isSplit = selectedPaidDetail === 'split';
+          const items = (isSplit ? paidSplitList : isCash ? paidCashList : paidCardList)
+            .slice()
+            .sort((a, b) => `${a.date || ''} ${a.time || ''}`.localeCompare(`${b.date || ''} ${b.time || ''}`));
+          detailsPanel.classList.remove('hidden');
+          detailsTitle.textContent = isSplit
+            ? `💵 + 💳 Pedidos pagos em Dinheiro e Cartão (${items.length})`
+            : isCash
+              ? `💵 Pedidos pagos em Dinheiro / Pix (${items.length})`
+              : `💳 Pedidos pagos no Cartão (${items.length})`;
+          detailsTitle.className = `text-xs font-extrabold uppercase ${isSplit ? 'text-amber-800' : isCash ? 'text-emerald-800' : 'text-indigo-800'}`;
+          detailsList.innerHTML = items.length
+            ? items.map(o => {
+                const pr = getOrderPrices(o);
+                const val = isSplit ? (Number(o.splitCash) || 0) + (Number(o.splitCard) || 0) : isCash ? pr.cash : pr.card;
+                const splitSub = isSplit
+                  ? ` <span class="font-bold text-amber-800">(${formatMoney(o.splitCash || 0)} Din./Pix + ${formatMoney(o.splitCard || 0)} Cartão)</span>`
+                  : '';
+                return `
+                  <div class="p-3 rounded-2xl border ${isSplit ? 'bg-amber-50/50 border-amber-200' : isCash ? 'bg-emerald-50/50 border-emerald-200' : 'bg-indigo-50/50 border-indigo-200'} flex flex-wrap items-center justify-between gap-2">
+                    <div class="min-w-0 flex-1 space-y-0.5">
+                      <div class="font-extrabold text-aqua-900 truncate">${o.customer || 'Sem nome'} ${o.phone ? `<span class="font-semibold text-slate-500">• ${o.phone}</span>` : ''}</div>
+                      <div class="text-[11px] text-slate-600 truncate"><strong>${o.kitName || 'Kit'}</strong> • ${formatDateBR(o.date)} às ${o.time || '--:--'}${splitSub}</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-xl font-extrabold text-[11px] shrink-0 ${isSplit ? 'bg-amber-600 text-white' : isCash ? 'bg-emerald-600 text-white' : 'bg-indigo-600 text-white'}">${formatMoney(val)}</span>
+                  </div>`;
+              }).join('')
+            : `<div class="text-xs text-slate-400 text-center py-4">Nenhum pedido marcado como pago em ${isSplit ? 'Dinheiro e Cartão' : isCash ? 'Dinheiro / Pix' : 'Cartão'} neste filtro.</div>`;
+        }
+      }
+      const elKitsTable = document.getElementById('stat-kits-table');
+      if (elKitsTable) elKitsTable.innerHTML = Object.entries(byKit).map(([n,i])=>`<div class="p-3 rounded-2xl bg-aqua-50/50 border border-aqua-200 flex justify-between"><div><strong>${n}</strong><div class="text-[11px] text-slate-500">${i.count} pedido(s)</div></div><div class="text-right font-bold text-emerald-800">${formatMoney(i.cash)}</div></div>`).join('') || '<div class="text-slate-400">Sem dados.</div>';
+      const elSalgadosList = document.getElementById('stat-salgados-list');
+      if (elSalgadosList) elSalgadosList.innerHTML = salEntries.map(([n,q])=>`<div class="px-3 py-2 rounded-xl bg-amber-50/60 border border-amber-200 flex justify-between"><span>${n}</span><strong>${q}</strong></div>`).join('') || '<div class="text-slate-400">Sem dados.</div>';
+      const elMonthsTable = document.getElementById('stat-months-table');
+      if (elMonthsTable) elMonthsTable.innerHTML = Object.entries(byMonth).map(([m,i])=>`<div class="p-3 rounded-2xl bg-aqua-50/50 border border-aqua-200 flex justify-between"><strong>${formatMonthLabel(m)}</strong><span class="font-bold text-emerald-800">${formatMoney(i.cash)}</span></div>`).join('') || '<div class="text-slate-400">Sem dados.</div>';
+      const elNbTable = document.getElementById('stat-neighborhoods-table');
+      if (elNbTable) elNbTable.innerHTML = Object.entries(byNb).map(([n,i])=>`<div class="p-3 rounded-2xl bg-aqua-50/50 border border-aqua-200 flex justify-between"><strong>${n}</strong><span>${i.count} entrega(s)</span></div>`).join('') || '<div class="text-slate-400">Sem dados.</div>';
+      const elFullReport = document.getElementById('stat-full-report');
+      if (elFullReport) elFullReport.innerHTML = list.map(o=>{const pr=getOrderPrices(o);return `<div class="p-3 rounded-2xl border border-aqua-200 flex justify-between"><div><strong>${formatDateBR(o.date)} ${o.time} • ${o.customer}</strong><div class="text-slate-500">${o.kitName}</div></div><div class="text-right font-bold text-emerald-800">${formatMoney(pr.cash)}</div></div>`;}).join('') || '<div class="text-slate-400">Sem dados.</div>';
     }
     function printStatisticsReport() { renderStatistics(); window.print(); }
     function requestResetStatsOrders() { const m = document.getElementById('reset-stats-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
@@ -1993,8 +2251,8 @@
     loadSafeTheme(); loadFees(); updateFeeLabels(); loadWhatsappTemplate(); loadStartDeliveryTemplate(); loadBackupConfig(); loadTimeSlots();
     loadOrders(); loadPresets(); loadCatalog(); loadNeighborhoods(); loadStock(); loadKitchenCategories();
     renderPresets(); renderCatalog(); renderCakeFlavorSelect(); renderNeighborhoods(); renderTimeSlotsSettings(); renderStockSettings(); renderCategoriesSettings();
-    document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
-    document.getElementById('f-time').value = '14:00';
+    const fDateInit = document.getElementById('f-date'); if (fDateInit) fDateInit.value = new Date().toISOString().split('T')[0];
+    const fTimeInit = document.getElementById('f-time'); if (fTimeInit) fTimeInit.value = '14:00';
     toggleAddressFields(); renderCalendar(); renderTimeSlots(); /* checkAutoBackupDue(); */ switchTab('pedidos');
   </script>
 
