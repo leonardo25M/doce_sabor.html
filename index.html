@@ -2185,6 +2185,13 @@
       else selectedPaidDetail = method;
       renderStatistics();
     }
+    function requestUndoDelivery(id) {
+      const o = orders.find(x => x.id === id);
+      if (!o) return;
+      pendingUndoOrderId = id;
+      const m = document.getElementById('undo-modal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
     function closeUndoModal() {
       pendingUndoOrderId = null;
       const m = document.getElementById('undo-modal');
@@ -2193,7 +2200,13 @@
     function confirmUndoDelivery() {
       if (pendingUndoOrderId) {
         const o = orders.find(x => x.id === pendingUndoOrderId);
-        if (o) { o.deliveryStatus = 'Aguardando Saída'; saveOrders(); renderAll(); showToast('Entrega reaberta!'); }
+        if (o) {
+          o.deliveryStatus = 'Aguardando Saída';
+          if (o.kitchenStatus === 'Entregue') o.kitchenStatus = 'Pronto';
+          saveOrders();
+          renderAll();
+          showToast('Entrega desfeita! Pedido voltou para pendentes.');
+        }
       }
       closeUndoModal();
     }
