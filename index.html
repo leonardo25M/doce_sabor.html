@@ -241,6 +241,38 @@
           </div>
         </div>
 
+        <!-- Calendário e Grade de Horários -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="f-date" class="text-xs font-bold uppercase text-aqua-900">📅 Data do Agendamento *</label>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-xl bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-extrabold transition">‹</button>
+                <span id="cal-month-label" class="text-xs font-extrabold text-aqua-900 min-w-[110px] text-center"></span>
+                <button type="button" onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-xl bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-extrabold transition">›</button>
+              </div>
+            </div>
+            <input id="f-date" type="date" required onchange="renderCalendar(); renderTimeSlots();"
+              class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase text-slate-500">
+              <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+            </div>
+            <div id="calendar-grid" class="grid grid-cols-7 gap-1"></div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div class="space-y-1">
+              <label for="f-time" class="text-xs font-bold uppercase text-aqua-900">⏰ Horário *</label>
+              <input id="f-time" type="time" required oninput="onManualTimeChange(this.value)"
+                class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-[10px] font-bold uppercase text-slate-500">Ou toque em um horário salvo:</div>
+              <div id="time-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200">
           <div class="space-y-1">
             <label for="f-fry-time" class="text-xs font-bold uppercase text-aqua-900">🍳 Horário de Fritar</label>
@@ -418,7 +450,6 @@
               <p class="text-[11px] text-slate-500">Use as variáveis: {cliente}, {kit}, {endereco}, {horario}, {dinheiro} e {cartao}.</p>
             </div>
           </div>
-          <button type="button" onclick="resetDefaultTimeSlots()" class="h-9 px-3.5 rounded-xl bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold transition">↺ Restaurar Padrão</button>
         </div>
         <form onsubmit="addTimeSlotSetting(event)" class="flex flex-wrap items-end gap-2.5">
           <div class="space-y-1">
@@ -465,8 +496,24 @@
               <p class="text-[11px] text-slate-500">Vincule manualmente o nome dos itens a cada caixa. Eles já vêm preenchidos automaticamente e você pode adicionar ou remover quando quiser.</p>
             </div>
           </div>
-          <button type="button" onclick="resetDefaultCategories()" class="h-9 px-3.5 rounded-xl bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold transition">↺ Restaurar Padrão</button>
         </div>
+        <form onsubmit="addKitchenCategoryButton(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end p-4 rounded-2xl bg-aqua-50/60 border border-aqua-200">
+          <div class="sm:col-span-2 space-y-1">
+            <label for="new-cat-icon" class="text-[11px] font-bold uppercase text-aqua-800">Ícone</label>
+            <input id="new-cat-icon" type="text" maxlength="4" value="✨" placeholder="✨" class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm text-center focus:outline-none focus:border-aqua-500" />
+          </div>
+          <div class="sm:col-span-4 space-y-1">
+            <label for="new-cat-label" class="text-[11px] font-bold uppercase text-aqua-800">Nome do Botão / Caixa *</label>
+            <input id="new-cat-label" type="text" required placeholder="Ex.: Só Bebidas" class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          </div>
+          <div class="sm:col-span-4 space-y-1">
+            <label for="new-cat-items" class="text-[11px] font-bold uppercase text-aqua-800">Itens (separados por vírgula)</label>
+            <input id="new-cat-items" type="text" placeholder="Ex.: Refrigerante, Suco, Água" class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="w-full h-10 px-3 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">➕ Adicionar</button>
+          </div>
+        </form>
         <div id="cfg-categories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
@@ -485,7 +532,6 @@
             <textarea id="cfg-whatsapp-msg" rows="4" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-xs focus:outline-none focus:border-aqua-500"></textarea>
             <div class="flex gap-2">
               <button type="button" onclick="saveWhatsappTemplate()" class="px-4 py-2 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold">💾 Salvar</button>
-              <button type="button" onclick="resetWhatsappTemplate()" class="px-4 py-2 rounded-xl bg-white border border-aqua-200 text-aqua-900 text-xs font-bold">↺ Restaurar</button>
             </div>
           </div>
           <div class="space-y-2 p-4 rounded-2xl bg-aqua-50/50 border border-aqua-200">
@@ -493,7 +539,6 @@
             <textarea id="cfg-start-delivery-msg" rows="4" class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-xs focus:outline-none focus:border-aqua-500"></textarea>
             <div class="flex gap-2">
               <button type="button" onclick="saveStartDeliveryTemplate()" class="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold">💾 Salvar</button>
-              <button type="button" onclick="resetStartDeliveryTemplate()" class="px-4 py-2 rounded-xl bg-white border border-aqua-200 text-aqua-900 text-xs font-bold">↺ Restaurar</button>
             </div>
           </div>
         </div>
@@ -907,15 +952,16 @@
 
     let orders = [], presets = [], catalog = [], neighborhoods = [];
     let stockMap = {};
-    const CATEGORY_META = [
-      { key: 'salgados', label: 'Só Salgados (Fritura)', icon: '🍤', title: 'Lista de Salgados para Fritura' },
-      { key: 'lanchinhos', label: 'Só Lanchinho', icon: '🍔', title: 'Lista de Lanchinhos' },
-      { key: 'pizzas', label: 'Só Pizza', icon: '🍕', title: 'Lista de Mini Pizzas' },
-      { key: 'assados', label: 'Só Assados', icon: '🥐', title: 'Lista de Assados' },
-      { key: 'bolos', label: 'Só Bolo', icon: '🎂', title: 'Lista de Bolos' },
-      { key: 'doces', label: 'Só Doces', icon: '🍬', title: 'Lista de Docinhos' },
-      { key: 'infantis', label: 'Só Itens Infantis', icon: '🧸', title: 'Lista de Itens Infantis' }
+    const DEFAULT_CATEGORY_META = [
+      { key: 'salgados', label: 'Só Salgados (Fritura)', buttonLabel: 'Só Salgados', icon: '🍤', title: 'Lista de Salgados para Fritura', colorClass: 'bg-amber-500 hover:bg-amber-600 text-white' },
+      { key: 'lanchinhos', label: 'Só Lanchinho', buttonLabel: 'Só Lanchinho', icon: '🍔', title: 'Lista de Lanchinhos', colorClass: 'bg-orange-500 hover:bg-orange-600 text-white' },
+      { key: 'pizzas', label: 'Só Pizza', buttonLabel: 'Só Pizza', icon: '🍕', title: 'Lista de Mini Pizzas', colorClass: 'bg-rose-500 hover:bg-rose-600 text-white' },
+      { key: 'assados', label: 'Só Assados', buttonLabel: 'Só Assados', icon: '🥐', title: 'Lista de Assados', colorClass: 'bg-yellow-600 hover:bg-yellow-700 text-white' },
+      { key: 'bolos', label: 'Só Bolo', buttonLabel: 'Só Bolo', icon: '🎂', title: 'Lista de Bolos', colorClass: 'bg-pink-500 hover:bg-pink-600 text-white' },
+      { key: 'doces', label: 'Só Doces', buttonLabel: 'Só Doces', icon: '🍬', title: 'Lista de Docinhos', colorClass: 'bg-purple-500 hover:bg-purple-600 text-white' },
+      { key: 'infantis', label: 'Só Itens Infantis', buttonLabel: 'Só Itens Infantis', icon: '🧸', title: 'Lista de Itens Infantis', colorClass: 'bg-cyan-500 hover:bg-cyan-600 text-white' }
     ];
+    let CATEGORY_META = DEFAULT_CATEGORY_META.map(m => ({ ...m }));
     const DEFAULT_CATEGORIES = {
       salgados: ['Coxinha', 'Bolinha de queijo', 'Bolinha de carne', 'Bolinha de presunto e queijo', 'Risole', 'Kibe', 'Pastel', 'Empada', 'Enroladinho'],
       lanchinhos: ['Lanchinho de hambúrguer', 'Lanchinho de frango', 'Lanchinho de hot dog', 'Hamburguinho', 'Hot dog'],
@@ -1185,15 +1231,103 @@
       try {
         const r = JSON.parse(localStorage.getItem(CATEGORIES_STORAGE_KEY) || 'null');
         if (r && typeof r === 'object') {
+          if (Array.isArray(r.meta) && r.meta.length) {
+            CATEGORY_META = r.meta.map((m, idx) => ({
+              key: m.key || `custom_${idx}`,
+              label: m.label || m.buttonLabel || 'Categoria',
+              buttonLabel: m.buttonLabel || m.label || 'Categoria',
+              icon: m.icon || '✨',
+              title: m.title || `Lista — ${m.label || m.buttonLabel || 'Categoria'}`,
+              colorClass: m.colorClass || 'bg-teal-600 hover:bg-teal-700 text-white',
+              isCustom: Boolean(m.isCustom)
+            }));
+          } else {
+            CATEGORY_META = DEFAULT_CATEGORY_META.map(m => ({ ...m }));
+          }
+          const mapSource = (r.map && typeof r.map === 'object') ? r.map : r;
+          kitchenCategories = {};
           CATEGORY_META.forEach(m => {
-            kitchenCategories[m.key] = Array.isArray(r[m.key]) ? r[m.key] : [...DEFAULT_CATEGORIES[m.key]];
+            kitchenCategories[m.key] = Array.isArray(mapSource[m.key])
+              ? mapSource[m.key]
+              : [...(DEFAULT_CATEGORIES[m.key] || [])];
           });
         }
       } catch (e) {}
+      renderKitchenCategoryButtons();
     }
     function saveKitchenCategories() {
-      try { localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(kitchenCategories)); } catch (e) {}
-      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'kitchen_categories', { map: kitchenCategories });
+      const payload = { meta: CATEGORY_META, map: kitchenCategories };
+      try { localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(payload)); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'kitchen_categories', payload);
+      renderKitchenCategoryButtons();
+    }
+    function renderKitchenCategoryButtons() {
+      const kitchenSection = document.getElementById('view-cozinha');
+      const container = kitchenSection?.querySelector('.no-print .flex.flex-wrap.items-center.gap-2');
+      if (!container) return;
+      container.innerHTML = CATEGORY_META.map(m => {
+        const cls = m.colorClass || 'bg-teal-600 hover:bg-teal-700 text-white';
+        const btnText = m.buttonLabel || m.label;
+        return `<button type="button" onclick="openCategoryModal('${m.key}')" class="h-9 px-3 rounded-xl ${cls} text-xs font-bold transition">${m.icon || '✨'} ${btnText}</button>`;
+      }).join('');
+    }
+    function addKitchenCategoryButton(e) {
+      e.preventDefault();
+      const icon = (document.getElementById('new-cat-icon')?.value || '✨').trim() || '✨';
+      const rawLabel = (document.getElementById('new-cat-label')?.value || '').trim();
+      if (!rawLabel) return;
+      const rawItems = (document.getElementById('new-cat-items')?.value || '').trim();
+      const items = rawItems ? rawItems.split(',').map(s => s.trim()).filter(Boolean) : [];
+      const slug = rawLabel.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'cat';
+      const key = `custom_${slug}_${Date.now().toString().slice(-4)}`;
+      const displayLabel = /^s[oó]\s+/i.test(rawLabel) ? rawLabel : `Só ${rawLabel}`;
+      CATEGORY_META.push({
+        key,
+        label: displayLabel,
+        buttonLabel: displayLabel,
+        icon,
+        title: `Lista — ${displayLabel}`,
+        colorClass: 'bg-teal-600 hover:bg-teal-700 text-white',
+        isCustom: true
+      });
+      kitchenCategories[key] = items;
+      saveKitchenCategories();
+      renderCategoriesSettings();
+      e.target.reset();
+      const iconEl = document.getElementById('new-cat-icon');
+      if (iconEl) iconEl.value = '✨';
+      showToast(`Botão "${icon} ${displayLabel}" adicionado na Cozinha!`);
+    }
+    function editKitchenCategoryTitle(key) {
+      const meta = CATEGORY_META.find(m => m.key === key);
+      if (!meta) return;
+      const inpTitle = document.getElementById('cat-title-input-' + key);
+      const inpIcon = document.getElementById('cat-icon-input-' + key);
+      const nextTitle = (inpTitle?.value || '').trim();
+      const nextIcon = (inpIcon?.value || meta.icon || '✨').trim() || '✨';
+      if (!nextTitle) return;
+      meta.icon = nextIcon;
+      meta.label = nextTitle;
+      meta.buttonLabel = nextTitle;
+      meta.title = `Lista — ${nextTitle}`;
+      saveKitchenCategories();
+      renderCategoriesSettings();
+      showToast('Título da categoria atualizado!');
+    }
+    function removeKitchenCategoryButton(key) {
+      const meta = CATEGORY_META.find(m => m.key === key);
+      if (!meta) return;
+      openDeleteConfirmModal(
+        'Remover Botão da Cozinha?',
+        `Deseja remover o botão e a caixa "${meta.icon} ${meta.label}"?`,
+        () => {
+          CATEGORY_META = CATEGORY_META.filter(m => m.key !== key);
+          delete kitchenCategories[key];
+          saveKitchenCategories();
+          renderCategoriesSettings();
+          showToast('Categoria removida!');
+        }
+      );
     }
     function addCategoryKeyword(e, key) {
       e.preventDefault();
@@ -1216,6 +1350,7 @@
       renderCategoriesSettings();
     }
     function resetDefaultCategories() {
+      CATEGORY_META = DEFAULT_CATEGORY_META.map(m => ({ ...m }));
       kitchenCategories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
       saveKitchenCategories();
       renderCategoriesSettings();
@@ -1226,11 +1361,15 @@
       if (!grid) return;
       grid.innerHTML = CATEGORY_META.map(m => {
         const list = kitchenCategories[m.key] || [];
+        const safeLabel = String(m.label || '').replace(/"/g, '&quot;');
+        const safeIcon = String(m.icon || '✨').replace(/"/g, '&quot;');
         return `
           <div class="p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs font-extrabold uppercase text-aqua-900">${m.icon} ${m.label}</h3>
-              <span class="px-2 py-0.5 rounded-full bg-white border border-aqua-200 text-[10px] font-bold text-aqua-800">${list.length}</span>
+            <div class="flex items-center gap-1.5">
+              <input id="cat-icon-input-${m.key}" type="text" maxlength="4" value="${safeIcon}" aria-label="Ícone da categoria" class="w-11 h-8 px-1 rounded-lg bg-white border border-aqua-200 text-xs text-center font-bold focus:outline-none focus:border-aqua-500" />
+              <input id="cat-title-input-${m.key}" type="text" value="${safeLabel}" aria-label="Título da categoria" class="flex-1 min-w-0 h-8 px-2.5 rounded-lg bg-white border border-aqua-200 text-xs font-extrabold text-aqua-900 focus:outline-none focus:border-aqua-500" />
+              <button type="button" onclick="editKitchenCategoryTitle('${m.key}')" title="Salvar título" class="h-8 px-2.5 rounded-lg bg-aqua-500 hover:bg-aqua-600 text-white text-[11px] font-bold shrink-0">💾</button>
+              <button type="button" onclick="removeKitchenCategoryButton('${m.key}')" title="Remover botão" class="h-8 px-2 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-[11px] font-bold shrink-0">🗑️</button>
             </div>
             <form onsubmit="addCategoryKeyword(event,'${m.key}')" class="flex gap-1.5">
               <input id="cat-kw-input-${m.key}" type="text" required placeholder="Ex.: Coxinha, Frango..." class="flex-1 min-w-0 h-8 px-2.5 rounded-xl bg-white border border-aqua-200 text-xs focus:outline-none focus:border-aqua-500" />
@@ -1882,6 +2021,7 @@
               </div>
               <span class="text-xs font-bold text-slate-700">${o.customer}</span>
             </div>
+            <div class="text-[11px] font-extrabold text-amber-900">${o.kitName || 'Kit'}</div>
             <div class="text-xs text-slate-800 whitespace-pre-line pl-1">${lines.join('\n')}</div>
           </div>`;
       }).filter(Boolean);
@@ -2418,8 +2558,20 @@
         });
         bindSync('settings', 'kitchen_categories', (d) => {
           if (d.map && typeof d.map === 'object') {
+            if (Array.isArray(d.meta) && d.meta.length) {
+              CATEGORY_META = d.meta.map((m, idx) => ({
+                key: m.key || `custom_${idx}`,
+                label: m.label || m.buttonLabel || 'Categoria',
+                buttonLabel: m.buttonLabel || m.label || 'Categoria',
+                icon: m.icon || '✨',
+                title: m.title || `Lista — ${m.label || m.buttonLabel || 'Categoria'}`,
+                colorClass: m.colorClass || 'bg-teal-600 hover:bg-teal-700 text-white',
+                isCustom: Boolean(m.isCustom)
+              }));
+            }
             kitchenCategories = d.map;
-            try { localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(kitchenCategories)); } catch (e) {}
+            try { localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify({ meta: CATEGORY_META, map: kitchenCategories })); } catch (e) {}
+            renderKitchenCategoryButtons();
             renderCategoriesSettings();
           }
         });
