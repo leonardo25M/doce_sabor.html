@@ -126,8 +126,8 @@
     </div>
   </header>
 
-  <!-- Tela de Login (Opcional - Apenas se quiser sincronizar na nuvem) -->
-  <section id="auth-gate" class="hidden flex-1 max-w-md w-full mx-auto px-3 sm:px-6 py-10 flex items-center justify-center">
+  <!-- Tela de Login (Obrigatória - Acesso via Firebase Authentication) -->
+  <section id="auth-gate" class="flex-1 max-w-md w-full mx-auto px-3 sm:px-6 py-10 flex items-center justify-center">
     <form id="auth-login-form" onsubmit="window._cloudSignIn && window._cloudSignIn(event)"
       class="w-full bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
       <div class="space-y-1">
@@ -241,6 +241,46 @@
           </div>
         </div>
 
+        <!-- Colar informações do Kit Festa (Bloco de Notas / WhatsApp) -->
+        <div class="p-3.5 rounded-2xl bg-aqua-50/50 border border-aqua-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="f-items" class="text-xs font-bold uppercase text-aqua-900">🎉 Kit Festa (Itens, Quantidades e Valores)</label>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="clearPastedKitData()"
+                class="h-8 px-2.5 rounded-xl bg-white hover:bg-slate-100 border border-aqua-200 text-slate-600 text-xs font-bold transition">
+                Limpar
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="space-y-1 sm:col-span-2">
+              <label for="f-items" class="text-xs font-bold uppercase text-aqua-800">Itens do Kit *</label>
+              <textarea id="f-items" rows="4" required placeholder="Ex.: 1 Bolo 2kg&#10;50 Coxinha&#10;50 Bolinha de queijo&#10;20 Lanchinho de frango&#10;10 Mini pizza de queijo"
+                class="w-full p-3 rounded-xl bg-white border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500"></textarea>
+            </div>
+            <div class="space-y-1">
+              <label for="f-price" class="text-xs font-bold uppercase text-aqua-800">Valor Dinheiro / Pix (R$) *</label>
+              <input id="f-price" type="number" step="0.01" min="0" required oninput="updateCardPricePreview()" placeholder="0,00"
+                class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-emerald-900 focus:outline-none focus:border-aqua-500" />
+            </div>
+            <div class="space-y-1">
+              <label for="f-price-card" class="text-xs font-bold uppercase text-aqua-800">Valor Cartão (R$)</label>
+              <input id="f-price-card" type="number" step="0.01" min="0" oninput="onManualCardPriceInput()" placeholder="Calculado pela taxa"
+                class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-indigo-900 focus:outline-none focus:border-aqua-500" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div id="f-card-fee-preview" class="text-[11px] font-semibold text-indigo-800 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl">
+              Taxa da maquininha: <span id="lbl-card-fee">4,99%</span>
+            </div>
+          </div>
+          <p id="paste-kit-feedback" class="hidden text-[11px] font-semibold text-emerald-700"></p>
+        </div>
+
+        <!-- Campos ocultos mantidos para compatibilidade de salvamento -->
+        <input id="f-kit-name" type="hidden" value="Kit Festa" />
+        <input id="f-delivery-fee" type="hidden" value="0" />
+
         <!-- Calendário e Grade de Horários -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200">
           <div class="lg:col-span-7 space-y-3">
@@ -262,7 +302,7 @@
 
           <div class="lg:col-span-5 space-y-3">
             <div class="space-y-1">
-              <label for="f-time" class="text-xs font-bold uppercase text-aqua-900">⏰ Horário *</label>
+              <label for="f-time" class="text-xs font-bold uppercase text-aqua-800">⏰ Horário do Agendamento *</label>
               <input id="f-time" type="time" required oninput="onManualTimeChange(this.value)"
                 class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
             </div>
@@ -404,17 +444,17 @@
           <div class="border-b border-aqua-100 pb-3 flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-2xl bg-aqua-100 text-aqua-800 flex items-center justify-center text-base shrink-0">💳</div>
             <div>
-              <h2 class="text-base font-extrabold text-aqua-900 leading-tight">Taxa Única de Cartão</h2>
-              <p class="text-[11px] text-slate-500">Débito e Crédito calculados sobre Dinheiro / Pix.</p>
+              <h2 class="text-base font-extrabold text-aqua-900 leading-tight">Taxa da Maquininha (Cartão)</h2>
+              <p class="text-[11px] text-slate-500">Calcula automaticamente o valor no cartão sobre Dinheiro / Pix.</p>
             </div>
           </div>
           <div class="space-y-3">
             <div class="space-y-1">
-              <label for="cfg-card-fee" class="text-xs font-bold uppercase text-aqua-800">Taxa Cartão (%)</label>
+              <label for="cfg-card-fee" class="text-xs font-bold uppercase text-aqua-800">Taxa da Maquininha (%)</label>
               <input id="cfg-card-fee" type="number" step="0.01" min="0" placeholder="Ex.: 4.99" class="w-full h-11 px-3.5 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
             </div>
             <button type="button" onclick="saveFeeSettings()" class="w-full h-10 px-5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition">
-              💾 Salvar Taxa de Cartão
+              💾 Salvar Taxa da Maquininha
             </button>
           </div>
         </div>
@@ -642,6 +682,7 @@
         <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
           <div class="text-[11px] font-bold uppercase text-emerald-700">💵 Valor Total (Dinheiro / Pix)</div>
           <div id="stat-total-cash" class="text-2xl font-extrabold text-emerald-800 mt-1">R$ 0,00</div>
+          <div id="stat-cash-pix-breakdown" class="text-[11px] font-semibold text-slate-500 mt-1">💵 Nota: R$ 0,00 • 💠 Pix: R$ 0,00</div>
         </div>
         <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4">
           <div class="text-[11px] font-bold uppercase text-indigo-700">💳 Valor Total (Cartão)</div>
@@ -653,18 +694,29 @@
       <div class="grid grid-cols-1 gap-4 print-area">
         <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div class="text-[11px] font-bold uppercase text-aqua-700">🎯 Ticket Médio (Dinheiro/Pix)</div>
+            <div class="text-[11px] font-bold uppercase text-aqua-700">🎯 Ticket Médio (Dinheiro / Pix)</div>
+            <div id="stat-ticket-cash-pix" class="text-xs font-extrabold text-aqua-900 mt-1">Nota: R$ 0,00 • Pix: R$ 0,00 • Geral: R$ 0,00</div>
             <div id="stat-month-compare" class="text-xs text-slate-500 mt-0.5">Selecione um mês para comparar</div>
           </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <button id="stat-paid-cash-card" type="button" onclick="togglePaymentDetails('cash')"
             class="w-full text-left p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 space-y-1 transition cursor-pointer">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-[11px] font-bold uppercase text-emerald-800">💵 Pago em Dinheiro / Pix</div>
+              <div class="text-[11px] font-bold uppercase text-emerald-800">💵 Pago em Dinheiro (Nota)</div>
               <span id="stat-paid-cash-chevron" class="text-[10px] font-extrabold text-emerald-700">Ver lista ▾</span>
             </div>
             <div id="stat-paid-cash-total" class="text-2xl font-extrabold text-emerald-900">R$ 0,00</div>
             <div id="stat-paid-cash-count" class="text-[11px] font-semibold text-emerald-700">0 pedido(s) marcado(s)</div>
+          </button>
+          <button id="stat-paid-pix-card" type="button" onclick="togglePaymentDetails('pix')"
+            class="w-full text-left p-4 rounded-2xl bg-teal-50 hover:bg-teal-100/80 border border-teal-200 space-y-1 transition cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[11px] font-bold uppercase text-teal-800">💠 Pago via Pix</div>
+              <span id="stat-paid-pix-chevron" class="text-[10px] font-extrabold text-teal-700">Ver lista ▾</span>
+            </div>
+            <div id="stat-paid-pix-total" class="text-2xl font-extrabold text-teal-900">R$ 0,00</div>
+            <div id="stat-paid-pix-count" class="text-[11px] font-semibold text-teal-700">0 pedido(s) marcado(s)</div>
           </button>
           <button id="stat-paid-card-card" type="button" onclick="togglePaymentDetails('card')"
             class="w-full text-left p-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100/80 border border-indigo-200 space-y-1 transition cursor-pointer">
@@ -678,7 +730,7 @@
           <button id="stat-paid-split-card" type="button" onclick="togglePaymentDetails('split')"
             class="w-full text-left p-4 rounded-2xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 space-y-1 transition cursor-pointer">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-[11px] font-bold uppercase text-amber-800">💵 + 💳 Dinheiro e Cartão</div>
+              <div class="text-[11px] font-bold uppercase text-amber-800">💵/💠 + 💳 Dividido</div>
               <span id="stat-paid-split-chevron" class="text-[10px] font-extrabold text-amber-700">Ver lista ▾</span>
             </div>
             <div id="stat-paid-split-total" class="text-2xl font-extrabold text-amber-900">R$ 0,00</div>
@@ -881,9 +933,14 @@
       <form onsubmit="saveSplitPayment(event)" class="space-y-3">
         <input id="sp-order-id" type="hidden" value="" />
         <div class="space-y-1">
-          <label for="sp-cash" class="text-xs font-bold uppercase text-emerald-800">💵 Quanto em Dinheiro / Pix (R$)</label>
+          <label for="sp-cash" class="text-xs font-bold uppercase text-emerald-800">💵 Quanto em Dinheiro / Nota (R$)</label>
           <input id="sp-cash" type="number" step="0.01" min="0" placeholder="0,00"
             class="w-full h-10 px-3 rounded-xl bg-white border border-emerald-200 text-sm font-bold text-emerald-900 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="space-y-1">
+          <label for="sp-pix" class="text-xs font-bold uppercase text-teal-800">💠 Quanto via Pix (R$)</label>
+          <input id="sp-pix" type="number" step="0.01" min="0" placeholder="0,00"
+            class="w-full h-10 px-3 rounded-xl bg-white border border-teal-200 text-sm font-bold text-teal-900 focus:outline-none focus:border-teal-500" />
         </div>
         <div class="space-y-1">
           <label for="sp-card" class="text-xs font-bold uppercase text-indigo-800">💳 Quanto no Cartão (R$)</label>
@@ -1084,13 +1141,6 @@
       renderTimeSlots();
       showToast(`Horário ${t} removido!`);
     }
-    function resetDefaultTimeSlots() {
-      TIME_SLOTS = [...DEFAULT_TIME_SLOTS];
-      saveTimeSlots();
-      renderTimeSlotsSettings();
-      renderTimeSlots();
-      showToast('Horários padrão restaurados!');
-    }
     function renderTimeSlotsSettings() {
       const el = document.getElementById('cfg-time-slots-list');
       if (!el) return;
@@ -1149,367 +1199,37 @@
     }
     function updateFeeLabels() {
       const i = document.getElementById('cfg-card-fee'); if (i) i.value = fees.card;
-      const l = document.getElementById('lbl-card-fee'); if (l) l.textContent = `(taxa única ${fees.card.toFixed(2).replace('.', ',')}%)`;
+      const l = document.getElementById('lbl-card-fee'); if (l) l.textContent = `${Number(fees.card || 0).toFixed(2).replace('.', ',')}%`;
     }
-    function updateCardPricePreview() {
+    function getSelectedOrderPaymentMethod() {
+      const checked = document.querySelector('input[name="f-payment-method"]:checked');
+      return checked ? checked.value : 'Dinheiro';
+    }
+    function onOrderPaymentMethodChange() {
+      updateCardPricePreview();
+    }
+    let cardPriceManualOverride = false;
+    function onManualCardPriceInput() {
+      const cEl = document.getElementById('f-price-card');
+      cardPriceManualOverride = Boolean(cEl && cEl.value !== '');
+      updateCardPricePreview(true);
+    }
+    function updateCardPricePreview(keepManual = false) {
       const base = parseFloat(document.getElementById('f-price')?.value) || 0;
       const cEl = document.getElementById('f-price-card');
-      if (cEl) cEl.value = base > 0 ? calcWithFee(base, fees.card).toFixed(2) : '';
-    }
-
-    function loadWhatsappTemplate() {
-      try { const r = localStorage.getItem(WHATSAPP_TEMPLATE_KEY); if (r && r.trim()) whatsappTemplate = r; } catch (e) {}
-      const el = document.getElementById('cfg-whatsapp-msg'); if (el) el.value = whatsappTemplate;
-    }
-    function saveWhatsappTemplate() {
-      whatsappTemplate = (document.getElementById('cfg-whatsapp-msg').value || '').trim() || DEFAULT_WHATSAPP_TEMPLATE;
-      try { localStorage.setItem(WHATSAPP_TEMPLATE_KEY, whatsappTemplate); } catch (e) {}
-      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'whatsapp', { template: whatsappTemplate });
-      renderDelivery(); showToast('Mensagem salva!');
-    }
-    function resetWhatsappTemplate() { whatsappTemplate = DEFAULT_WHATSAPP_TEMPLATE; saveWhatsappTemplate(); }
-    function loadStartDeliveryTemplate() {
-      try { const r = localStorage.getItem(START_DELIVERY_TEMPLATE_KEY); if (r && r.trim()) startDeliveryTemplate = r; } catch (e) {}
-      const el = document.getElementById('cfg-start-delivery-msg'); if (el) el.value = startDeliveryTemplate;
-    }
-    function saveStartDeliveryTemplate() {
-      startDeliveryTemplate = (document.getElementById('cfg-start-delivery-msg').value || '').trim() || START_DELIVERY_TEMPLATE;
-      try { localStorage.setItem(START_DELIVERY_TEMPLATE_KEY, startDeliveryTemplate); } catch (e) {}
-      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'start_delivery_whatsapp', { template: startDeliveryTemplate });
-      renderDelivery(); showToast('Mensagem de Iniciar Entrega salva!');
-    }
-    function resetStartDeliveryTemplate() { startDeliveryTemplate = START_DELIVERY_TEMPLATE; saveStartDeliveryTemplate(); }
-
-    function buildWaLink(o, tpl) {
-      const digits = String(o.phone || '').replace(/\D/g, '');
-      const phone = digits.length > 0 && digits.length <= 11 ? '55' + digits : digits;
-      const pr = getOrderPrices(o);
-      const addr = `${o.address}${o.neighborhood ? ', ' + o.neighborhood : ''}${o.complement ? ' (' + o.complement + ')' : ''}`;
-      const msg = (tpl || DEFAULT_WHATSAPP_TEMPLATE)
-        .replace(/\{cliente\}/g, o.customer || '').replace(/\{kit\}/g, o.kitName || '')
-        .replace(/\{endereco\}/g, addr).replace(/\{horario\}/g, o.time || '')
-        .replace(/\{dinheiro\}/g, formatMoney(pr.cash)).replace(/\{cartao\}/g, formatMoney(pr.card))
-        .replace(/\{taxa\}/g, formatMoney(o.deliveryFee || 0));
-      return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
-    }
-    const buildWhatsappUrl = o => buildWaLink(o, whatsappTemplate);
-    const buildStartDeliveryWhatsappUrl = o => buildWaLink(o, startDeliveryTemplate);
-    function hasValidPhone(phone) { return String(phone || '').replace(/\D/g, '').length >= 10; }
-    function handleWhatsappClick(e, id, mode) {
-      const o = orders.find(x => x.id === id);
-      if (!o || !hasValidPhone(o.phone)) { e.preventDefault(); showToast('Telefone do cliente vazio ou incompleto.'); return false; }
-      e.currentTarget.href = mode === 'start' ? buildStartDeliveryWhatsappUrl(o) : buildWhatsappUrl(o);
-      return true;
-    }
-
-    function loadOrders() { try { const r = localStorage.getItem(STORAGE_KEY); orders = r ? JSON.parse(r) : [...SAMPLE_ORDERS]; } catch (e) { orders = [...SAMPLE_ORDERS]; } }
-    function saveOrders() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); } catch (e) {} if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'orders', { list: orders }); }
-    function loadPresets() { try { const r = localStorage.getItem(PRESETS_STORAGE_KEY); presets = r ? JSON.parse(r) : [...DEFAULT_PRESETS]; } catch (e) { presets = [...DEFAULT_PRESETS]; } }
-    function savePresets() { try { localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(presets)); } catch (e) {} if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'presets', { list: presets }); }
-    function loadCatalog() { try { const r = localStorage.getItem(CATALOG_STORAGE_KEY); catalog = r ? JSON.parse(r) : [...DEFAULT_CATALOG]; } catch (e) { catalog = [...DEFAULT_CATALOG]; } }
-    function saveCatalog() { try { localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(catalog)); } catch (e) {} if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'catalog', { list: catalog }); }
-    function loadNeighborhoods() { try { const r = localStorage.getItem(NEIGHBORHOODS_STORAGE_KEY); neighborhoods = r ? JSON.parse(r) : []; } catch (e) { neighborhoods = []; } }
-    function saveNeighborhoods() { try { localStorage.setItem(NEIGHBORHOODS_STORAGE_KEY, JSON.stringify(neighborhoods)); } catch (e) {} if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'neighborhoods', { list: neighborhoods }); }
-
-    function normalizeStockKey(name) { return String(name || '').trim().toLowerCase(); }
-    function loadStock() { try { const r = JSON.parse(localStorage.getItem(STOCK_STORAGE_KEY) || 'null'); if (r && typeof r === 'object') stockMap = r; } catch (e) { stockMap = {}; } }
-    function saveStock() { try { localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(stockMap)); } catch (e) {} if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'stock', { map: stockMap }); }
-    function getStockQty(name) {
-      const target = normalizeStockKey(name);
-      const found = Object.keys(stockMap).find(k => normalizeStockKey(k) === target);
-      return found !== undefined ? (Number(stockMap[found]) || 0) : null;
-    }
-    function addOrUpdateStockItem(e) {
-      e.preventDefault();
-      const name = (document.getElementById('stock-new-name')?.value || '').trim();
-      const qty = Math.max(0, parseInt(document.getElementById('stock-new-qty')?.value, 10) || 0);
-      if (!name) return;
-      const target = normalizeStockKey(name);
-      const existing = Object.keys(stockMap).find(k => normalizeStockKey(k) === target);
-      if (existing) stockMap[existing] = qty; else stockMap[name] = qty;
-      saveStock(); renderStockSettings(); renderKitchen();
-      e.target.reset();
-      showToast(`Estoque de ${name} atualizado!`);
-    }
-    function updateStockInline(name, val) {
-      const qty = Math.max(0, parseInt(val, 10) || 0);
-      stockMap[name] = qty;
-      saveStock(); renderKitchen();
-    }
-    function deleteStockItem(name) {
-      delete stockMap[name];
-      saveStock(); renderStockSettings(); renderKitchen();
-      showToast(`Item ${name} removido do estoque!`);
-    }
-    function renderStockSettings() {
-      const el = document.getElementById('cfg-stock-list');
-      if (!el) return;
-      const entries = Object.entries(stockMap).sort((a, b) => a[0].localeCompare(b[0]));
-      el.innerHTML = entries.length
-        ? entries.map(([name, qty]) => {
-            const safe = name.replace(/'/g, "\\'");
-            return `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs">
-              <span class="font-semibold text-aqua-900 truncate">${name}</span>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <input type="number" min="0" value="${Number(qty) || 0}" onchange="updateStockInline('${safe}', this.value)" class="w-16 h-7 px-2 text-center rounded-lg bg-white border border-aqua-200 text-xs font-bold text-aqua-900" />
-                <button type="button" onclick="deleteStockItem('${safe}')" class="text-slate-400 hover:text-red-500 font-bold text-sm leading-none">&times;</button>
-              </div>
-            </div>`;
-          }).join('')
-        : '<div class="col-span-full text-xs text-slate-400">Nenhum item no estoque cadastrado ainda.</div>';
-    }
-    function loadKitchenCategories() {
-      try {
-        const r = JSON.parse(localStorage.getItem(CATEGORIES_STORAGE_KEY) || 'null');
-        if (r && typeof r === 'object') {
-          if (Array.isArray(r.meta) && r.meta.length) {
-            CATEGORY_META = r.meta.map((m, idx) => ({
-              key: m.key || `custom_${idx}`,
-              label: m.label || m.buttonLabel || 'Categoria',
-              buttonLabel: m.buttonLabel || m.label || 'Categoria',
-              icon: m.icon || '✨',
-              title: m.title || `Lista — ${m.label || m.buttonLabel || 'Categoria'}`,
-              colorClass: m.colorClass || 'bg-teal-600 hover:bg-teal-700 text-white',
-              isCustom: Boolean(m.isCustom)
-            }));
-          } else {
-            CATEGORY_META = DEFAULT_CATEGORY_META.map(m => ({ ...m }));
-          }
-          const mapSource = (r.map && typeof r.map === 'object') ? r.map : r;
-          kitchenCategories = {};
-          CATEGORY_META.forEach(m => {
-            kitchenCategories[m.key] = Array.isArray(mapSource[m.key])
-              ? mapSource[m.key]
-              : [...(DEFAULT_CATEGORIES[m.key] || [])];
-          });
-        }
-      } catch (e) {}
-      renderKitchenCategoryButtons();
-    }
-    function saveKitchenCategories() {
-      const payload = { meta: CATEGORY_META, map: kitchenCategories };
-      try { localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(payload)); } catch (e) {}
-      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'kitchen_categories', payload);
-      renderKitchenCategoryButtons();
-    }
-    function renderKitchenCategoryButtons() {
-      const kitchenSection = document.getElementById('view-cozinha');
-      const container = kitchenSection?.querySelector('.no-print .flex.flex-wrap.items-center.gap-2');
-      if (!container) return;
-      container.innerHTML = CATEGORY_META.map(m => {
-        const cls = m.colorClass || 'bg-teal-600 hover:bg-teal-700 text-white';
-        const btnText = m.buttonLabel || m.label;
-        return `<button type="button" onclick="openCategoryModal('${m.key}')" class="h-9 px-3 rounded-xl ${cls} text-xs font-bold transition">${m.icon || '✨'} ${btnText}</button>`;
-      }).join('');
-    }
-    function addKitchenCategoryButton(e) {
-      e.preventDefault();
-      const icon = (document.getElementById('new-cat-icon')?.value || '✨').trim() || '✨';
-      const rawLabel = (document.getElementById('new-cat-label')?.value || '').trim();
-      const selectedColor = (document.getElementById('new-cat-color')?.value || 'bg-teal-600 hover:bg-teal-700 text-white').trim();
-      if (!rawLabel) return;
-      const rawItems = (document.getElementById('new-cat-items')?.value || '').trim();
-      const items = rawItems ? rawItems.split(',').map(s => s.trim()).filter(Boolean) : [];
-      const colorClass = (document.getElementById('new-cat-color')?.value || 'bg-teal-600 hover:bg-teal-700 text-white').trim();
-      const slug = rawLabel.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'cat';
-      const key = `custom_${slug}_${Date.now().toString().slice(-4)}`;
-      const displayLabel = /^s[oó]\s+/i.test(rawLabel) ? rawLabel : `Só ${rawLabel}`;
-      CATEGORY_META.push({
-        key,
-        label: displayLabel,
-        buttonLabel: displayLabel,
-        icon,
-        title: `Lista — ${displayLabel}`,
-        colorClass,
-        isCustom: true
-      });
-      kitchenCategories[key] = items;
-      saveKitchenCategories();
-      renderCategoriesSettings();
-      e.target.reset();
-      const iconEl = document.getElementById('new-cat-icon');
-      if (iconEl) iconEl.value = '✨';
-      const colorEl = document.getElementById('new-cat-color');
-      if (colorEl) colorEl.value = 'bg-teal-600 hover:bg-teal-700 text-white';
-      showToast(`Botão "${icon} ${displayLabel}" adicionado na Cozinha!`);
-    }
-    function editKitchenCategoryTitle(key) {
-      const meta = CATEGORY_META.find(m => m.key === key);
-      if (!meta) return;
-      const inpTitle = document.getElementById('cat-title-input-' + key);
-      const inpIcon = document.getElementById('cat-icon-input-' + key);
-      const selColor = document.getElementById('cat-color-input-' + key);
-      const nextTitle = (inpTitle?.value || '').trim();
-      const nextIcon = (inpIcon?.value || meta.icon || '✨').trim() || '✨';
-      if (!nextTitle) return;
-      meta.icon = nextIcon;
-      meta.label = nextTitle;
-      meta.buttonLabel = nextTitle;
-      meta.title = `Lista — ${nextTitle}`;
-      if (selColor && selColor.value) meta.colorClass = selColor.value;
-      saveKitchenCategories();
-      renderCategoriesSettings();
-      showToast('Título da categoria atualizado!');
-    }
-    function removeKitchenCategoryButton(key) {
-      const meta = CATEGORY_META.find(m => m.key === key);
-      if (!meta) return;
-      openDeleteConfirmModal(
-        'Remover Botão da Cozinha?',
-        `Deseja remover o botão e a caixa "${meta.icon} ${meta.label}"?`,
-        () => {
-          CATEGORY_META = CATEGORY_META.filter(m => m.key !== key);
-          delete kitchenCategories[key];
-          saveKitchenCategories();
-          renderCategoriesSettings();
-          showToast('Categoria removida!');
-        }
-      );
-    }
-    function addCategoryKeyword(e, key) {
-      e.preventDefault();
-      const inp = document.getElementById('cat-kw-input-' + key);
-      const val = (inp?.value || '').trim();
-      if (!val) return;
-      kitchenCategories[key] = kitchenCategories[key] || [];
-      if (!kitchenCategories[key].some(x => x.toLowerCase() === val.toLowerCase())) {
-        kitchenCategories[key].push(val);
-        saveKitchenCategories();
-        renderCategoriesSettings();
-        showToast(`"${val}" vinculado à categoria!`);
+      const method = getSelectedOrderPaymentMethod();
+      const autoCardVal = base > 0 ? calcWithFee(base, fees.card) : 0;
+      if (cEl && !keepManual && !cardPriceManualOverride) {
+        cEl.value = base > 0 ? autoCardVal.toFixed(2) : '';
       }
-      if (inp) inp.value = '';
-    }
-    function removeCategoryKeyword(key, idx) {
-      if (!Array.isArray(kitchenCategories[key])) return;
-      kitchenCategories[key].splice(idx, 1);
-      saveKitchenCategories();
-      renderCategoriesSettings();
-    }
-    function resetDefaultCategories() {
-      CATEGORY_META = DEFAULT_CATEGORY_META.map(m => ({ ...m }));
-      kitchenCategories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
-      saveKitchenCategories();
-      renderCategoriesSettings();
-      showToast('Categorias padrão restauradas!');
-    }
-    function renderCategoriesSettings() {
-      const grid = document.getElementById('cfg-categories-grid');
-      if (!grid) return;
-      grid.innerHTML = CATEGORY_META.map(m => {
-        const list = kitchenCategories[m.key] || [];
-        const safeLabel = String(m.label || '').replace(/"/g, '&quot;');
-        const safeIcon = String(m.icon || '✨').replace(/"/g, '&quot;');
-        const colorOptions = [
-          ['bg-amber-500 hover:bg-amber-600 text-white', 'Âmbar'],
-          ['bg-orange-500 hover:bg-orange-600 text-white', 'Laranja'],
-          ['bg-rose-500 hover:bg-rose-600 text-white', 'Rosa Escuro'],
-          ['bg-yellow-600 hover:bg-yellow-700 text-white', 'Mostarda'],
-          ['bg-pink-500 hover:bg-pink-600 text-white', 'Rosa'],
-          ['bg-purple-500 hover:bg-purple-600 text-white', 'Roxo'],
-          ['bg-cyan-500 hover:bg-cyan-600 text-white', 'Ciano'],
-          ['bg-teal-600 hover:bg-teal-700 text-white', 'Teal'],
-          ['bg-emerald-600 hover:bg-emerald-700 text-white', 'Verde'],
-          ['bg-sky-600 hover:bg-sky-700 text-white', 'Azul'],
-          ['bg-indigo-600 hover:bg-indigo-700 text-white', 'Índigo'],
-          ['bg-slate-700 hover:bg-slate-800 text-white', 'Cinza']
-        ];
-        const colorSelectHtml = `<select id="cat-color-input-${m.key}" aria-label="Cor da categoria" class="h-8 px-1.5 rounded-lg bg-white border border-aqua-200 text-[11px] font-bold focus:outline-none focus:border-aqua-500 shrink-0">${colorOptions.map(([val, lbl]) => `<option value="${val}" ${m.colorClass === val ? 'selected' : ''}>${lbl}</option>`).join('')}</select>`;
-        return `
-          <div class="p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200 space-y-3">
-            <div class="flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
-              <input id="cat-icon-input-${m.key}" type="text" maxlength="4" value="${safeIcon}" aria-label="Ícone da categoria" class="w-11 h-8 px-1 rounded-lg bg-white border border-aqua-200 text-xs text-center font-bold focus:outline-none focus:border-aqua-500" />
-              <input id="cat-title-input-${m.key}" type="text" value="${safeLabel}" aria-label="Título da categoria" class="flex-1 min-w-[110px] h-8 px-2.5 rounded-lg bg-white border border-aqua-200 text-xs font-extrabold text-aqua-900 focus:outline-none focus:border-aqua-500" />
-              ${colorSelectHtml}
-              <button type="button" onclick="editKitchenCategoryTitle('${m.key}')" title="Salvar título e cor" class="h-8 px-2.5 rounded-lg bg-aqua-500 hover:bg-aqua-600 text-white text-[11px] font-bold shrink-0">💾</button>
-              <button type="button" onclick="removeKitchenCategoryButton('${m.key}')" title="Remover botão" class="h-8 px-2 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-[11px] font-bold shrink-0">🗑️</button>
-            </div>
-            <form onsubmit="addCategoryKeyword(event,'${m.key}')" class="flex gap-1.5">
-              <input id="cat-kw-input-${m.key}" type="text" required placeholder="Ex.: Coxinha, Frango..." class="flex-1 min-w-0 h-8 px-2.5 rounded-xl bg-white border border-aqua-200 text-xs focus:outline-none focus:border-aqua-500" />
-              <button type="submit" class="h-8 px-2.5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shrink-0">➕</button>
-            </form>
-            <div class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto">
-              ${list.length
-                ? list.map((kw, i) => `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white border border-aqua-200 text-[11px] font-semibold text-aqua-900">${kw}<button type="button" onclick="removeCategoryKeyword('${m.key}',${i})" class="text-slate-400 hover:text-red-500 font-bold leading-none">&times;</button></span>`).join('')
-                : '<span class="text-[11px] text-slate-400">Nenhum item vinculado.</span>'}
-            </div>
-          </div>`;
-      }).join('');
-    }
-    function matchesCategory(line, key) {
-      const kws = kitchenCategories[key] || [];
-      if (!kws.length) return false;
-      const lower = String(line || '').toLowerCase();
-      return kws.some(kw => kw && lower.includes(String(kw).toLowerCase()));
-    }
-    function loadBackupConfig() {
-      try {
-        const r = JSON.parse(localStorage.getItem(BACKUP_CFG_KEY) || 'null');
-        if (r && typeof r === 'object') backupConfig = { frequency: r.frequency || 'off', lastBackupAt: Number(r.lastBackupAt) || 0 };
-      } catch (e) {}
-      updateBackupUI();
-    }
-    function saveAutoBackupSettings(val) {
-      backupConfig.frequency = val || document.getElementById('cfg-auto-backup')?.value || document.getElementById('cfg-auto-backup-ger')?.value || 'weekly';
-      try { localStorage.setItem(BACKUP_CFG_KEY, JSON.stringify(backupConfig)); } catch (e) {}
-      updateBackupUI(); checkAutoBackupDue(); showToast('Backup automático salvo!');
-    }
-    function updateBackupUI() {
-      const s = document.getElementById('cfg-auto-backup'); if (s) s.value = backupConfig.frequency;
-      const sg = document.getElementById('cfg-auto-backup-ger'); if (sg) sg.value = backupConfig.frequency;
-      const txt = backupConfig.lastBackupAt ? new Date(backupConfig.lastBackupAt).toLocaleString('pt-BR') : 'Nunca realizado';
-      const l = document.getElementById('last-backup-label'); if (l) l.textContent = txt;
-      const lg = document.getElementById('last-backup-label-ger'); if (lg) lg.textContent = txt;
-    }
-    function exportBackupJson(mode = 'manual') {
-      const blob = new Blob([JSON.stringify({ app: 'Doce Sabor', exportedAt: new Date().toISOString(), orders, presets, catalog, neighborhoods, fees, whatsappTemplate, startDeliveryTemplate }, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `doce-sabor-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-      backupConfig.lastBackupAt = Date.now();
-      try { localStorage.setItem(BACKUP_CFG_KEY, JSON.stringify(backupConfig)); } catch (e) {}
-      updateBackupUI(); showToast(mode === 'auto' ? 'Backup automático baixado!' : 'Backup (.json) exportado!');
-    }
-    function checkAutoBackupDue() {
-      if (backupConfig.frequency === 'off') return;
-      const ms = backupConfig.frequency === 'daily' ? 86400000 : 604800000;
-      if (!backupConfig.lastBackupAt || (Date.now() - backupConfig.lastBackupAt) >= ms) exportBackupJson('auto');
-    }
-    function importBackupJson(e) {
-      const file = e.target.files?.[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const d = JSON.parse(String(reader.result || '{}'));
-          if (!Array.isArray(d.orders)) return showToast('Arquivo inválido.');
-          orders = d.orders;
-          if (Array.isArray(d.presets)) presets = d.presets;
-          if (Array.isArray(d.catalog)) catalog = d.catalog;
-          if (Array.isArray(d.neighborhoods)) neighborhoods = d.neighborhoods;
-          if (d.fees && typeof d.fees.card === 'number') fees = d.fees;
-          saveOrders(); savePresets(); saveCatalog(); saveNeighborhoods();
-          renderPresets(); renderCatalog(); renderNeighborhoods(); renderAll(); showToast('Backup restaurado!');
-        } catch { showToast('Erro ao ler backup.'); }
-      };
-      reader.readAsText(file); e.target.value = '';
-    }
-
-    function addNeighborhoodFee(e) {
-      e.preventDefault();
-      const name = document.getElementById('nb-new-name').value.trim();
-      if (!name) return;
-      const ex = neighborhoods.find(n => n.name.toLowerCase() === name.toLowerCase());
-      if (!ex) neighborhoods.push({ name, fee: 0 });
-      saveNeighborhoods(); renderNeighborhoods(); e.target.reset(); showToast('Bairro salvo!');
-    }
-    function deleteNeighborhoodFee(name) { neighborhoods = neighborhoods.filter(n => n.name !== name); saveNeighborhoods(); renderNeighborhoods(); }
-    function renderNeighborhoods() {
-      const listEl = document.getElementById('neighborhoods-list');
-      if (listEl) listEl.innerHTML = neighborhoods.length ? neighborhoods.map(n => `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs font-semibold text-aqua-900"><span class="truncate">${n.name}</span><button type="button" onclick="deleteNeighborhoodFee('${n.name.replace(/'/g,"\\'")}')" class="text-slate-400 hover:text-red-500 font-bold">&times;</button></div>`).join('') : '<div class="col-span-full text-xs text-slate-400">Nenhum bairro cadastrado.</div>';
-      const sel = document.getElementById('f-neighborhood-select');
-      if (sel) {
-        const cur = (document.getElementById('f-neighborhood')?.value || '').trim().toLowerCase();
-        sel.innerHTML = '<option value="">Bairros...</option>' + neighborhoods.map(n => `<option value="${n.name.replace(/"/g,'&quot;')}" ${n.name.toLowerCase()===cur?'selected':''}>${n.name}</option>`).join('');
+      const currentCardVal = parseFloat(cEl?.value);
+      const cardVal = Number.isFinite(currentCardVal) && currentCardVal > 0 ? currentCardVal : autoCardVal;
+      const previewEl = document.getElementById('f-card-fee-preview');
+      if (previewEl) {
+        const feePct = `${Number(fees.card || 0).toFixed(2).replace('.', ',')}%`;
+        previewEl.innerHTML = method === 'Cartão'
+          ? `Taxa da maquininha (<span id="lbl-card-fee">${feePct}</span>): <strong>${formatMoney(cardVal)}</strong>`
+          : `Taxa da maquininha: <span id="lbl-card-fee">${feePct}</span>`;
       }
     }
     function onNeighborhoodChange(v) {
@@ -1587,6 +1307,7 @@
     function applySelectedPreset() {
       const p = presets.find(x => x.id === document.getElementById('preset-option-select').value);
       if (!p) return;
+      cardPriceManualOverride = false;
       document.getElementById('f-kit-name').value = p.name;
       document.getElementById('f-price').value = p.price;
       document.getElementById('f-price-card').value = calcWithFee(p.price, fees.card).toFixed(2);
@@ -1610,24 +1331,28 @@
           fees = { card: 4.99 };
           whatsappTemplate = DEFAULT_WHATSAPP_TEMPLATE;
           startDeliveryTemplate = START_DELIVERY_TEMPLATE;
+          stockMap = {};
+          CATEGORY_META = DEFAULT_CATEGORY_META.map(m => ({ ...m }));
+          kitchenCategories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+          TIME_SLOTS = [...DEFAULT_TIME_SLOTS];
           backupConfig = { frequency: 'off', lastBackupAt: 0 };
-          [STORAGE_KEY, PRESETS_STORAGE_KEY, CATALOG_STORAGE_KEY, FEES_STORAGE_KEY, NEIGHBORHOODS_STORAGE_KEY, WHATSAPP_TEMPLATE_KEY, START_DELIVERY_TEMPLATE_KEY, BACKUP_CFG_KEY].forEach(k => {
-            try { localStorage.removeItem(k); } catch (e) {}
-          });
-          if (window._cloudSaveDoc) {
-            window._cloudSaveDoc('data', 'orders', { list: [] });
-            window._cloudSaveDoc('data', 'presets', { list: [] });
-            window._cloudSaveDoc('data', 'catalog', { list: [] });
-            window._cloudSaveDoc('data', 'neighborhoods', { list: [] });
-            window._cloudSaveDoc('settings', 'fees', fees);
-            window._cloudSaveDoc('settings', 'whatsapp', { template: whatsappTemplate });
-            window._cloudSaveDoc('settings', 'start_delivery_whatsapp', { template: startDeliveryTemplate });
-          }
-          clearItemSelections(); updateFeeLabels(); updateCardPricePreview(); updateBackupUI();
-          const waEl = document.getElementById('cfg-whatsapp-msg'); if (waEl) waEl.value = whatsappTemplate;
-          const sdEl = document.getElementById('cfg-start-delivery-msg'); if (sdEl) sdEl.value = startDeliveryTemplate;
-          renderPresets(); renderCatalog(); renderNeighborhoods(); renderCalendar(); renderTimeSlots(); renderAll();
-          showToast('Todos os dados do site foram apagados!');
+
+          try {
+            [
+              STORAGE_KEY, PRESETS_STORAGE_KEY, CATALOG_STORAGE_KEY, FEES_STORAGE_KEY,
+              NEIGHBORHOODS_STORAGE_KEY, STOCK_STORAGE_KEY, CATEGORIES_STORAGE_KEY,
+              WHATSAPP_TEMPLATE_KEY, START_DELIVERY_TEMPLATE_KEY, BACKUP_CFG_KEY,
+              TIME_SLOTS_STORAGE_KEY
+            ].forEach(k => localStorage.removeItem(k));
+          } catch (e) {}
+
+          clearPastedKitData();
+          closeMapPreview();
+          renderPresets(); renderCatalog(); renderNeighborhoods();
+          renderTimeSlotsSettings(); renderStockSettings(); renderCategoriesSettings();
+          updateFeeLabels(); updateCardPricePreview(); updateBackupUI();
+          renderCalendar(); renderTimeSlots(); renderAll();
+          showToast('Todos os dados locais foram apagados!');
         }
       );
     }
@@ -1671,6 +1396,133 @@
       document.getElementById('f-address').required = isDel;
       document.getElementById('f-neighborhood').required = isDel;
     }
+
+    function parseKitPartyBlockText(rawText) {
+      const result = {
+        kitName: '',
+        items: [],
+        cashPrice: null,
+        cardPrice: null,
+        deliveryFee: null
+      };
+
+      const safeText = String(rawText || '').replace(/\r\n/g, '\n').trim();
+      if (!safeText) return result;
+
+      const parseMoney = (str) => {
+        const match = String(str || '').match(/(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})|\d+(?:[.,]\d{1,2})?)/);
+        if (!match) return null;
+        const raw = match[1];
+        const normalized = raw.includes(',')
+          ? raw.replace(/\./g, '').replace(',', '.')
+          : raw;
+        const num = parseFloat(normalized);
+        return Number.isFinite(num) ? num : null;
+      };
+
+      const lines = safeText.split('\n').map(l => l.trim()).filter(Boolean);
+
+      lines.forEach((line, idx) => {
+        const lower = line.toLowerCase();
+
+        if (/(taxa(\s+de)?\s+entrega|frete)/i.test(lower)) {
+          const val = parseMoney(line);
+          if (val !== null) result.deliveryFee = val;
+          return;
+        }
+        if (/(cart[aã]o|cr[eé]dito|d[eé]bito)/i.test(lower) && /r\$|\d/.test(lower)) {
+          const val = parseMoney(line);
+          if (val !== null) result.cardPrice = val;
+          return;
+        }
+        if (/(valor|total|dinheiro|pix|pre[cç]o)/i.test(lower) && /r\$|\d/.test(lower)) {
+          const val = parseMoney(line);
+          if (val !== null && result.cashPrice === null) result.cashPrice = val;
+          return;
+        }
+        if (idx === 0 && !/^\d+\s*[xX]?\s*/.test(line) && /(kit|combo|cento|bolo|festa|—|-)/i.test(line)) {
+          result.kitName = line.replace(/^(kit\s*festa|pedido|kit)\s*[:：]\s*/i, '').trim();
+          return;
+        }
+        if (/^(itens|card[aá]pio|inclui)\s*[:：]?\s*$/i.test(line)) {
+          return;
+        }
+
+        const cleanedItem = line
+          .replace(/^[-•*▪◦]+\s*/, '')
+          .replace(/^(itens|inclui)\s*[:：]\s*/i, '')
+          .trim();
+        if (cleanedItem) result.items.push(cleanedItem);
+      });
+
+      if (!result.kitName && result.items.length) {
+        result.kitName = 'Kit Festa';
+      }
+
+      return result;
+    }
+
+    function applyPastedKitData() {
+      try {
+        const raw = document.getElementById('f-paste-kit')?.value || '';
+        const feedback = document.getElementById('paste-kit-feedback');
+        if (!raw.trim()) {
+          showToast('Cole as informações do kit festa antes de aplicar.');
+          return;
+        }
+
+        const parsed = parseKitPartyBlockText(raw);
+        const kitNameEl = document.getElementById('f-kit-name');
+        const itemsEl = document.getElementById('f-items');
+        const priceEl = document.getElementById('f-price');
+        const cardEl = document.getElementById('f-price-card');
+        const feeEl = document.getElementById('f-delivery-fee');
+
+        if (parsed.kitName && kitNameEl) kitNameEl.value = parsed.kitName;
+        if (parsed.items.length && itemsEl) itemsEl.value = parsed.items.join('\n');
+        if (parsed.cashPrice !== null && priceEl) {
+          priceEl.value = parsed.cashPrice.toFixed(2);
+          cardPriceManualOverride = false;
+          updateCardPricePreview();
+        }
+        if (parsed.cardPrice !== null && cardEl) {
+          cardEl.value = parsed.cardPrice.toFixed(2);
+          cardPriceManualOverride = true;
+        }
+        if (parsed.cardPrice !== null && cardEl) {
+          cardEl.value = parsed.cardPrice.toFixed(2);
+        }
+        if (parsed.deliveryFee !== null && feeEl) {
+          feeEl.value = parsed.deliveryFee.toFixed(2);
+        }
+
+        const count = parsed.items.length + (parsed.kitName ? 1 : 0) + (parsed.cashPrice !== null ? 1 : 0);
+        if (feedback) {
+          feedback.textContent = count
+            ? `✅ Kit aplicado com segurança (${parsed.items.length} item(ns) detectado(s)). Revise antes de salvar.`
+            : '⚠️ Nenhum item de kit reconhecido no texto colado.';
+          feedback.classList.remove('hidden');
+        }
+        showToast(count ? 'Informações do kit festa aplicadas!' : 'Nada reconhecido no texto.');
+      } catch (err) {
+        console.error('Erro ao aplicar kit colado:', err);
+        showToast('Não foi possível ler o kit colado.');
+      }
+    }
+
+    function clearPastedKitData() {
+      const itemsEl = document.getElementById('f-items');
+      const priceEl = document.getElementById('f-price');
+      const cardEl = document.getElementById('f-price-card');
+      const fb = document.getElementById('paste-kit-feedback');
+      if (itemsEl) itemsEl.value = '';
+      if (priceEl) priceEl.value = '';
+      if (cardEl) cardEl.value = '';
+      cardPriceManualOverride = false;
+      if (fb) { fb.textContent = ''; fb.classList.add('hidden'); }
+      updateCardPricePreview();
+    }
+
     function changeCalendarMonth(d) { calViewMonth += d; if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; } if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; } renderCalendar(); }
     function selectCalendarDate(iso) { document.getElementById('f-date').value = iso; renderCalendar(); renderTimeSlots(); }
     function selectTimeSlot(t) { document.getElementById('f-time').value = t; renderTimeSlots(); }
@@ -1701,7 +1553,11 @@
       e.preventDefault();
       const type = document.getElementById('f-type').value;
       const base = parseFloat(document.getElementById('f-price').value) || 0;
-      const rawCard = parseFloat(document.getElementById('f-price-card').value);
+      const paymentMethodChoice = getSelectedOrderPaymentMethod();
+      const manualCardRaw = parseFloat(document.getElementById('f-price-card')?.value);
+      const computedCard = (cardPriceManualOverride && Number.isFinite(manualCardRaw) && manualCardRaw >= 0)
+        ? Math.round(manualCardRaw * 100) / 100
+        : calcWithFee(base, fees.card);
       orders.push({
         id: 'ord_' + Date.now(), customer: document.getElementById('f-customer').value.trim(), phone: document.getElementById('f-phone').value.trim(),
         type, address: type==='Entrega'?document.getElementById('f-address').value.trim():'', neighborhood: type==='Entrega'?document.getElementById('f-neighborhood').value.trim():'',
@@ -1710,17 +1566,20 @@
         deliveryFee: type==='Entrega'?(Math.max(0,parseFloat(document.getElementById('f-delivery-fee').value)||0)):0,
         kitName: (document.getElementById('f-kit-name')?.value || 'Kit').trim(), items: document.getElementById('f-items').value.trim(),
         notes: (document.getElementById('f-delivery-notes')?.value || '').trim(),
-        price: base, priceCard: isNaN(rawCard)?calcWithFee(base, fees.card):rawCard,
+        paymentMethodChoice,
+        paymentMethod: paymentMethodChoice === 'Cartão' ? 'card' : paymentMethodChoice === 'Pix' ? 'pix' : 'cash',
+        price: base, priceCard: computedCard,
         date: document.getElementById('f-date').value, time: document.getElementById('f-time').value,
         fryTime: (document.getElementById('f-fry-time')?.value || '').trim(),
         leaveTime: (document.getElementById('f-leave-time')?.value || '').trim(),
         kitchenStatus: 'Pendente', deliveryStatus: type==='Entrega'?'Aguardando Saída':'Retirada'
       });
       saveOrders(); e.target.reset();
+      cardPriceManualOverride = false;
       closeMapPreview();
       document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
       document.getElementById('f-time').value = '14:00';
-      toggleAddressFields(); renderCalendar(); renderTimeSlots(); renderAll(); showToast('Agendamento salvo!');
+      toggleAddressFields(); updateCardPricePreview(); renderCalendar(); renderTimeSlots(); renderAll(); showToast('Agendamento salvo!');
     }
 
     function extractCoordsFromText(txt) {
@@ -2115,12 +1974,14 @@
       o.paymentMethod = (o.paymentMethod === method) ? '' : method;
       if (o.paymentMethod !== 'split') {
         o.splitCash = 0;
+        o.splitPix = 0;
         o.splitCard = 0;
       }
       saveOrders();
       renderDelivery();
       renderStatistics();
-      if (o.paymentMethod === 'cash') showToast('Marcado como pago em Dinheiro / Pix!');
+      if (o.paymentMethod === 'cash') showToast('Marcado como pago em Dinheiro (nota)!');
+      else if (o.paymentMethod === 'pix') showToast('Marcado como pago via Pix!');
       else if (o.paymentMethod === 'card') showToast('Marcado como pago no Cartão!');
       else showToast('Marcação de pagamento removida.');
     }
@@ -2131,6 +1992,8 @@
       document.getElementById('sp-order-id').value = o.id;
       document.getElementById('sp-order-info').textContent = `${o.customer || 'Cliente'} • Total: ${formatMoney(pr.cash)} (Dinheiro/Pix) ou ${formatMoney(pr.card)} (Cartão)`;
       document.getElementById('sp-cash').value = o.paymentMethod === 'split' && o.splitCash ? Number(o.splitCash).toFixed(2) : '';
+      const pixEl = document.getElementById('sp-pix');
+      if (pixEl) pixEl.value = o.paymentMethod === 'split' && o.splitPix ? Number(o.splitPix).toFixed(2) : '';
       document.getElementById('sp-card').value = o.paymentMethod === 'split' && o.splitCard ? Number(o.splitCard).toFixed(2) : '';
       const m = document.getElementById('split-payment-modal');
       m.classList.remove('hidden');
@@ -2146,18 +2009,22 @@
       const o = orders.find(x => x.id === id);
       if (!o) return;
       const cVal = Math.max(0, parseFloat(document.getElementById('sp-cash').value) || 0);
+      const pVal = Math.max(0, parseFloat(document.getElementById('sp-pix')?.value) || 0);
       const kVal = Math.max(0, parseFloat(document.getElementById('sp-card').value) || 0);
-      if (cVal <= 0 && kVal <= 0) {
+      const activeParts = [cVal > 0, pVal > 0, kVal > 0].filter(Boolean).length;
+      if (activeParts === 0) {
         showToast('Informe pelo menos um valor.');
         return;
       }
-      if (cVal > 0 && kVal <= 0) {
-        o.paymentMethod = 'cash'; o.splitCash = 0; o.splitCard = 0;
-      } else if (kVal > 0 && cVal <= 0) {
-        o.paymentMethod = 'card'; o.splitCash = 0; o.splitCard = 0;
+      if (activeParts === 1) {
+        o.splitCash = 0; o.splitPix = 0; o.splitCard = 0;
+        if (cVal > 0) o.paymentMethod = 'cash';
+        else if (pVal > 0) o.paymentMethod = 'pix';
+        else o.paymentMethod = 'card';
       } else {
         o.paymentMethod = 'split';
         o.splitCash = cVal;
+        o.splitPix = pVal;
         o.splitCard = kVal;
       }
       saveOrders();
@@ -2172,6 +2039,7 @@
       if (o) {
         o.paymentMethod = '';
         o.splitCash = 0;
+        o.splitPix = 0;
         o.splitCard = 0;
         saveOrders();
         renderDelivery();
@@ -2256,8 +2124,14 @@
         const isCanceled = o.kitchenStatus === 'Cancelado';
         const isDelivered = o.deliveryStatus === 'Entregue';
         const paidCash = o.paymentMethod === 'cash';
+        const paidPix = o.paymentMethod === 'pix';
         const paidCard = o.paymentMethod === 'card';
         const paidSplit = o.paymentMethod === 'split';
+        const splitPartsText = [
+          o.splitCash ? `${formatMoney(o.splitCash)} Nota` : '',
+          o.splitPix ? `${formatMoney(o.splitPix)} Pix` : '',
+          o.splitCard ? `${formatMoney(o.splitCard)} Cartão` : ''
+        ].filter(Boolean).join(' + ');
         const fullAddr = `${o.address || ''}${o.neighborhood ? ', ' + o.neighborhood : ''}${o.complement ? ' — ' + o.complement : ''}`;
         const { mapsUrl, wazeUrl } = buildNavigationUrls(o);
         const cardStyle = isCanceled
@@ -2299,15 +2173,19 @@
                   <div class="flex flex-wrap gap-2 text-[11px] font-bold">
                     <button type="button" ${isCanceled || isDelivered ? 'disabled' : `onclick="setPaymentMethod('${o.id}','cash')"`}
                       class="px-2.5 py-1.5 rounded-xl border transition ${paidCash ? 'bg-emerald-600 border-emerald-700 text-white shadow-sm ring-2 ring-emerald-200' : 'bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-800'} ${isCanceled || isDelivered ? 'opacity-60 cursor-not-allowed pointer-events-none' : ''}">
-                      ${paidCash ? '✅ ' : '💵 '}Dinheiro/Pix: ${formatMoney(pr.cash)}
+                      ${paidCash ? '✅ ' : '💵 '}Dinheiro (Nota): ${formatMoney(pr.cash)}
+                    </button>
+                    <button type="button" ${isCanceled || isDelivered ? 'disabled' : `onclick="setPaymentMethod('${o.id}','pix')"`}
+                      class="px-2.5 py-1.5 rounded-xl border transition ${paidPix ? 'bg-teal-600 border-teal-700 text-white shadow-sm ring-2 ring-teal-200' : 'bg-teal-50 hover:bg-teal-100 border-teal-200 text-teal-800'} ${isCanceled || isDelivered ? 'opacity-60 cursor-not-allowed pointer-events-none' : ''}">
+                      ${paidPix ? '✅ ' : '💠 '}Pix: ${formatMoney(pr.cash)}
                     </button>
                     <button type="button" ${isCanceled || isDelivered ? 'disabled' : `onclick="setPaymentMethod('${o.id}','card')"`}
                       class="px-2.5 py-1.5 rounded-xl border transition ${paidCard ? 'bg-indigo-600 border-indigo-700 text-white shadow-sm ring-2 ring-indigo-200' : 'bg-indigo-50 hover:bg-indigo-100 border-indigo-200 text-indigo-800'} ${isCanceled || isDelivered ? 'opacity-60 cursor-not-allowed pointer-events-none' : ''}">
                       ${paidCard ? '✅ ' : '💳 '}Cartão: ${formatMoney(pr.card)}
                     </button>
                     <button type="button" ${isCanceled || isDelivered ? 'disabled' : `onclick="openSplitPaymentModal('${o.id}')"`}
-                      class="px-2.5 py-1.5 rounded-xl border transition ${paidSplit ? 'bg-teal-600 border-teal-700 text-white shadow-sm ring-2 ring-teal-200' : 'bg-white hover:bg-aqua-100 border-aqua-300 text-aqua-900'} ${isCanceled || isDelivered ? 'opacity-60 cursor-not-allowed pointer-events-none' : ''}">
-                      ${paidSplit ? `✅ Dividido: ${formatMoney(o.splitCash)} + ${formatMoney(o.splitCard)}` : '➕ Dividir'}
+                      class="px-2.5 py-1.5 rounded-xl border transition ${paidSplit ? 'bg-amber-600 border-amber-700 text-white shadow-sm ring-2 ring-amber-200' : 'bg-white hover:bg-aqua-100 border-aqua-300 text-aqua-900'} ${isCanceled || isDelivered ? 'opacity-60 cursor-not-allowed pointer-events-none' : ''}">
+                      ${paidSplit ? `✅ Dividido: ${splitPartsText}` : '➕ Dividir'}
                     </button>
                   </div>
                 </div>
@@ -2355,15 +2233,38 @@
         if (o.type==='Entrega') { const nb=o.neighborhood||'Não informado'; (byNb[nb]=byNb[nb]||{count:0,fees:0}).count++; byNb[nb].fees+=fee; }
       });
       const paidCashList = list.filter(o => o.paymentMethod === 'cash');
+      const paidPixList = list.filter(o => o.paymentMethod === 'pix');
       const paidCardList = list.filter(o => o.paymentMethod === 'card');
       const paidSplitList = list.filter(o => o.paymentMethod === 'split');
       const paidCashSum = paidCashList.reduce((a, o) => a + getOrderPrices(o).cash, 0);
+      const paidPixSum = paidPixList.reduce((a, o) => a + getOrderPrices(o).cash, 0);
       const paidCardSum = paidCardList.reduce((a, o) => a + getOrderPrices(o).card, 0);
-      const paidSplitSum = paidSplitList.reduce((a, o) => a + (Number(o.splitCash) || 0) + (Number(o.splitCard) || 0), 0);
+      const paidSplitSum = paidSplitList.reduce((a, o) => a + (Number(o.splitCash) || 0) + (Number(o.splitPix) || 0) + (Number(o.splitCard) || 0), 0);
+
+      const splitCashTotal = paidSplitList.reduce((a, o) => a + (Number(o.splitCash) || 0), 0);
+      const splitPixTotal = paidSplitList.reduce((a, o) => a + (Number(o.splitPix) || 0), 0);
+      const totalNota = paidCashSum + splitCashTotal;
+      const totalPix = paidPixSum + splitPixTotal;
+
+      const elCashBreakdown = document.getElementById('stat-cash-pix-breakdown');
+      if (elCashBreakdown) elCashBreakdown.textContent = `💵 Nota: ${formatMoney(totalNota)} • 💠 Pix: ${formatMoney(totalPix)}`;
+
+      const notaOrdersCount = paidCashList.length + paidSplitList.filter(o => (Number(o.splitCash) || 0) > 0).length;
+      const pixOrdersCount = paidPixList.length + paidSplitList.filter(o => (Number(o.splitPix) || 0) > 0).length;
+      const ticketNota = notaOrdersCount ? totalNota / notaOrdersCount : 0;
+      const ticketPix = pixOrdersCount ? totalPix / pixOrdersCount : 0;
+      const ticketGeral = list.length ? cash / list.length : 0;
+      const elTicket = document.getElementById('stat-ticket-cash-pix');
+      if (elTicket) elTicket.textContent = `Nota: ${formatMoney(ticketNota)} • Pix: ${formatMoney(ticketPix)} • Geral: ${formatMoney(ticketGeral)}`;
+
       const elPaidCashTotal = document.getElementById('stat-paid-cash-total');
       if (elPaidCashTotal) elPaidCashTotal.textContent = formatMoney(paidCashSum);
       const elPaidCashCount = document.getElementById('stat-paid-cash-count');
       if (elPaidCashCount) elPaidCashCount.textContent = `${paidCashList.length} pedido(s) marcado(s)`;
+      const elPaidPixTotal = document.getElementById('stat-paid-pix-total');
+      if (elPaidPixTotal) elPaidPixTotal.textContent = formatMoney(paidPixSum);
+      const elPaidPixCount = document.getElementById('stat-paid-pix-count');
+      if (elPaidPixCount) elPaidPixCount.textContent = `${paidPixList.length} pedido(s) marcado(s)`;
       const elPaidCardTotal = document.getElementById('stat-paid-card-total');
       if (elPaidCardTotal) elPaidCardTotal.textContent = formatMoney(paidCardSum);
       const elPaidCardCount = document.getElementById('stat-paid-card-count');
@@ -2374,15 +2275,19 @@
       if (elPaidSplitCount) elPaidSplitCount.textContent = `${paidSplitList.length} pedido(s) marcado(s)`;
 
       const cashCard = document.getElementById('stat-paid-cash-card');
+      const pixCard = document.getElementById('stat-paid-pix-card');
       const cardCard = document.getElementById('stat-paid-card-card');
       const splitCard = document.getElementById('stat-paid-split-card');
       const cashChev = document.getElementById('stat-paid-cash-chevron');
+      const pixChev = document.getElementById('stat-paid-pix-chevron');
       const cardChev = document.getElementById('stat-paid-card-chevron');
       const splitChev = document.getElementById('stat-paid-split-chevron');
       if (cashCard) cashCard.classList.toggle('ring-2', selectedPaidDetail === 'cash'), cashCard.classList.toggle('ring-emerald-500', selectedPaidDetail === 'cash');
+      if (pixCard) pixCard.classList.toggle('ring-2', selectedPaidDetail === 'pix'), pixCard.classList.toggle('ring-teal-500', selectedPaidDetail === 'pix');
       if (cardCard) cardCard.classList.toggle('ring-2', selectedPaidDetail === 'card'), cardCard.classList.toggle('ring-indigo-500', selectedPaidDetail === 'card');
       if (splitCard) splitCard.classList.toggle('ring-2', selectedPaidDetail === 'split'), splitCard.classList.toggle('ring-amber-500', selectedPaidDetail === 'split');
       if (cashChev) cashChev.textContent = selectedPaidDetail === 'cash' ? 'Ocultar lista ▴' : 'Ver lista ▾';
+      if (pixChev) pixChev.textContent = selectedPaidDetail === 'pix' ? 'Ocultar lista ▴' : 'Ver lista ▾';
       if (cardChev) cardChev.textContent = selectedPaidDetail === 'card' ? 'Ocultar lista ▴' : 'Ver lista ▾';
       if (splitChev) splitChev.textContent = selectedPaidDetail === 'split' ? 'Ocultar lista ▴' : 'Ver lista ▾';
 
@@ -2394,34 +2299,42 @@
           detailsPanel.classList.add('hidden');
         } else {
           const isCash = selectedPaidDetail === 'cash';
+          const isPix = selectedPaidDetail === 'pix';
           const isSplit = selectedPaidDetail === 'split';
-          const items = (isSplit ? paidSplitList : isCash ? paidCashList : paidCardList)
+          const items = (isSplit ? paidSplitList : isCash ? paidCashList : isPix ? paidPixList : paidCardList)
             .slice()
             .sort((a, b) => `${a.date || ''} ${a.time || ''}`.localeCompare(`${b.date || ''} ${b.time || ''}`));
           detailsPanel.classList.remove('hidden');
           detailsTitle.textContent = isSplit
-            ? `💵 + 💳 Pedidos pagos em Dinheiro e Cartão (${items.length})`
+            ? `💵/💠 + 💳 Pedidos divididos (${items.length})`
             : isCash
-              ? `💵 Pedidos pagos em Dinheiro / Pix (${items.length})`
-              : `💳 Pedidos pagos no Cartão (${items.length})`;
-          detailsTitle.className = `text-xs font-extrabold uppercase ${isSplit ? 'text-amber-800' : isCash ? 'text-emerald-800' : 'text-indigo-800'}`;
+              ? `💵 Pedidos pagos em Dinheiro / Nota (${items.length})`
+              : isPix
+                ? `💠 Pedidos pagos via Pix (${items.length})`
+                : `💳 Pedidos pagos no Cartão (${items.length})`;
+          detailsTitle.className = `text-xs font-extrabold uppercase ${isSplit ? 'text-amber-800' : isCash ? 'text-emerald-800' : isPix ? 'text-teal-800' : 'text-indigo-800'}`;
           detailsList.innerHTML = items.length
             ? items.map(o => {
                 const pr = getOrderPrices(o);
-                const val = isSplit ? (Number(o.splitCash) || 0) + (Number(o.splitCard) || 0) : isCash ? pr.cash : pr.card;
-                const splitSub = isSplit
-                  ? ` <span class="font-bold text-amber-800">(${formatMoney(o.splitCash || 0)} Din./Pix + ${formatMoney(o.splitCard || 0)} Cartão)</span>`
+                const val = isSplit ? (Number(o.splitCash) || 0) + (Number(o.splitPix) || 0) + (Number(o.splitCard) || 0) : (isCash || isPix) ? pr.cash : pr.card;
+                const splitParts = [
+                  o.splitCash ? `${formatMoney(o.splitCash)} Nota` : '',
+                  o.splitPix ? `${formatMoney(o.splitPix)} Pix` : '',
+                  o.splitCard ? `${formatMoney(o.splitCard)} Cartão` : ''
+                ].filter(Boolean).join(' + ');
+                const splitSub = isSplit && splitParts
+                  ? ` <span class="font-bold text-amber-800">(${splitParts})</span>`
                   : '';
                 return `
-                  <div class="p-3 rounded-2xl border ${isSplit ? 'bg-amber-50/50 border-amber-200' : isCash ? 'bg-emerald-50/50 border-emerald-200' : 'bg-indigo-50/50 border-indigo-200'} flex flex-wrap items-center justify-between gap-2">
+                  <div class="p-3 rounded-2xl border ${isSplit ? 'bg-amber-50/50 border-amber-200' : isCash ? 'bg-emerald-50/50 border-emerald-200' : isPix ? 'bg-teal-50/50 border-teal-200' : 'bg-indigo-50/50 border-indigo-200'} flex flex-wrap items-center justify-between gap-2">
                     <div class="min-w-0 flex-1 space-y-0.5">
                       <div class="font-extrabold text-aqua-900 truncate">${o.customer || 'Sem nome'} ${o.phone ? `<span class="font-semibold text-slate-500">• ${o.phone}</span>` : ''}</div>
                       <div class="text-[11px] text-slate-600 truncate"><strong>${o.kitName || 'Kit'}</strong> • ${formatDateBR(o.date)} às ${o.time || '--:--'}${splitSub}</div>
                     </div>
-                    <span class="px-2.5 py-1 rounded-xl font-extrabold text-[11px] shrink-0 ${isSplit ? 'bg-amber-600 text-white' : isCash ? 'bg-emerald-600 text-white' : 'bg-indigo-600 text-white'}">${formatMoney(val)}</span>
+                    <span class="px-2.5 py-1 rounded-xl font-extrabold text-[11px] shrink-0 ${isSplit ? 'bg-amber-600 text-white' : isCash ? 'bg-emerald-600 text-white' : isPix ? 'bg-teal-600 text-white' : 'bg-indigo-600 text-white'}">${formatMoney(val)}</span>
                   </div>`;
               }).join('')
-            : `<div class="text-xs text-slate-400 text-center py-4">Nenhum pedido marcado como pago em ${isSplit ? 'Dinheiro e Cartão' : isCash ? 'Dinheiro / Pix' : 'Cartão'} neste filtro.</div>`;
+            : `<div class="text-xs text-slate-400 text-center py-4">Nenhum pedido marcado como pago neste filtro.</div>`;
         }
       }
       const elKitsTable = document.getElementById('stat-kits-table');
@@ -2471,6 +2384,432 @@
         }
       });
       renderAll();
+    }
+
+    function loadOrders() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        orders = Array.isArray(raw) ? raw : [...SAMPLE_ORDERS];
+      } catch (e) {
+        orders = [...SAMPLE_ORDERS];
+      }
+    }
+    function saveOrders() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'orders', { list: orders });
+    }
+    function loadPresets() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PRESETS_STORAGE_KEY) || 'null');
+        presets = Array.isArray(raw) && raw.length ? raw : [...DEFAULT_PRESETS];
+      } catch (e) {
+        presets = [...DEFAULT_PRESETS];
+      }
+    }
+    function savePresets() {
+      try { localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(presets)); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'presets', { list: presets });
+    }
+    function loadCatalog() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CATALOG_STORAGE_KEY) || 'null');
+        catalog = Array.isArray(raw) && raw.length ? raw : [...DEFAULT_CATALOG];
+      } catch (e) {
+        catalog = [...DEFAULT_CATALOG];
+      }
+    }
+    function saveCatalog() {
+      try { localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(catalog)); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'catalog', { list: catalog });
+    }
+    function loadNeighborhoods() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(NEIGHBORHOODS_STORAGE_KEY) || 'null');
+        neighborhoods = Array.isArray(raw) ? raw : [];
+      } catch (e) {
+        neighborhoods = [];
+      }
+    }
+    function saveNeighborhoods() {
+      try { localStorage.setItem(NEIGHBORHOODS_STORAGE_KEY, JSON.stringify(neighborhoods)); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'neighborhoods', { list: neighborhoods });
+    }
+    function addNeighborhoodFee(e) {
+      e.preventDefault();
+      const inp = document.getElementById('nb-new-name');
+      const name = (inp?.value || '').trim();
+      if (!name) return;
+      if (!neighborhoods.some(n => n.name.toLowerCase() === name.toLowerCase())) {
+        neighborhoods.push({ name });
+        neighborhoods.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+        saveNeighborhoods();
+      }
+      if (inp) inp.value = '';
+      renderNeighborhoods();
+      showToast('Bairro salvo!');
+    }
+    function deleteNeighborhoodFee(name) {
+      neighborhoods = neighborhoods.filter(n => n.name !== name);
+      saveNeighborhoods();
+      renderNeighborhoods();
+      showToast('Bairro removido!');
+    }
+    function renderNeighborhoods() {
+      const sel = document.getElementById('f-neighborhood-select');
+      if (sel) {
+        const cur = sel.value;
+        sel.innerHTML = '<option value="">Bairros...</option>' + neighborhoods.map(n => `<option value="${n.name.replace(/"/g, '&quot;')}">${n.name}</option>`).join('');
+        if (cur) sel.value = cur;
+      }
+      const list = document.getElementById('neighborhoods-list');
+      if (list) {
+        list.innerHTML = neighborhoods.length
+          ? neighborhoods.map(n => `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-aqua-50/60 border border-aqua-200 text-xs font-bold text-aqua-900"><span class="truncate">${n.name}</span><button type="button" onclick="deleteNeighborhoodFee('${n.name.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-red-500 font-bold">&times;</button></div>`).join('')
+          : '<div class="col-span-full text-xs text-slate-400">Nenhum bairro salvo.</div>';
+      }
+    }
+
+    function loadStock() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STOCK_STORAGE_KEY) || 'null');
+        stockMap = raw && typeof raw === 'object' ? raw : {};
+      } catch (e) {
+        stockMap = {};
+      }
+    }
+    function saveStock() {
+      try { localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(stockMap)); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'stock', { map: stockMap });
+    }
+    function getStockQty(name) {
+      const key = String(name || '').trim().toLowerCase();
+      if (!key) return null;
+      const found = Object.entries(stockMap).find(([k]) => k.trim().toLowerCase() === key);
+      return found ? Math.max(0, Number(found[1]) || 0) : null;
+    }
+    function addOrUpdateStockItem(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('stock-new-name');
+      const qtyEl = document.getElementById('stock-new-qty');
+      const name = (nameEl?.value || '').trim();
+      const qty = Math.max(0, parseInt(qtyEl?.value, 10) || 0);
+      if (!name) return;
+      stockMap[name] = qty;
+      saveStock();
+      if (nameEl) nameEl.value = '';
+      if (qtyEl) qtyEl.value = '';
+      renderStockSettings();
+      renderKitchen();
+      showToast('Estoque atualizado!');
+    }
+    function deleteStockItem(name) {
+      delete stockMap[name];
+      saveStock();
+      renderStockSettings();
+      renderKitchen();
+      showToast('Item removido do estoque!');
+    }
+    function renderStockSettings() {
+      const el = document.getElementById('cfg-stock-list');
+      if (!el) return;
+      const entries = Object.entries(stockMap).sort((a, b) => a[0].localeCompare(b[0], 'pt-BR'));
+      el.innerHTML = entries.length
+        ? entries.map(([name, qty]) => `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-aqua-50/60 border border-aqua-200 text-xs"><span class="font-bold text-aqua-900 truncate">${name}</span><div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded-lg bg-white border border-aqua-200 font-extrabold">${qty}</span><button type="button" onclick="deleteStockItem('${name.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-red-500 font-bold">&times;</button></div></div>`).join('')
+        : '<div class="col-span-full text-xs text-slate-400">Nenhum item no estoque.</div>';
+    }
+
+    function loadKitchenCategories() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CATEGORIES_STORAGE_KEY) || 'null');
+        if (raw && typeof raw === 'object') {
+          if (Array.isArray(raw.meta) && raw.meta.length) {
+            CATEGORY_META = raw.meta.map((m, idx) => ({
+              key: m.key || `custom_${idx}`,
+              label: m.label || m.buttonLabel || 'Categoria',
+              buttonLabel: m.buttonLabel || m.label || 'Categoria',
+              icon: m.icon || '✨',
+              title: m.title || `Lista — ${m.label || m.buttonLabel || 'Categoria'}`,
+              colorClass: m.colorClass || 'bg-teal-600 hover:bg-teal-700 text-white',
+              isCustom: Boolean(m.isCustom)
+            }));
+          }
+          if (raw.map && typeof raw.map === 'object') {
+            kitchenCategories = raw.map;
+          }
+        }
+      } catch (e) {}
+    }
+    function saveKitchenCategories() {
+      try { localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify({ meta: CATEGORY_META, map: kitchenCategories })); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'kitchen_categories', { meta: CATEGORY_META, map: kitchenCategories });
+    }
+    function matchesCategory(line, key) {
+      const text = String(line || '').toLowerCase();
+      const items = kitchenCategories[key] || [];
+      if (items.some(it => it && text.includes(String(it).toLowerCase()))) return true;
+      if (key === 'salgados') return /(coxinha|salgad|presunto|queijo|carne|risole|bolinh|kibe|esfirra|pastel|empada|enroladinho)/i.test(text);
+      if (key === 'lanchinhos') return /(lanchinho|hamburguinho|hot\s*dog|hotdog)/i.test(text);
+      if (key === 'pizzas') return /pizza/i.test(text);
+      if (key === 'assados') return /assadinho|esfirra/i.test(text);
+      if (key === 'bolos') return /bolo/i.test(text);
+      if (key === 'doces') return /(brigadeiro|beijinho|cajuzinho|olho de sogra|bicho de p[eé]|copinho|doce)/i.test(text);
+      if (key === 'infantis') return /(algod[aã]o doce|pipoca|pirulito|infantil)/i.test(text);
+      return false;
+    }
+    function renderKitchenCategoryButtons() {
+      const container = document.querySelector('#view-cozinha .flex.flex-wrap.items-center.gap-2');
+      if (!container) return;
+      container.innerHTML = CATEGORY_META.map(m => `
+        <button type="button" onclick="openCategoryModal('${m.key}')" class="h-9 px-3 rounded-xl ${m.colorClass || 'bg-teal-600 hover:bg-teal-700 text-white'} text-xs font-bold transition">
+          ${m.icon || '✨'} ${m.buttonLabel || m.label}
+        </button>`).join('');
+    }
+    function addKitchenCategoryButton(e) {
+      e.preventDefault();
+      const icon = (document.getElementById('new-cat-icon')?.value || '✨').trim() || '✨';
+      const label = (document.getElementById('new-cat-label')?.value || '').trim();
+      const rawItems = (document.getElementById('new-cat-items')?.value || '').split(',').map(s => s.trim()).filter(Boolean);
+      const colorClass = document.getElementById('new-cat-color')?.value || 'bg-teal-600 hover:bg-teal-700 text-white';
+      if (!label) return;
+      const key = 'cat_' + Date.now();
+      CATEGORY_META.push({ key, label, buttonLabel: label, icon, title: `Lista — ${label}`, colorClass, isCustom: true });
+      kitchenCategories[key] = rawItems;
+      saveKitchenCategories();
+      e.target.reset();
+      const iconEl = document.getElementById('new-cat-icon');
+      if (iconEl) iconEl.value = '✨';
+      renderKitchenCategoryButtons();
+      renderCategoriesSettings();
+      showToast('Nova categoria adicionada!');
+    }
+    function saveCategoryMeta(key) {
+      const meta = CATEGORY_META.find(m => m.key === key);
+      if (!meta) return;
+      const iconEl = document.getElementById(`cat-icon-${key}`);
+      const labelEl = document.getElementById(`cat-label-${key}`);
+      const colorEl = document.getElementById(`cat-color-${key}`);
+      const itemsEl = document.getElementById(`cat-items-${key}`);
+      if (iconEl) meta.icon = iconEl.value.trim() || '✨';
+      if (labelEl) {
+        meta.buttonLabel = labelEl.value.trim() || meta.buttonLabel;
+        meta.label = meta.buttonLabel;
+        meta.title = `Lista — ${meta.buttonLabel}`;
+      }
+      if (colorEl) meta.colorClass = colorEl.value || meta.colorClass;
+      if (itemsEl) kitchenCategories[key] = itemsEl.value.split(',').map(s => s.trim()).filter(Boolean);
+      saveKitchenCategories();
+      renderKitchenCategoryButtons();
+      renderCategoriesSettings();
+      showToast('Categoria salva!');
+    }
+    function deleteKitchenCategory(key) {
+      CATEGORY_META = CATEGORY_META.filter(m => m.key !== key);
+      delete kitchenCategories[key];
+      saveKitchenCategories();
+      renderKitchenCategoryButtons();
+      renderCategoriesSettings();
+      showToast('Categoria removida!');
+    }
+    function renderCategoriesSettings() {
+      renderKitchenCategoryButtons();
+      const grid = document.getElementById('cfg-categories-grid');
+      if (!grid) return;
+      grid.innerHTML = CATEGORY_META.map(m => {
+        const itemsStr = (kitchenCategories[m.key] || []).join(', ');
+        const colorOpts = CATEGORY_COLOR_OPTIONS.map(opt => `<option value="${opt.value}" ${opt.value === m.colorClass ? 'selected' : ''}>${opt.label}</option>`).join('');
+        return `
+          <div class="p-4 rounded-2xl bg-aqua-50/50 border border-aqua-200 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <input id="cat-icon-${m.key}" type="text" maxlength="4" value="${m.icon || '✨'}" class="w-12 h-9 px-2 rounded-xl bg-white border border-aqua-200 text-sm text-center" />
+              <input id="cat-label-${m.key}" type="text" value="${(m.buttonLabel || m.label || '').replace(/"/g, '&quot;')}" class="flex-1 h-9 px-2.5 rounded-xl bg-white border border-aqua-200 text-xs font-bold" />
+              <button type="button" onclick="saveCategoryMeta('${m.key}')" class="h-9 px-2.5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold">💾</button>
+              <button type="button" onclick="deleteKitchenCategory('${m.key}')" class="h-9 px-2.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold">🗑️</button>
+            </div>
+            <select id="cat-color-${m.key}" class="w-full h-9 px-2.5 rounded-xl bg-white border border-aqua-200 text-xs font-bold">${colorOpts}</select>
+            <input id="cat-items-${m.key}" type="text" value="${itemsStr.replace(/"/g, '&quot;')}" placeholder="Itens separados por vírgula" class="w-full h-9 px-2.5 rounded-xl bg-white border border-aqua-200 text-xs" />
+          </div>`;
+      }).join('');
+    }
+
+    function loadWhatsappTemplate() {
+      try {
+        const raw = localStorage.getItem(WHATSAPP_TEMPLATE_KEY);
+        if (raw) whatsappTemplate = raw;
+      } catch (e) {}
+      const el = document.getElementById('cfg-whatsapp-msg');
+      if (el) el.value = whatsappTemplate;
+    }
+    function saveWhatsappTemplate() {
+      const el = document.getElementById('cfg-whatsapp-msg');
+      whatsappTemplate = (el?.value || '').trim() || DEFAULT_WHATSAPP_TEMPLATE;
+      try { localStorage.setItem(WHATSAPP_TEMPLATE_KEY, whatsappTemplate); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'whatsapp', { template: whatsappTemplate });
+      renderDelivery();
+      showToast('Mensagem do WhatsApp salva!');
+    }
+    function loadStartDeliveryTemplate() {
+      try {
+        const raw = localStorage.getItem(START_DELIVERY_TEMPLATE_KEY);
+        if (raw) startDeliveryTemplate = raw;
+      } catch (e) {}
+      const el = document.getElementById('cfg-start-delivery-msg');
+      if (el) el.value = startDeliveryTemplate;
+    }
+    function saveStartDeliveryTemplate() {
+      const el = document.getElementById('cfg-start-delivery-msg');
+      startDeliveryTemplate = (el?.value || '').trim() || START_DELIVERY_TEMPLATE;
+      try { localStorage.setItem(START_DELIVERY_TEMPLATE_KEY, startDeliveryTemplate); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'start_delivery_whatsapp', { template: startDeliveryTemplate });
+      renderDelivery();
+      showToast('Mensagem de iniciar entrega salva!');
+    }
+    function formatWhatsappMessage(tpl, o) {
+      const pr = getOrderPrices(o);
+      const addr = [o.address, o.neighborhood, o.complement].filter(Boolean).join(', ') || 'Retirada no local';
+      return String(tpl || '')
+        .replace(/\{cliente\}/g, o.customer || '')
+        .replace(/\{kit\}/g, o.kitName || 'Kit')
+        .replace(/\{endereco\}/g, addr)
+        .replace(/\{horario\}/g, o.time || '')
+        .replace(/\{dinheiro\}/g, formatMoney(pr.cash))
+        .replace(/\{cartao\}/g, formatMoney(pr.card))
+        .replace(/\{taxa\}/g, formatMoney(o.deliveryFee || 0));
+    }
+    function normalizePhoneWA(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      return digits.startsWith('55') ? digits : `55${digits}`;
+    }
+    function buildWhatsappUrl(o) {
+      const phone = normalizePhoneWA(o.phone);
+      const msg = encodeURIComponent(formatWhatsappMessage(whatsappTemplate, o));
+      return phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+    }
+    function buildStartDeliveryWhatsappUrl(o) {
+      const phone = normalizePhoneWA(o.phone);
+      const msg = encodeURIComponent(formatWhatsappMessage(startDeliveryTemplate, o));
+      return phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+    }
+    function handleWhatsappClick(e, id, mode) {
+      const o = orders.find(x => x.id === id);
+      if (!o) return true;
+      if (mode === 'start' && o.deliveryStatus === 'Aguardando Saída') {
+        o.deliveryStatus = 'Em Rota';
+        saveOrders();
+        renderDelivery();
+      }
+      return true;
+    }
+
+    function loadBackupConfig() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(BACKUP_CFG_KEY) || 'null');
+        if (raw && typeof raw === 'object') {
+          backupConfig = {
+            frequency: raw.frequency || 'off',
+            lastBackupAt: Number(raw.lastBackupAt) || 0
+          };
+        }
+      } catch (e) {}
+      updateBackupUI();
+    }
+    function checkAutoBackupDue() {
+      const freq = backupConfig.frequency || 'off';
+      if (freq === 'off') return;
+      const now = Date.now();
+      const last = Number(backupConfig.lastBackupAt) || 0;
+      const intervalMs = freq === 'daily' ? 24 * 60 * 60 * 1000 : 7 * 24 * 60 * 60 * 1000;
+      if (!last || (now - last) >= intervalMs) {
+        exportBackupJson();
+      }
+    }
+    function saveAutoBackupSettings(val) {
+      const sel = document.getElementById('cfg-auto-backup-ger') || document.getElementById('cfg-auto-backup');
+      backupConfig.frequency = val || sel?.value || 'off';
+      try { localStorage.setItem(BACKUP_CFG_KEY, JSON.stringify(backupConfig)); } catch (e) {}
+      updateBackupUI();
+      showToast('Configuração de backup salva!');
+    }
+    function updateBackupUI() {
+      const txt = backupConfig.lastBackupAt
+        ? new Date(backupConfig.lastBackupAt).toLocaleString('pt-BR')
+        : 'Nunca realizado';
+      ['last-backup-label', 'last-backup-label-ger'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      });
+      ['cfg-auto-backup', 'cfg-auto-backup-ger'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = backupConfig.frequency || 'off';
+      });
+    }
+    function exportBackupJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        orders, presets, catalog, neighborhoods, stockMap,
+        categories: { meta: CATEGORY_META, map: kitchenCategories },
+        fees, whatsappTemplate, startDeliveryTemplate, timeSlots: TIME_SLOTS
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `doce-sabor-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      backupConfig.lastBackupAt = Date.now();
+      try { localStorage.setItem(BACKUP_CFG_KEY, JSON.stringify(backupConfig)); } catch (e) {}
+      updateBackupUI();
+      showToast('Backup baixado!');
+    }
+    function importBackupJson(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || '{}'));
+          if (Array.isArray(data.orders)) { orders = data.orders; saveOrders(); }
+          if (Array.isArray(data.presets)) { presets = data.presets; savePresets(); }
+          if (Array.isArray(data.catalog)) { catalog = data.catalog; saveCatalog(); }
+          if (Array.isArray(data.neighborhoods)) { neighborhoods = data.neighborhoods; saveNeighborhoods(); }
+          if (data.stockMap && typeof data.stockMap === 'object') { stockMap = data.stockMap; saveStock(); }
+          if (data.categories && typeof data.categories === 'object') {
+            if (Array.isArray(data.categories.meta)) CATEGORY_META = data.categories.meta;
+            if (data.categories.map && typeof data.categories.map === 'object') kitchenCategories = data.categories.map;
+            saveKitchenCategories();
+          }
+          if (data.fees && typeof data.fees.card === 'number') {
+            fees = { card: data.fees.card };
+            localStorage.setItem(FEES_STORAGE_KEY, JSON.stringify(fees));
+            updateFeeLabels();
+          }
+          if (typeof data.whatsappTemplate === 'string') {
+            whatsappTemplate = data.whatsappTemplate;
+            localStorage.setItem(WHATSAPP_TEMPLATE_KEY, whatsappTemplate);
+            const el = document.getElementById('cfg-whatsapp-msg'); if (el) el.value = whatsappTemplate;
+          }
+          if (typeof data.startDeliveryTemplate === 'string') {
+            startDeliveryTemplate = data.startDeliveryTemplate;
+            localStorage.setItem(START_DELIVERY_TEMPLATE_KEY, startDeliveryTemplate);
+            const el = document.getElementById('cfg-start-delivery-msg'); if (el) el.value = startDeliveryTemplate;
+          }
+          if (Array.isArray(data.timeSlots) && data.timeSlots.length) {
+            TIME_SLOTS = data.timeSlots;
+            saveTimeSlots();
+          }
+          renderPresets(); renderCatalog(); renderNeighborhoods(); renderTimeSlotsSettings(); renderStockSettings(); renderCategoriesSettings();
+          renderCalendar(); renderTimeSlots(); renderAll();
+          showToast('Backup restaurado com sucesso!');
+        } catch (err) {
+          console.error('Erro ao importar backup:', err);
+          showToast('Arquivo de backup inválido.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
     }
 
     loadSafeTheme(); loadFees(); updateFeeLabels(); loadWhatsappTemplate(); loadStartDeliveryTemplate(); loadBackupConfig(); loadTimeSlots();
@@ -2582,11 +2921,11 @@
 
         if (!user || user.isAnonymous) {
           window._cloudSaveDoc = null;
-          if (authGateEl) authGateEl.classList.add('hidden');
-          if (appMainEl) appMainEl.classList.remove('hidden');
-          if (headerNavEl) { headerNavEl.classList.remove('hidden'); headerNavEl.classList.add('flex'); }
+          if (authGateEl) authGateEl.classList.remove('hidden');
+          if (appMainEl) appMainEl.classList.add('hidden');
+          if (headerNavEl) { headerNavEl.classList.add('hidden'); headerNavEl.classList.remove('flex'); }
           if (logoutBtnEl) logoutBtnEl.classList.add('hidden');
-          setStatus('● Modo Local', 'bg-amber-50 border-amber-200 text-amber-800');
+          setStatus('● Login Necessário', 'bg-amber-50 border-amber-200 text-amber-800');
           return;
         }
 
