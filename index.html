@@ -34,8 +34,6 @@
   <style>
     body { background-color: #f4fefe; color: #0f172a; font-family: 'Inter', sans-serif; transition: background-color 0.2s ease, color 0.2s ease; }
     body.dark-mode { background-color: #09090b; color: #f4f4f5; }
-    body.dark-mode header { background-color: #111113 !important; border-color: #27272a !important; }
-    body.dark-mode header > div:last-child { background-color: #09090b !important; border-color: #27272a !important; }
     body.dark-mode .bg-white { background-color: #18181b !important; color: #f4f4f5 !important; }
     body.dark-mode .border-aqua-200, body.dark-mode .border-aqua-100 { border-color: #27272a !important; }
     body.dark-mode .text-aqua-900, body.dark-mode .text-slate-900 { color: #ffffff !important; }
@@ -51,8 +49,6 @@
     body.dark-mode .bg-red-50, body.dark-mode .bg-red-50\/40, body.dark-mode .bg-red-50\/50, body.dark-mode .bg-red-50\/60 { background-color: #2a1215 !important; border-color: #5e2329 !important; color: #fee2e2 !important; }
     body.dark-mode .bg-sky-50 { background-color: #10202b !important; border-color: #234963 !important; color: #e0f2fe !important; }
     body.dark-mode #theme-toggle-btn, body.dark-mode #auth-logout-btn { background-color: #27272a !important; border-color: #3f3f46 !important; color: #ffffff !important; }
-    body.dark-mode #header-nav button:not(.bg-aqua-500) { background-color: #18181b !important; color: #d4d4d8 !important; border: 1px solid #27272a; }
-    body.dark-mode #header-nav button.bg-aqua-500 { background-color: #ffffff !important; color: #09090b !important; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @media print {
@@ -65,18 +61,18 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Cabeçalho -->
-  <header class="sticky top-0 z-40 bg-[#0d4a44] border-b border-[#0a3833] shadow-sm text-white">
+  <header class="sticky top-0 z-40 bg-[#0d4a44] border-b border-[#16665e] shadow-md text-white">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-aqua-300 to-aqua-500 text-aqua-900 font-extrabold flex items-center justify-center shadow-sm shrink-0">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-aqua-400 to-aqua-600 text-white font-extrabold flex items-center justify-center shadow-sm shrink-0">
           DS
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">Doce Sabor</h1>
-            <span id="cloud-status" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-aqua-400/50 bg-aqua-900/60 text-aqua-100 text-[10px] font-bold">● Conectando...</span>
+            <span id="cloud-status" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-aqua-400/50 bg-aqua-500/20 text-aqua-100 text-[10px] font-bold">● Conectando...</span>
           </div>
-          <p class="text-[11px] text-aqua-200">Painel de Agendamentos • Cozinha • Entregas</p>
+          <p class="text-[11px] text-aqua-100/80">Painel de Agendamentos • Cozinha • Entregas</p>
         </div>
       </div>
 
@@ -84,7 +80,7 @@
         <!-- Menu Suspenso de Configurações -->
         <div class="relative no-print">
           <button id="settings-menu-btn" type="button" onclick="toggleSettingsMenu()" title="Abrir configurações"
-            class="h-9 px-3.5 rounded-full bg-[#134e4a] hover:bg-[#115e59] border border-aqua-400/40 text-white text-xs font-bold whitespace-nowrap shrink-0 transition flex items-center gap-1.5">
+            class="h-9 px-3.5 rounded-full bg-[#124540] hover:bg-[#195a53] border border-[#246b64] text-white text-xs font-bold whitespace-nowrap shrink-0 transition flex items-center gap-1.5">
             Configurações <span class="text-[10px]">▾</span>
           </button>
           <div id="settings-dropdown" class="hidden absolute right-0 mt-2 w-60 rounded-2xl bg-white border border-aqua-200 shadow-2xl py-2 z-50 text-slate-800">
@@ -113,12 +109,12 @@
           </div>
         </div>
         <button id="auth-logout-btn" type="button" onclick="window._cloudSignOut && window._cloudSignOut()" title="Sair da conta"
-          class="no-print hidden h-9 px-3.5 rounded-full bg-[#134e4a] hover:bg-red-600 border border-aqua-400/40 hover:border-red-400 text-white text-xs font-bold whitespace-nowrap shrink-0 transition">
+          class="no-print hidden h-9 px-3.5 rounded-full bg-[#124540] hover:bg-red-600 border border-[#246b64] hover:border-red-500 text-white text-xs font-bold whitespace-nowrap shrink-0 transition">
           Sair
         </button>
       </div>
     </div>
-    <div class="bg-[#093632] border-t border-aqua-500/20">
+    <div class="bg-[#093632] border-t border-[#16665e]">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex justify-center overflow-x-auto no-scrollbar">
         <nav id="header-nav" class="flex items-center gap-2">
           <button id="tab-pedidos" onclick="switchTab('pedidos')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition">Agendamentos</button>
@@ -274,6 +270,17 @@
           </div>
         </div>
 
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200">
+          <div class="space-y-1">
+            <label for="f-fry-time" class="text-xs font-bold uppercase text-aqua-900">🍳 Horário de Fritar</label>
+            <input id="f-fry-time" type="time" class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
+          </div>
+          <div class="space-y-1">
+            <label for="f-leave-time" class="text-xs font-bold uppercase text-aqua-900">🛵 Horário de Sair</label>
+            <input id="f-leave-time" type="time" class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
+          </div>
+        </div>
+
         <button type="submit" class="w-full h-12 rounded-2xl bg-gradient-to-r from-aqua-500 to-aqua-600 hover:from-aqua-600 hover:to-aqua-700 text-white font-extrabold text-sm shadow-md transition">
           ✅ Confirmar e Salvar Agendamento
         </button>
@@ -311,6 +318,7 @@
           <button type="button" onclick="openCategoryModal('assados')" class="h-9 px-3 rounded-xl bg-yellow-600 hover:bg-yellow-700 text-white text-xs font-bold transition">🥐 Só Assados</button>
           <button type="button" onclick="openCategoryModal('bolos')" class="h-9 px-3 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold transition">🎂 Só Bolo</button>
           <button type="button" onclick="openCategoryModal('doces')" class="h-9 px-3 rounded-xl bg-purple-500 hover:bg-purple-600 text-white text-xs font-bold transition">🍬 Só Doces</button>
+          <button type="button" onclick="openCategoryModal('infantis')" class="h-9 px-3 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-bold transition">🧸 Só Itens Infantis</button>
         </div>
       </div>
 
@@ -508,9 +516,9 @@
           <div class="lg:col-span-4 space-y-1">
             <label for="cfg-auto-backup-ger" class="text-[11px] font-bold uppercase text-aqua-800">⏱️ Backup Automático</label>
             <select id="cfg-auto-backup-ger" onchange="saveAutoBackupSettings(this.value)" class="w-full h-10 px-3 rounded-xl bg-white border border-aqua-200 text-xs font-bold text-aqua-900">
-              <option value="off" selected>Desativado</option>
+              <option value="off">Desativado</option>
               <option value="daily">1 vez por dia</option>
-              <option value="weekly">1 vez por semana</option>
+              <option value="weekly" selected>1 vez por semana</option>
             </select>
           </div>
           <div class="lg:col-span-4 text-xs text-slate-600 pb-2.5">
@@ -699,6 +707,16 @@
             <input id="ke-time" type="time" required class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm font-semibold" />
           </div>
         </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-xs font-bold uppercase text-aqua-800">🍳 Horário de Fritar</label>
+            <input id="ke-fry-time" type="time" class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="text-xs font-bold uppercase text-aqua-800">🛵 Horário de Sair</label>
+            <input id="ke-leave-time" type="time" class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm font-semibold" />
+          </div>
+        </div>
         <div>
           <label class="text-xs font-bold uppercase text-aqua-800">Nome do Kit</label>
           <input id="ke-kit-name" type="text" placeholder="Ex.: Kit 10 — Salgados Fritos" class="mt-1 w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm" />
@@ -842,7 +860,8 @@
       { key: 'pizzas', label: 'Só Pizza', icon: '🍕', title: 'Lista de Mini Pizzas' },
       { key: 'assados', label: 'Só Assados', icon: '🥐', title: 'Lista de Assados' },
       { key: 'bolos', label: 'Só Bolo', icon: '🎂', title: 'Lista de Bolos' },
-      { key: 'doces', label: 'Só Doces', icon: '🍬', title: 'Lista de Docinhos' }
+      { key: 'doces', label: 'Só Doces', icon: '🍬', title: 'Lista de Docinhos' },
+      { key: 'infantis', label: 'Só Itens Infantis', icon: '🧸', title: 'Lista de Itens Infantis' }
     ];
     const DEFAULT_CATEGORIES = {
       salgados: ['Coxinha', 'Bolinha de queijo', 'Bolinha de carne', 'Bolinha de presunto e queijo', 'Risole', 'Kibe', 'Pastel', 'Empada', 'Enroladinho'],
@@ -850,7 +869,8 @@
       pizzas: ['Mini pizza de queijo', 'Mini pizza de calabresa com queijo', 'Pizza de queijo', 'Calabresa com queijo'],
       assados: ['Assadinho de frango', 'Assadinho de carne', 'Assadinho de salsicha com cheddar', 'Esfirra'],
       bolos: ['Bolo'],
-      doces: ['Brigadeiro', 'Beijinho', 'Cajuzinho', 'Olho de sogra', 'Bicho de pé', 'Copinho de chocolate']
+      doces: ['Brigadeiro', 'Beijinho', 'Cajuzinho', 'Olho de sogra', 'Bicho de pé', 'Copinho de chocolate'],
+      infantis: ['Algodão doce', 'Pipoca', 'Pirulito de chocolate']
     };
     let kitchenCategories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
     let fees = { card: 4.99 };
@@ -1445,6 +1465,8 @@
         notes: (document.getElementById('f-delivery-notes')?.value || '').trim(),
         price: base, priceCard: isNaN(rawCard)?calcWithFee(base, fees.card):rawCard,
         date: document.getElementById('f-date').value, time: document.getElementById('f-time').value,
+        fryTime: (document.getElementById('f-fry-time')?.value || '').trim(),
+        leaveTime: (document.getElementById('f-leave-time')?.value || '').trim(),
         kitchenStatus: 'Pendente', deliveryStatus: type==='Entrega'?'Aguardando Saída':'Retirada'
       });
       saveOrders(); e.target.reset();
@@ -1507,8 +1529,25 @@
 
     function setKitchenStatus(id, st) {
       const o = orders.find(x => x.id === id);
-      if (!o || o.kitchenStatus === st) return;
+      if (!o) return;
+      if (o.deliveryStatus === 'Entregue' && st === 'Cancelado') {
+        showToast('Pedido já entregue — não pode ser cancelado.');
+        return;
+      }
       if (st === 'Cancelado') {
+        if (o.kitchenStatus === 'Cancelado') {
+          openDeleteConfirmModal(
+            'Voltar este kit?',
+            `Tem certeza que deseja voltar o kit de "${o.customer}"? Ele voltará para a produção, entregador e estatísticas.`,
+            () => {
+              o.kitchenStatus = 'Pendente';
+              saveOrders();
+              renderAll();
+              showToast('Kit reativado!');
+            }
+          );
+          return;
+        }
         openDeleteConfirmModal(
           'Cancelar este kit?',
           `Tem certeza que deseja cancelar o kit de "${o.customer}"? Ele será bloqueado para o entregador e sairá das estatísticas e relatórios.`,
@@ -1521,10 +1560,11 @@
         );
         return;
       }
+      if (o.kitchenStatus === st) return;
       if (o.kitchenStatus === 'Cancelado') {
         openDeleteConfirmModal(
-          'Reativar este kit?',
-          `Este kit de "${o.customer}" está cancelado. Deseja reativar e mudar para "${st}"? Ele voltará para a produção, entregador e estatísticas.`,
+          'Voltar este kit?',
+          `Tem certeza que deseja voltar o kit de "${o.customer}"? Ele voltará para a produção, entregador e estatísticas.`,
           () => {
             o.kitchenStatus = st;
             saveOrders();
@@ -1544,6 +1584,8 @@
       document.getElementById('ke-customer').value = o.customer || '';
       document.getElementById('ke-date').value = o.date || '';
       document.getElementById('ke-time').value = o.time || '';
+      const keFry = document.getElementById('ke-fry-time'); if (keFry) keFry.value = o.fryTime || '';
+      const keLeave = document.getElementById('ke-leave-time'); if (keLeave) keLeave.value = o.leaveTime || '';
       document.getElementById('ke-kit-name').value = o.kitName || '';
       document.getElementById('ke-items').value = o.items || '';
       const m = document.getElementById('kitchen-edit-modal'); m.classList.remove('hidden'); m.classList.add('flex');
@@ -1557,10 +1599,22 @@
       const o = orders.find(x => x.id === id); if (!o) return;
       o.date = document.getElementById('ke-date').value;
       o.time = document.getElementById('ke-time').value;
+      o.fryTime = (document.getElementById('ke-fry-time')?.value || '').trim();
+      o.leaveTime = (document.getElementById('ke-leave-time')?.value || '').trim();
       o.kitName = document.getElementById('ke-kit-name').value.trim() || 'Kit';
       o.items = document.getElementById('ke-items').value.trim();
       saveOrders(); renderCalendar(); renderTimeSlots(); renderAll(); closeKitchenEditModal();
       showToast('Kit da cozinha atualizado!');
+    }
+    function updateKitchenTimesInline(id, field, value) {
+      const o = orders.find(x => x.id === id);
+      if (!o) return;
+      if (field === 'fryTime') o.fryTime = String(value || '').trim();
+      if (field === 'leaveTime') o.leaveTime = String(value || '').trim();
+      saveOrders();
+      renderDelivery();
+      renderSummary();
+      showToast(field === 'fryTime' ? 'Horário de fritar atualizado!' : 'Horário de sair atualizado!');
     }
     function renderKitchen() {
       const fDate = document.getElementById('k-filter-date').value, fSt = document.getElementById('k-filter-status').value;
@@ -1601,7 +1655,30 @@
       }).join('') || '<div class="col-span-full text-xs text-slate-400">Sem itens.</div>';
       document.getElementById('kitchen-list').innerHTML = list.map(o => {
         const isCanceled = o.kitchenStatus === 'Cancelado';
-        return `<div class="bg-white rounded-3xl border ${isCanceled ? 'border-red-300' : 'border-aqua-200'} shadow-sm p-5 space-y-3"><div class="flex justify-between items-start gap-2"><div><h3 class="text-sm font-extrabold ${isCanceled ? 'text-red-700 line-through' : 'text-aqua-900'}">${o.customer}</h3><div class="text-xs font-bold ${isCanceled ? 'text-red-500' : 'text-aqua-700'}">${formatDateBR(o.date)} às ${o.time}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="openKitchenEditModal('${o.id}')" class="no-print px-2.5 py-1 rounded-full text-[10px] font-bold bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 transition">✏️ Editar</button><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${isCanceled ? 'bg-red-100 text-red-700' : 'bg-aqua-100'}">${o.kitchenStatus}</span></div></div><div class="p-3 rounded-2xl ${isCanceled ? 'bg-red-50/50 border-red-200' : 'bg-aqua-50/60 border-aqua-200'} border text-xs whitespace-pre-line"><strong>${o.kitName}</strong>\n${o.items}</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"><button onclick="setKitchenStatus('${o.id}','Pendente')" class="py-1.5 rounded-xl text-[11px] font-bold border ${o.kitchenStatus==='Pendente'?'bg-aqua-100 border-aqua-400 text-aqua-900':'bg-white border-aqua-200'}">Pendente</button><button onclick="setKitchenStatus('${o.id}','Em Produção')" class="py-1.5 rounded-xl text-[11px] font-bold border ${o.kitchenStatus==='Em Produção'?'bg-amber-100 border-amber-400 text-amber-900':'bg-white border-aqua-200'}">Produção</button><button onclick="setKitchenStatus('${o.id}','Pronto')" class="py-1.5 rounded-xl text-[11px] font-bold border ${o.kitchenStatus==='Pronto'?'bg-emerald-100 border-emerald-400 text-emerald-900':'bg-white border-aqua-200'}">Pronto</button><button onclick="setKitchenStatus('${o.id}','Cancelado')" class="py-1.5 rounded-xl text-[11px] font-bold border ${isCanceled?'bg-red-600 border-red-600 text-white':'bg-red-50 hover:bg-red-100 border-red-200 text-red-700'}">Cancelado</button></div></div>`;
+        const isDelivered = o.deliveryStatus === 'Entregue';
+        const cardStyle = isCanceled
+          ? 'bg-white border-red-300'
+          : isDelivered
+            ? 'bg-emerald-50 border-emerald-400 ring-2 ring-emerald-300'
+            : 'bg-white border-aqua-200';
+        const boxStyle = isCanceled
+          ? 'bg-red-50/50 border-red-200'
+          : isDelivered
+            ? 'bg-emerald-100/70 border-emerald-300'
+            : 'bg-aqua-50/60 border-aqua-200';
+        const deliveredBanner = isDelivered && !isCanceled
+          ? `<div class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 z-10 flex justify-center px-3"><span class="w-full text-center py-2 px-4 rounded-xl bg-emerald-600 text-white text-sm font-extrabold uppercase tracking-wider shadow-lg border-2 border-white">✅ KIT ENTREGUE</span></div>`
+          : '';
+        const cancelBtn = isDelivered && !isCanceled
+          ? `<button type="button" disabled class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider border bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed">🔒 Cancelado (Bloqueado — Entregue)</button>`
+          : `<button type="button" onclick="setKitchenStatus('${o.id}','Cancelado')" class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider border transition ${isCanceled ? 'bg-red-600 hover:bg-red-700 border-red-600 text-white shadow-sm' : 'bg-red-50 hover:bg-red-100 border-red-200 text-red-700'}">${isCanceled ? '↩️ Cancelado (Clique para voltar o kit)' : '⛔ Cancelado'}</button>`;
+        const timesInline = (o.fryTime || o.leaveTime)
+          ? `<div class="grid grid-cols-2 gap-2 pt-0.5 ${isDelivered && !isCanceled ? 'opacity-60' : ''}">
+              ${o.fryTime ? `<div class="px-2.5 py-2 rounded-xl bg-orange-50/70 border border-orange-200 text-xs font-bold text-orange-900">🍳 Fritar: <span class="font-extrabold text-orange-950">${o.fryTime}</span></div>` : ''}
+              ${o.leaveTime ? `<div class="px-2.5 py-2 rounded-xl bg-sky-50/70 border border-sky-200 text-xs font-bold text-sky-900">🛵 Sair: <span class="font-extrabold text-sky-950">${o.leaveTime}</span></div>` : ''}
+            </div>`
+          : '';
+        return `<div class="relative rounded-3xl border ${cardStyle} shadow-sm p-5 space-y-3 overflow-hidden">${deliveredBanner}<div class="flex justify-between items-start gap-2"><div><h3 class="text-sm font-extrabold ${isCanceled ? 'text-red-700 line-through' : isDelivered ? 'text-emerald-900' : 'text-aqua-900'}">${o.customer}</h3><div class="text-xs font-bold ${isCanceled ? 'text-red-500' : isDelivered ? 'text-emerald-700' : 'text-aqua-700'}">${formatDateBR(o.date)} às ${o.time}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="openKitchenEditModal('${o.id}')" class="no-print px-2.5 py-1 rounded-full text-[10px] font-bold bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 transition">✏️ Editar</button><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${isCanceled ? 'bg-red-100 text-red-700' : isDelivered ? 'bg-emerald-600 text-white' : 'bg-aqua-100'}">${isDelivered && !isCanceled ? 'Produto Entregue' : o.kitchenStatus}</span></div></div><div class="p-3 rounded-2xl ${boxStyle} border text-xs whitespace-pre-line ${isDelivered && !isCanceled ? 'opacity-60' : ''}"><strong>${o.kitName}</strong>\n${o.items}</div>${timesInline}<div class="no-print pt-1">${cancelBtn}</div></div>`;
       }).join('');
     }
     function toggleKitchenTotals() {
@@ -1657,8 +1734,10 @@
         return `
           <div class="p-3.5 rounded-2xl bg-amber-50/40 border border-amber-200 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-extrabold">⏰ ${o.time || '--:--'}</span>
+                ${o.fryTime ? `<span class="px-2.5 py-0.5 rounded-full bg-orange-100 border border-orange-300 text-orange-900 text-[11px] font-extrabold">🍳 Fritar: ${o.fryTime}</span>` : ''}
+                ${o.leaveTime ? `<span class="px-2.5 py-0.5 rounded-full bg-sky-100 border border-sky-300 text-sky-900 text-[11px] font-extrabold">🛵 Sair: ${o.leaveTime}</span>` : ''}
                 <span class="text-xs font-extrabold text-amber-950">${formatDateBR(o.date)}</span>
               </div>
               <span class="text-xs font-bold text-slate-700">${o.customer}</span>
@@ -1751,6 +1830,7 @@
 
               <div class="p-3.5 rounded-2xl ${isCanceled ? 'bg-red-50/60 border-red-200' : 'bg-aqua-50/50 border-aqua-200'} border space-y-2 text-xs">
                 <div><strong class="text-aqua-900">Endereço:</strong> ${fullAddr || 'Não informado'}</div>
+                ${o.leaveTime ? `<div><strong class="text-aqua-900">🛵 Horário de Sair:</strong> <span class="font-extrabold text-sky-800">${o.leaveTime}</span></div>` : ''}
                 ${o.reference ? `<div><strong class="text-aqua-900">Referência:</strong> ${o.reference}</div>` : ''}
                 ${o.notes ? `<div class="p-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-semibold">📝 Obs. Entregador: ${o.notes}</div>` : ''}
                 <div class="flex flex-wrap gap-2 pt-1 text-[11px] font-bold">
@@ -1850,8 +1930,8 @@
         const tabBtn = document.getElementById('tab-'+t);
         if (tabBtn) {
           tabBtn.className = t===tab
-            ? 'px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition bg-aqua-500 text-aqua-950 shadow-sm'
-            : 'px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition bg-[#124540] text-aqua-100 hover:bg-[#1a5c55]';
+            ? 'px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition bg-aqua-500 text-white shadow-sm'
+            : 'px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition bg-[#124540] text-aqua-100 hover:bg-[#195a53] border border-[#246b64]';
         }
       });
       renderAll();
