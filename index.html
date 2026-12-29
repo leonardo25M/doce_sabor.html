@@ -94,6 +94,12 @@
             <button type="button" onclick="openSettingsSection('sec-horarios')" class="w-full px-4 py-2.5 text-left text-xs font-bold hover:bg-aqua-50 flex items-center gap-2.5 transition">
               <span>⏰</span> <span>Horários de Agendamento</span>
             </button>
+            <button type="button" onclick="openSettingsSection('sec-estoque')" class="w-full px-4 py-2.5 text-left text-xs font-bold hover:bg-aqua-50 flex items-center gap-2.5 transition">
+              <span>📦</span> <span>Estoque da Cozinha</span>
+            </button>
+            <button type="button" onclick="openSettingsSection('sec-categorias')" class="w-full px-4 py-2.5 text-left text-xs font-bold hover:bg-aqua-50 flex items-center gap-2.5 transition">
+              <span>🗂️</span> <span>Categorias da Cozinha</span>
+            </button>
             <button type="button" onclick="openSettingsSection('sec-whatsapp')" class="w-full px-4 py-2.5 text-left text-xs font-bold hover:bg-aqua-50 flex items-center gap-2.5 transition">
               <span>💬</span> <span>Mensagens WhatsApp</span>
             </button>
@@ -299,13 +305,20 @@
           <button type="button" onclick="document.getElementById('k-filter-date').value=''; document.getElementById('k-filter-status').value='Todos'; renderKitchen();" class="h-10 px-3 rounded-xl bg-aqua-50 hover:bg-aqua-100 border border-aqua-200 text-xs font-bold text-aqua-900">Limpar Filtro</button>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="printKitchenFull()" class="h-10 px-4 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold">🖨️ Imprimir Completa</button>
-          <button type="button" onclick="openSalgadosModal()" class="h-10 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">🍤 Só Salgados (Fritura)</button>
+          <button type="button" onclick="openCategoryModal('salgados')" class="h-9 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">🍤 Só Salgados</button>
+          <button type="button" onclick="openCategoryModal('lanchinhos')" class="h-9 px-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition">🍔 Só Lanchinho</button>
+          <button type="button" onclick="openCategoryModal('pizzas')" class="h-9 px-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition">🍕 Só Pizza</button>
+          <button type="button" onclick="openCategoryModal('assados')" class="h-9 px-3 rounded-xl bg-yellow-600 hover:bg-yellow-700 text-white text-xs font-bold transition">🥐 Só Assados</button>
+          <button type="button" onclick="openCategoryModal('bolos')" class="h-9 px-3 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold transition">🎂 Só Bolo</button>
+          <button type="button" onclick="openCategoryModal('doces')" class="h-9 px-3 rounded-xl bg-purple-500 hover:bg-purple-600 text-white text-xs font-bold transition">🍬 Só Doces</button>
         </div>
       </div>
 
       <div class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-4 sm:p-5 space-y-3 print-area">
-        <h3 class="text-sm font-extrabold text-aqua-900">📊 Montante Total para Produzir (Soma dos Pedidos Filtrados)</h3>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-aqua-900">📊 Montante Total para Produzir (Soma dos Pedidos Filtrados)</h3>
+          <button type="button" onclick="printKitchenFull()" class="no-print h-9 px-3.5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold transition">🖨️ Imprimir Completa</button>
+        </div>
         <div id="kitchen-totals" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2"></div>
       </div>
       <div id="kitchen-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
@@ -404,6 +417,46 @@
           <button type="submit" class="h-10 px-4 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition">➕ Adicionar Horário</button>
         </form>
         <div id="cfg-time-slots-list" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 pt-1"></div>
+      </div>
+
+      <!-- Editor de Estoque da Cozinha -->
+      <div id="sec-estoque" class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="border-b border-aqua-100 pb-3 flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl bg-aqua-100 text-aqua-800 flex items-center justify-center text-base shrink-0">📦</div>
+          <div>
+            <h2 class="text-base font-extrabold text-aqua-900 leading-tight">Estoque da Cozinha</h2>
+            <p class="text-[11px] text-slate-500">Cadastre ou edite a quantidade em estoque. Na Cozinha, o Montante avisa automaticamente quanto precisa ser fabricado.</p>
+          </div>
+        </div>
+        <form onsubmit="addOrUpdateStockItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+          <div class="sm:col-span-6 space-y-1">
+            <label for="stock-new-name" class="text-xs font-bold uppercase text-aqua-800">Item *</label>
+            <input id="stock-new-name" type="text" required placeholder="Ex.: Coxinha" class="w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm focus:outline-none focus:border-aqua-500" />
+          </div>
+          <div class="sm:col-span-3 space-y-1">
+            <label for="stock-new-qty" class="text-xs font-bold uppercase text-aqua-800">Quantidade *</label>
+            <input id="stock-new-qty" type="number" min="0" required placeholder="0" class="w-full h-10 px-3 rounded-xl border border-aqua-200 text-sm font-bold text-aqua-900 focus:outline-none focus:border-aqua-500" />
+          </div>
+          <div class="sm:col-span-3">
+            <button type="submit" class="w-full h-10 px-3 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shadow-sm transition">💾 Salvar Estoque</button>
+          </div>
+        </form>
+        <div id="cfg-stock-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-1 max-h-60 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Editor de Categorias da Cozinha (Botões de Filtro) -->
+      <div id="sec-categorias" class="bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="border-b border-aqua-100 pb-3 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-2xl bg-aqua-100 text-aqua-800 flex items-center justify-center text-base shrink-0">🗂️</div>
+            <div>
+              <h2 class="text-base font-extrabold text-aqua-900 leading-tight">Categorias da Cozinha (Botões Só Salgados, Lanchinho, etc.)</h2>
+              <p class="text-[11px] text-slate-500">Vincule manualmente o nome dos itens a cada caixa. Eles já vêm preenchidos automaticamente e você pode adicionar ou remover quando quiser.</p>
+            </div>
+          </div>
+          <button type="button" onclick="resetDefaultCategories()" class="h-9 px-3.5 rounded-xl bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 text-xs font-bold transition">↺ Restaurar Padrão</button>
+        </div>
+        <div id="cfg-categories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
       <!-- Mensagens Automáticas do WhatsApp em 2 colunas -->
@@ -687,14 +740,14 @@
     <div class="w-full max-w-2xl max-h-[88vh] flex flex-col bg-white rounded-3xl border border-amber-200 shadow-2xl overflow-hidden">
       <div class="px-5 py-4 bg-amber-50 border-b border-amber-200 flex items-center justify-between gap-2">
         <div>
-          <h3 class="text-base font-extrabold text-amber-900">🍤 Lista de Salgados para Fritura</h3>
+          <h3 id="salgados-modal-title" class="text-base font-extrabold text-amber-900">🍤 Lista de Salgados para Fritura</h3>
           <p id="salgados-modal-subtitle" class="text-xs font-semibold text-amber-700"></p>
         </div>
         <button type="button" onclick="closeSalgadosModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none px-1">&times;</button>
       </div>
       <div class="p-5 overflow-y-auto space-y-4 flex-1">
         <div class="space-y-2">
-          <h4 class="text-xs font-extrabold uppercase text-amber-900">📊 Total de Salgados (Soma do Filtro)</h4>
+          <h4 id="salgados-modal-totals-title" class="text-xs font-extrabold uppercase text-amber-900">📊 Total de Itens (Soma do Filtro)</h4>
           <div id="salgados-modal-totals" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
         </div>
         <div class="space-y-2">
@@ -717,6 +770,8 @@
     const CATALOG_STORAGE_KEY = 'doce_sabor_catalog_v1';
     const FEES_STORAGE_KEY = 'doce_sabor_fees_v1';
     const NEIGHBORHOODS_STORAGE_KEY = 'doce_sabor_neighborhoods_v1';
+    const STOCK_STORAGE_KEY = 'doce_sabor_stock_v1';
+    const CATEGORIES_STORAGE_KEY = 'doce_sabor_categories_v1';
     const WHATSAPP_TEMPLATE_KEY = 'doce_sabor_whatsapp_tpl_v1';
     const START_DELIVERY_TEMPLATE_KEY = 'doce_sabor_start_delivery_tpl_v1';
     const BACKUP_CFG_KEY = 'doce_sabor_auto_backup_v1';
@@ -774,10 +829,28 @@
     let TIME_SLOTS = [...DEFAULT_TIME_SLOTS];
 
     let orders = [], presets = [], catalog = [], neighborhoods = [];
+    let stockMap = {};
+    const CATEGORY_META = [
+      { key: 'salgados', label: 'Só Salgados (Fritura)', icon: '🍤', title: 'Lista de Salgados para Fritura' },
+      { key: 'lanchinhos', label: 'Só Lanchinho', icon: '🍔', title: 'Lista de Lanchinhos' },
+      { key: 'pizzas', label: 'Só Pizza', icon: '🍕', title: 'Lista de Mini Pizzas' },
+      { key: 'assados', label: 'Só Assados', icon: '🥐', title: 'Lista de Assados' },
+      { key: 'bolos', label: 'Só Bolo', icon: '🎂', title: 'Lista de Bolos' },
+      { key: 'doces', label: 'Só Doces', icon: '🍬', title: 'Lista de Docinhos' }
+    ];
+    const DEFAULT_CATEGORIES = {
+      salgados: ['Coxinha', 'Bolinha de queijo', 'Bolinha de carne', 'Bolinha de presunto e queijo', 'Risole', 'Kibe', 'Pastel', 'Empada', 'Enroladinho'],
+      lanchinhos: ['Lanchinho de hambúrguer', 'Lanchinho de frango', 'Lanchinho de hot dog', 'Hamburguinho', 'Hot dog'],
+      pizzas: ['Mini pizza de queijo', 'Mini pizza de calabresa com queijo', 'Pizza de queijo', 'Calabresa com queijo'],
+      assados: ['Assadinho de frango', 'Assadinho de carne', 'Assadinho de salsicha com cheddar', 'Esfirra'],
+      bolos: ['Bolo'],
+      doces: ['Brigadeiro', 'Beijinho', 'Cajuzinho', 'Olho de sogra', 'Bicho de pé', 'Copinho de chocolate']
+    };
+    let kitchenCategories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
     let fees = { card: 4.99 };
     let whatsappTemplate = DEFAULT_WHATSAPP_TEMPLATE;
     let startDeliveryTemplate = START_DELIVERY_TEMPLATE;
-    let backupConfig = { frequency: 'weekly', lastBackupAt: 0 };
+    let backupConfig = { frequency: 'off', lastBackupAt: 0 };
     let selectedItemsMap = {}, selectedCakes = [];
     let calViewYear = new Date().getFullYear(), calViewMonth = new Date().getMonth();
     let pendingUndoOrderId = null, pendingDeleteAction = null, toastTimer = null;
@@ -978,8 +1051,127 @@
     function loadNeighborhoods() { try { const r = localStorage.getItem(NEIGHBORHOODS_STORAGE_KEY); neighborhoods = r ? JSON.parse(r) : []; } catch (e) { neighborhoods = []; } }
     function saveNeighborhoods() { try { localStorage.setItem(NEIGHBORHOODS_STORAGE_KEY, JSON.stringify(neighborhoods)); } catch (e) {} if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'neighborhoods', { list: neighborhoods }); }
 
+    function normalizeStockKey(name) { return String(name || '').trim().toLowerCase(); }
+    function loadStock() { try { const r = JSON.parse(localStorage.getItem(STOCK_STORAGE_KEY) || 'null'); if (r && typeof r === 'object') stockMap = r; } catch (e) { stockMap = {}; } }
+    function saveStock() { try { localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(stockMap)); } catch (e) {} if (window._cloudSaveDoc) window._cloudSaveDoc('data', 'stock', { map: stockMap }); }
+    function getStockQty(name) {
+      const target = normalizeStockKey(name);
+      const found = Object.keys(stockMap).find(k => normalizeStockKey(k) === target);
+      return found !== undefined ? (Number(stockMap[found]) || 0) : null;
+    }
+    function addOrUpdateStockItem(e) {
+      e.preventDefault();
+      const name = (document.getElementById('stock-new-name')?.value || '').trim();
+      const qty = Math.max(0, parseInt(document.getElementById('stock-new-qty')?.value, 10) || 0);
+      if (!name) return;
+      const target = normalizeStockKey(name);
+      const existing = Object.keys(stockMap).find(k => normalizeStockKey(k) === target);
+      if (existing) stockMap[existing] = qty; else stockMap[name] = qty;
+      saveStock(); renderStockSettings(); renderKitchen();
+      e.target.reset();
+      showToast(`Estoque de ${name} atualizado!`);
+    }
+    function updateStockInline(name, val) {
+      const qty = Math.max(0, parseInt(val, 10) || 0);
+      stockMap[name] = qty;
+      saveStock(); renderKitchen();
+    }
+    function deleteStockItem(name) {
+      delete stockMap[name];
+      saveStock(); renderStockSettings(); renderKitchen();
+      showToast(`Item ${name} removido do estoque!`);
+    }
+    function renderStockSettings() {
+      const el = document.getElementById('cfg-stock-list');
+      if (!el) return;
+      const entries = Object.entries(stockMap).sort((a, b) => a[0].localeCompare(b[0]));
+      el.innerHTML = entries.length
+        ? entries.map(([name, qty]) => {
+            const safe = name.replace(/'/g, "\\'");
+            return `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-aqua-50/50 border border-aqua-200 text-xs">
+              <span class="font-semibold text-aqua-900 truncate">${name}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <input type="number" min="0" value="${Number(qty) || 0}" onchange="updateStockInline('${safe}', this.value)" class="w-16 h-7 px-2 text-center rounded-lg bg-white border border-aqua-200 text-xs font-bold text-aqua-900" />
+                <button type="button" onclick="deleteStockItem('${safe}')" class="text-slate-400 hover:text-red-500 font-bold text-sm leading-none">&times;</button>
+              </div>
+            </div>`;
+          }).join('')
+        : '<div class="col-span-full text-xs text-slate-400">Nenhum item no estoque cadastrado ainda.</div>';
+    }
+    function loadKitchenCategories() {
+      try {
+        const r = JSON.parse(localStorage.getItem(CATEGORIES_STORAGE_KEY) || 'null');
+        if (r && typeof r === 'object') {
+          CATEGORY_META.forEach(m => {
+            kitchenCategories[m.key] = Array.isArray(r[m.key]) ? r[m.key] : [...DEFAULT_CATEGORIES[m.key]];
+          });
+        }
+      } catch (e) {}
+    }
+    function saveKitchenCategories() {
+      try { localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(kitchenCategories)); } catch (e) {}
+      if (window._cloudSaveDoc) window._cloudSaveDoc('settings', 'kitchen_categories', { map: kitchenCategories });
+    }
+    function addCategoryKeyword(e, key) {
+      e.preventDefault();
+      const inp = document.getElementById('cat-kw-input-' + key);
+      const val = (inp?.value || '').trim();
+      if (!val) return;
+      kitchenCategories[key] = kitchenCategories[key] || [];
+      if (!kitchenCategories[key].some(x => x.toLowerCase() === val.toLowerCase())) {
+        kitchenCategories[key].push(val);
+        saveKitchenCategories();
+        renderCategoriesSettings();
+        showToast(`"${val}" vinculado à categoria!`);
+      }
+      if (inp) inp.value = '';
+    }
+    function removeCategoryKeyword(key, idx) {
+      if (!Array.isArray(kitchenCategories[key])) return;
+      kitchenCategories[key].splice(idx, 1);
+      saveKitchenCategories();
+      renderCategoriesSettings();
+    }
+    function resetDefaultCategories() {
+      kitchenCategories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+      saveKitchenCategories();
+      renderCategoriesSettings();
+      showToast('Categorias padrão restauradas!');
+    }
+    function renderCategoriesSettings() {
+      const grid = document.getElementById('cfg-categories-grid');
+      if (!grid) return;
+      grid.innerHTML = CATEGORY_META.map(m => {
+        const list = kitchenCategories[m.key] || [];
+        return `
+          <div class="p-4 rounded-2xl bg-aqua-50/40 border border-aqua-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-extrabold uppercase text-aqua-900">${m.icon} ${m.label}</h3>
+              <span class="px-2 py-0.5 rounded-full bg-white border border-aqua-200 text-[10px] font-bold text-aqua-800">${list.length}</span>
+            </div>
+            <form onsubmit="addCategoryKeyword(event,'${m.key}')" class="flex gap-1.5">
+              <input id="cat-kw-input-${m.key}" type="text" required placeholder="Ex.: Coxinha, Frango..." class="flex-1 min-w-0 h-8 px-2.5 rounded-xl bg-white border border-aqua-200 text-xs focus:outline-none focus:border-aqua-500" />
+              <button type="submit" class="h-8 px-2.5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold shrink-0">➕</button>
+            </form>
+            <div class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto">
+              ${list.length
+                ? list.map((kw, i) => `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white border border-aqua-200 text-[11px] font-semibold text-aqua-900">${kw}<button type="button" onclick="removeCategoryKeyword('${m.key}',${i})" class="text-slate-400 hover:text-red-500 font-bold leading-none">&times;</button></span>`).join('')
+                : '<span class="text-[11px] text-slate-400">Nenhum item vinculado.</span>'}
+            </div>
+          </div>`;
+      }).join('');
+    }
+    function matchesCategory(line, key) {
+      const kws = kitchenCategories[key] || [];
+      if (!kws.length) return false;
+      const lower = String(line || '').toLowerCase();
+      return kws.some(kw => kw && lower.includes(String(kw).toLowerCase()));
+    }
     function loadBackupConfig() {
-      try { const r = JSON.parse(localStorage.getItem(BACKUP_CFG_KEY) || 'null'); if (r) { backupConfig.frequency = r.frequency || 'weekly'; backupConfig.lastBackupAt = Number(r.lastBackupAt) || 0; } } catch (e) {}
+      try {
+        const r = JSON.parse(localStorage.getItem(BACKUP_CFG_KEY) || 'null');
+        if (r && typeof r === 'object') backupConfig = { frequency: r.frequency || 'off', lastBackupAt: Number(r.lastBackupAt) || 0 };
+      } catch (e) {}
       updateBackupUI();
     }
     function saveAutoBackupSettings(val) {
@@ -1237,7 +1429,7 @@
       const type = document.getElementById('f-type').value;
       const base = parseFloat(document.getElementById('f-price').value) || 0;
       const rawCard = parseFloat(document.getElementById('f-price-card').value);
-      orders.unshift({
+      orders.push({
         id: 'ord_' + Date.now(), customer: document.getElementById('f-customer').value.trim(), phone: document.getElementById('f-phone').value.trim(),
         type, address: type==='Entrega'?document.getElementById('f-address').value.trim():'', neighborhood: type==='Entrega'?document.getElementById('f-neighborhood').value.trim():'',
         complement: type==='Entrega'?document.getElementById('f-complement').value.trim():'', reference: type==='Entrega'?document.getElementById('f-reference').value.trim():'',
@@ -1367,37 +1559,62 @@
       const fDate = document.getElementById('k-filter-date').value, fSt = document.getElementById('k-filter-status').value;
       const list = orders.filter(o => (!fDate || o.date === fDate) && (fSt === 'Todos' || o.kitchenStatus === fSt));
       const totals = parseItemsTotals(list.filter(o => o.kitchenStatus !== 'Cancelado'));
-      document.getElementById('kitchen-totals').innerHTML = Object.entries(totals).map(([n,q]) => `<div class="px-3 py-2 rounded-xl bg-aqua-50 border border-aqua-200 flex justify-between text-xs"><span class="truncate">${n}</span><strong>${q}</strong></div>`).join('') || '<div class="col-span-full text-xs text-slate-400">Sem itens.</div>';
+      document.getElementById('kitchen-totals').innerHTML = Object.entries(totals).map(([n,q]) => {
+        const stock = getStockQty(n);
+        if (stock === null) {
+          return `<div class="px-3 py-2 rounded-xl bg-aqua-50 border border-aqua-200 flex justify-between items-center gap-2 text-xs"><span class="truncate font-semibold">${n}</span><strong>${q}</strong></div>`;
+        }
+        const need = q - stock;
+        const badge = need > 0
+          ? `<span class="px-2 py-0.5 rounded-lg bg-red-100 text-red-700 text-[10px] font-extrabold">Fabricar ${need}</span>`
+          : `<span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-700 text-[10px] font-extrabold">OK</span>`;
+        return `<div class="px-3 py-2 rounded-xl border ${need > 0 ? 'bg-red-50/50 border-red-200' : 'bg-aqua-50 border-aqua-200'} space-y-1 text-xs">
+          <div class="flex justify-between items-center gap-2"><span class="truncate font-bold text-aqua-900">${n}</span><strong>${q}</strong></div>
+          <div class="flex justify-between items-center gap-1 text-[10px] text-slate-500"><span>Estoque: <strong class="text-slate-700">${stock}</strong></span>${badge}</div>
+        </div>`;
+      }).join('') || '<div class="col-span-full text-xs text-slate-400">Sem itens.</div>';
       document.getElementById('kitchen-list').innerHTML = list.map(o => {
         const isCanceled = o.kitchenStatus === 'Cancelado';
         return `<div class="bg-white rounded-3xl border ${isCanceled ? 'border-red-300' : 'border-aqua-200'} shadow-sm p-5 space-y-3"><div class="flex justify-between items-start gap-2"><div><h3 class="text-sm font-extrabold ${isCanceled ? 'text-red-700 line-through' : 'text-aqua-900'}">${o.customer}</h3><div class="text-xs font-bold ${isCanceled ? 'text-red-500' : 'text-aqua-700'}">${formatDateBR(o.date)} às ${o.time}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="openKitchenEditModal('${o.id}')" class="no-print px-2.5 py-1 rounded-full text-[10px] font-bold bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 transition">✏️ Editar</button><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${isCanceled ? 'bg-red-100 text-red-700' : 'bg-aqua-100'}">${o.kitchenStatus}</span></div></div><div class="p-3 rounded-2xl ${isCanceled ? 'bg-red-50/50 border-red-200' : 'bg-aqua-50/60 border-aqua-200'} border text-xs whitespace-pre-line"><strong>${o.kitName}</strong>\n${o.items}</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"><button onclick="setKitchenStatus('${o.id}','Pendente')" class="py-1.5 rounded-xl text-[11px] font-bold border ${o.kitchenStatus==='Pendente'?'bg-aqua-100 border-aqua-400 text-aqua-900':'bg-white border-aqua-200'}">Pendente</button><button onclick="setKitchenStatus('${o.id}','Em Produção')" class="py-1.5 rounded-xl text-[11px] font-bold border ${o.kitchenStatus==='Em Produção'?'bg-amber-100 border-amber-400 text-amber-900':'bg-white border-aqua-200'}">Produção</button><button onclick="setKitchenStatus('${o.id}','Pronto')" class="py-1.5 rounded-xl text-[11px] font-bold border ${o.kitchenStatus==='Pronto'?'bg-emerald-100 border-emerald-400 text-emerald-900':'bg-white border-aqua-200'}">Pronto</button><button onclick="setKitchenStatus('${o.id}','Cancelado')" class="py-1.5 rounded-xl text-[11px] font-bold border ${isCanceled?'bg-red-600 border-red-600 text-white':'bg-red-50 hover:bg-red-100 border-red-200 text-red-700'}">Cancelado</button></div></div>`;
       }).join('');
     }
     function printKitchenFull() { window.print(); }
-    function printKitchenSalgados() { openSalgadosModal(); }
+    function printKitchenSalgados() { openCategoryModal('salgados'); }
+    function openSalgadosModal() { openCategoryModal('salgados'); }
 
-    function openSalgadosModal() {
+    function openCategoryModal(categoryKey) {
+      const meta = CATEGORY_META.find(m => m.key === categoryKey) || CATEGORY_META[0];
       const fDate = document.getElementById('k-filter-date')?.value || '';
       const fSt = document.getElementById('k-filter-status')?.value || 'Todos';
-      const salgadoRe = /(coxinha|salgad|presunto|queijo|carne|hamburguinho|hotdog|hot\s*dog|risole|bolinh|kibe|esfirra|pastel|empada|enroladinho|assadinho|mini\s*pizza|lanchinho)/i;
 
       const list = orders
         .filter(o => o.kitchenStatus !== 'Cancelado' && (!fDate || o.date === fDate) && (fSt === 'Todos' || o.kitchenStatus === fSt))
         .sort((a, b) => `${a.date || ''} ${a.time || ''}`.localeCompare(`${b.date || ''} ${b.time || ''}`));
 
-      const subtitle = fDate ? `Data selecionada: ${formatDateBR(fDate)}` : 'Todas as datas (pedidos não cancelados)';
-      document.getElementById('salgados-modal-subtitle').textContent = subtitle;
+      document.getElementById('salgados-modal-title').textContent = `${meta.icon} ${meta.title}`;
+      document.getElementById('salgados-modal-totals-title').textContent = `📊 Total — ${meta.label} (Soma do Filtro)`;
+      document.getElementById('salgados-modal-subtitle').textContent = fDate ? `Data selecionada: ${formatDateBR(fDate)}` : 'Todas as datas (pedidos não cancelados)';
 
-      const totals = parseItemsTotals(list, true);
+      const totals = {};
+      list.forEach(o => {
+        String(o.items || '').split(/[+,\n;]+/).map(s => s.trim()).filter(Boolean).forEach(line => {
+          if (!matchesCategory(line, meta.key)) return;
+          const m = line.match(/^(\d+)\s*[xX]?\s*(.+)$/);
+          const qty = m ? parseInt(m[1], 10) : 1;
+          const name = (m ? m[2] : line).trim();
+          if (!name) return;
+          const k = name.charAt(0).toUpperCase() + name.slice(1);
+          totals[k] = (totals[k] || 0) + (qty || 1);
+        });
+      });
+
       document.getElementById('salgados-modal-totals').innerHTML = Object.entries(totals).length
         ? Object.entries(totals).map(([n, q]) => `<div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 flex justify-between items-center gap-2 text-xs"><span class="truncate font-semibold text-amber-950">${n}</span><strong class="text-amber-800">${q}</strong></div>`).join('')
-        : '<div class="col-span-full text-xs text-slate-400">Nenhum salgado encontrado para este filtro.</div>';
+        : '<div class="col-span-full text-xs text-slate-400">Nenhum item desta categoria encontrado para este filtro.</div>';
 
       const rows = list.map(o => {
-        const salLines = String(o.items || '').split(/[+,\n;]+/)
-          .map(s => s.trim())
-          .filter(s => s && salgadoRe.test(s));
-        if (!salLines.length) return '';
+        const lines = String(o.items || '').split(/[+,\n;]+/).map(s => s.trim()).filter(s => s && matchesCategory(s, meta.key));
+        if (!lines.length) return '';
         return `
           <div class="p-3.5 rounded-2xl bg-amber-50/40 border border-amber-200 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1407,13 +1624,13 @@
               </div>
               <span class="text-xs font-bold text-slate-700">${o.customer}</span>
             </div>
-            <div class="text-xs text-slate-800 whitespace-pre-line pl-1">${salLines.join('\n')}</div>
+            <div class="text-xs text-slate-800 whitespace-pre-line pl-1">${lines.join('\n')}</div>
           </div>`;
       }).filter(Boolean);
 
       document.getElementById('salgados-modal-list').innerHTML = rows.length
         ? rows.join('')
-        : '<div class="text-xs text-slate-400 text-center py-6">Nenhum pedido com salgados neste filtro.</div>';
+        : '<div class="text-xs text-slate-400 text-center py-6">Nenhum pedido com itens desta categoria neste filtro.</div>';
 
       const m = document.getElementById('salgados-modal');
       m.classList.remove('hidden');
@@ -1602,11 +1819,11 @@
     }
 
     loadSafeTheme(); loadFees(); updateFeeLabels(); loadWhatsappTemplate(); loadStartDeliveryTemplate(); loadBackupConfig(); loadTimeSlots();
-    loadOrders(); loadPresets(); loadCatalog(); loadNeighborhoods();
-    renderPresets(); renderCatalog(); renderCakeFlavorSelect(); renderNeighborhoods(); renderTimeSlotsSettings();
+    loadOrders(); loadPresets(); loadCatalog(); loadNeighborhoods(); loadStock(); loadKitchenCategories();
+    renderPresets(); renderCatalog(); renderCakeFlavorSelect(); renderNeighborhoods(); renderTimeSlotsSettings(); renderStockSettings(); renderCategoriesSettings();
     document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
     document.getElementById('f-time').value = '14:00';
-    toggleAddressFields(); renderCalendar(); renderTimeSlots(); checkAutoBackupDue(); switchTab('pedidos');
+    toggleAddressFields(); renderCalendar(); renderTimeSlots(); /* checkAutoBackupDue(); */ switchTab('pedidos');
   </script>
 
   <!-- Sincronização em Tempo Real na Nuvem (Firebase Firestore) -->
@@ -1710,11 +1927,11 @@
 
         if (!user || user.isAnonymous) {
           window._cloudSaveDoc = null;
-          if (authGateEl) authGateEl.classList.add('hidden');
-          if (appMainEl) appMainEl.classList.remove('hidden');
-          if (headerNavEl) { headerNavEl.classList.remove('hidden'); headerNavEl.classList.add('flex'); }
+          if (authGateEl) authGateEl.classList.remove('hidden');
+          if (appMainEl) appMainEl.classList.add('hidden');
+          if (headerNavEl) { headerNavEl.classList.add('hidden'); headerNavEl.classList.remove('flex'); }
           if (logoutBtnEl) logoutBtnEl.classList.add('hidden');
-          setStatus('● Modo Local', 'bg-amber-50 border-amber-200 text-amber-800');
+          setStatus('● Login Necessário', 'bg-amber-50 border-amber-200 text-amber-800');
           return;
         }
 
@@ -1760,6 +1977,20 @@
             neighborhoods = d.list;
             try { localStorage.setItem(NEIGHBORHOODS_STORAGE_KEY, JSON.stringify(neighborhoods)); } catch (e) {}
             renderNeighborhoods();
+          }
+        });
+        bindSync('data', 'stock', (d) => {
+          if (d.map && typeof d.map === 'object') {
+            stockMap = d.map;
+            try { localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(stockMap)); } catch (e) {}
+            renderStockSettings(); renderKitchen();
+          }
+        });
+        bindSync('settings', 'kitchen_categories', (d) => {
+          if (d.map && typeof d.map === 'object') {
+            kitchenCategories = d.map;
+            try { localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(kitchenCategories)); } catch (e) {}
+            renderCategoriesSettings();
           }
         });
         bindSync('settings', 'fees', (d) => {
