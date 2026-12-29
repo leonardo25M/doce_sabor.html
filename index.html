@@ -126,8 +126,8 @@
     </div>
   </header>
 
-  <!-- Tela de Login (Obrigatória para acessar o painel) -->
-  <section id="auth-gate" class="flex-1 max-w-md w-full mx-auto px-3 sm:px-6 py-10 flex items-center justify-center">
+  <!-- Tela de Login (Opcional - Apenas se quiser sincronizar na nuvem) -->
+  <section id="auth-gate" class="hidden flex-1 max-w-md w-full mx-auto px-3 sm:px-6 py-10 flex items-center justify-center">
     <form id="auth-login-form" onsubmit="window._cloudSignIn && window._cloudSignIn(event)"
       class="w-full bg-white rounded-3xl border border-aqua-200 shadow-sm p-5 sm:p-6 space-y-4">
       <div class="space-y-1">
@@ -153,7 +153,7 @@
   </section>
 
   <!-- Conteúdo Principal -->
-  <main id="app-main" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
 
     <!-- ÁREA 1: KITS & AGENDAMENTOS -->
     <section id="view-pedidos" class="space-y-6">
@@ -335,6 +335,21 @@
         </div>
         <div id="kitchen-totals" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2"></div>
       </div>
+
+      <!-- Seletor: Kits Pendentes vs Kits Entregues -->
+      <div class="no-print grid grid-cols-2 gap-3">
+        <button id="k-tab-pendentes" type="button" onclick="setKitchenViewTab('pendentes')"
+          class="h-11 px-4 rounded-2xl border text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-aqua-500 text-white border-aqua-600 shadow-sm">
+          <span>⏳ Kits Pendentes</span>
+          <span id="k-count-pendentes" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/20">0</span>
+        </button>
+        <button id="k-tab-entregues" type="button" onclick="setKitchenViewTab('entregues')"
+          class="h-11 px-4 rounded-2xl border text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-emerald-800 border-emerald-200">
+          <span>✅ Kits Entregues</span>
+          <span id="k-count-entregues" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">0</span>
+        </button>
+      </div>
+
       <div id="kitchen-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
     </section>
 
@@ -879,6 +894,7 @@
     let backupConfig = { frequency: 'off', lastBackupAt: 0 };
     let selectedItemsMap = {}, selectedCakes = [];
     let kitchenTotalsExpanded = false;
+    let kitchenViewTab = 'pendentes';
     let calViewYear = new Date().getFullYear(), calViewMonth = new Date().getMonth();
     let pendingUndoOrderId = null, pendingDeleteAction = null, toastTimer = null;
 
@@ -1616,10 +1632,38 @@
       renderSummary();
       showToast(field === 'fryTime' ? 'Horário de fritar atualizado!' : 'Horário de sair atualizado!');
     }
+    function setKitchenViewTab(tab) {
+      kitchenViewTab = tab === 'entregues' ? 'entregues' : 'pendentes';
+      renderKitchen();
+    }
     function renderKitchen() {
       const fDate = document.getElementById('k-filter-date').value, fSt = document.getElementById('k-filter-status').value;
-      const list = orders.filter(o => (!fDate || o.date === fDate) && (fSt === 'Todos' || o.kitchenStatus === fSt));
-      const totals = parseItemsTotals(list.filter(o => o.kitchenStatus !== 'Cancelado'));
+      const baseList = orders
+        .filter(o => (!fDate || o.date === fDate) && (fSt === 'Todos' || o.kitchenStatus === fSt))
+        .sort((a, b) => `${a.date || '9999-99-99'} ${a.time || '99:99'}`.localeCompare(`${b.date || '9999-99-99'} ${b.time || '99:99'}`));
+      const pendingList = baseList.filter(o => o.deliveryStatus !== 'Entregue');
+      const deliveredList = baseList.filter(o => o.deliveryStatus === 'Entregue');
+      const list = kitchenViewTab === 'entregues' ? deliveredList : pendingList;
+
+      const cPend = document.getElementById('k-count-pendentes');
+      if (cPend) cPend.textContent = pendingList.length;
+      const cEnt = document.getElementById('k-count-entregues');
+      if (cEnt) cEnt.textContent = deliveredList.length;
+
+      const tabPend = document.getElementById('k-tab-pendentes');
+      const tabEnt = document.getElementById('k-tab-entregues');
+      if (tabPend) {
+        tabPend.className = kitchenViewTab === 'pendentes'
+          ? 'h-11 px-4 rounded-2xl border text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-aqua-500 text-white border-aqua-600 shadow-sm'
+          : 'h-11 px-4 rounded-2xl border text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-white hover:bg-aqua-50 text-aqua-900 border-aqua-200';
+      }
+      if (tabEnt) {
+        tabEnt.className = kitchenViewTab === 'entregues'
+          ? 'h-11 px-4 rounded-2xl border text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-emerald-600 text-white border-emerald-700 shadow-sm'
+          : 'h-11 px-4 rounded-2xl border text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-emerald-800 border-emerald-200';
+      }
+
+      const totals = parseItemsTotals(baseList.filter(o => o.kitchenStatus !== 'Cancelado'));
       const totalEntries = Object.entries(totals);
       const needCount = totalEntries.filter(([n, q]) => {
         const stock = getStockQty(n);
@@ -1653,7 +1697,7 @@
           <div class="flex justify-between items-center gap-1 text-[10px] text-slate-500"><span>Estoque: <strong class="text-slate-700">${stock}</strong></span>${badge}</div>
         </div>`;
       }).join('') || '<div class="col-span-full text-xs text-slate-400">Sem itens.</div>';
-      document.getElementById('kitchen-list').innerHTML = list.map(o => {
+      document.getElementById('kitchen-list').innerHTML = list.length ? list.map(o => {
         const isCanceled = o.kitchenStatus === 'Cancelado';
         const isDelivered = o.deliveryStatus === 'Entregue';
         const cardStyle = isCanceled
@@ -1679,7 +1723,7 @@
             </div>`
           : '';
         return `<div class="relative rounded-3xl border ${cardStyle} shadow-sm p-5 space-y-3 overflow-hidden">${deliveredBanner}<div class="flex justify-between items-start gap-2"><div><h3 class="text-sm font-extrabold ${isCanceled ? 'text-red-700 line-through' : isDelivered ? 'text-emerald-900' : 'text-aqua-900'}">${o.customer}</h3><div class="text-xs font-bold ${isCanceled ? 'text-red-500' : isDelivered ? 'text-emerald-700' : 'text-aqua-700'}">${formatDateBR(o.date)} às ${o.time}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="openKitchenEditModal('${o.id}')" class="no-print px-2.5 py-1 rounded-full text-[10px] font-bold bg-white hover:bg-aqua-100 border border-aqua-200 text-aqua-900 transition">✏️ Editar</button><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${isCanceled ? 'bg-red-100 text-red-700' : isDelivered ? 'bg-emerald-600 text-white' : 'bg-aqua-100'}">${isDelivered && !isCanceled ? 'Produto Entregue' : o.kitchenStatus}</span></div></div><div class="p-3 rounded-2xl ${boxStyle} border text-xs whitespace-pre-line ${isDelivered && !isCanceled ? 'opacity-60' : ''}"><strong>${o.kitName}</strong>\n${o.items}</div>${timesInline}<div class="no-print pt-1">${cancelBtn}</div></div>`;
-      }).join('');
+      }).join('') : `<div class="col-span-full text-xs text-slate-400 text-center py-8 bg-white rounded-3xl border border-aqua-200">${kitchenViewTab === 'entregues' ? 'Nenhum kit entregue neste filtro.' : 'Nenhum kit pendente neste filtro.'}</div>`;
     }
     function toggleKitchenTotals() {
       kitchenTotalsExpanded = !kitchenTotalsExpanded;
@@ -2046,11 +2090,11 @@
 
         if (!user || user.isAnonymous) {
           window._cloudSaveDoc = null;
-          if (authGateEl) authGateEl.classList.remove('hidden');
-          if (appMainEl) appMainEl.classList.add('hidden');
-          if (headerNavEl) { headerNavEl.classList.add('hidden'); headerNavEl.classList.remove('flex'); }
+          if (authGateEl) authGateEl.classList.add('hidden');
+          if (appMainEl) appMainEl.classList.remove('hidden');
+          if (headerNavEl) { headerNavEl.classList.remove('hidden'); headerNavEl.classList.add('flex'); }
           if (logoutBtnEl) logoutBtnEl.classList.add('hidden');
-          setStatus('● Login Necessário', 'bg-amber-50 border-amber-200 text-amber-800');
+          setStatus('● Modo Local', 'bg-amber-50 border-amber-200 text-amber-800');
           return;
         }
 
